@@ -344,6 +344,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 <div class="ed">
 <label for="eStatus">סטטוס</label><select id="eStatus"></select>
 <label for="eOwner">אחראי על הליד</label><select id="eOwner"></select>
+<label for="eEmail">מייל הלקוח</label><input id="eEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" dir="ltr">
 <label for="eNext">צעד הבא</label><input id="eNext" placeholder="למשל: לחזור ביום ראשון בבוקר">
 <label for="eNotes">הערות שיחה</label><textarea id="eNotes"></textarea>
 <div class="saveRow"><button class="btn" type="button" id="eSave">שמירה</button><span class="saved" id="eMsg" role="status"></span></div>
@@ -378,6 +379,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 <div><label for="bkTime">שעה</label><input id="bkTime" type="time" step="900" value="11:00"></div>
 <div><label for="bkDur">משך</label><select id="bkDur"><option value="60">שעה</option><option value="90" selected>שעה וחצי</option><option value="120">שעתיים</option></select></div>
 </div>
+<label for="bkEmail">מייל הלקוח</label><input id="bkEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" dir="ltr">
 <label for="bkAddr">כתובת מלאה</label><input id="bkAddr" placeholder="רחוב, מספר, יישוב">
 <div class="hint">הכתובת נכנסת לזימון, וגואל יכול לפתוח ממנה ניווט.</div>
 <label for="bkNotes">מה חשוב שגואל יידע</label><textarea id="bkNotes" placeholder="סוג הגג, מה רוצים לבנות, גודל, תקציב, מי יהיה בפגישה"></textarea>
@@ -390,13 +392,14 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 (function(){
 var API='https://script.google.com/macros/s/AKfycbyNUXPd1BSIjdQEL42h5gQDsNkdEEv_D5m2NzTy1FWrrwUiMT7t7I2DOorCZkyt8O8FnA/exec';
 var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='', CUR=null;
-var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch'];
+var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch','email'];
 var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','נסגר':'s-won','לא רלוונטי':'s-lost'};
 var LABELS={region:'אזור',plan:'מה מתכננים',property:'פרטי הנכס',permit:'היתר',budget:'תקציב',when:'מתי מתחילים',architect:'אדריכל',notes:'הערות הלקוח',src:'קוד מקור',partner:'שותף מפנה',reason:'רמת רלוונטיות'};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
-function store(k,v){try{if(v==null)sessionStorage.removeItem(k);else sessionStorage.setItem(k,v);}catch(e){}}
-function load(k){try{return sessionStorage.getItem(k);}catch(e){return null;}}
+function stg(k){return k==='pc_key'?localStorage:sessionStorage;}
+function store(k,v){try{if(v==null)stg(k).removeItem(k);else stg(k).setItem(k,v);}catch(e){}}
+function load(k){try{return stg(k).getItem(k);}catch(e){return null;}}
 var PENDING=0;function busy(d){PENDING=Math.max(0,PENDING+d);document.body.classList.toggle('busy',PENDING>0);}
 function call(p){p.type='crm';p.key=KEY;busy(1);return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(function(r){return r.json();}).then(function(r){busy(-1);return r;},function(e){busy(-1);throw e;});}
 function btnLoad(b,on,txt){if(on){if(!b.dataset.t)b.dataset.t=b.innerHTML;b.innerHTML='<span class="spin" aria-hidden="true"></span>'+esc(txt);b.classList.add('loading');b.disabled=true;b.setAttribute('aria-busy','true');}else{if(b.dataset.t){b.innerHTML=b.dataset.t;delete b.dataset.t;}b.classList.remove('loading');b.disabled=false;b.removeAttribute('aria-busy');}}
@@ -479,15 +482,17 @@ function openLead(row){
   $('dActs').innerHTML=(tel?'<a class="btn" href="tel:'+tel+'">חיוג '+esc(x.phone)+'</a><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ עם הודעה מוכנה</a>':'<span class="note" style="margin:0">אין טלפון. לפנות דרך פייסבוק או אינסטגרם.</span>');
   $('dActs').insertAdjacentHTML('beforeend','<button class="btn ghost" type="button" id="dBook">קביעת פגישה</button>'+(tel&&!x.arch?'<button class="btn ghost" type="button" id="dNa">לא ענה +1 ('+(Number(x.noans)||0)+'/'+NA_MAX+')</button>':'')+'<button class="btn ghost" type="button" id="dArch">'+(x.arch?'החזרה מהארכיון':'העברה לארכיון')+'</button>');
   $('dKv').innerHTML='<dt>יישוב</dt><dd>'+esc(x.city||'לא צוין')+'</dd>'+Object.keys(LABELS).filter(function(k){return x[k]&&k!=='src';}).map(function(k){return '<dt>'+LABELS[k]+'</dt><dd>'+esc(x[k])+'</dd>';}).join('');
-  $('eStatus').value=x.status;$('eOwner').value=x.owner||'';$('eClose').value=x.close||'';$('eReward').value=x.reward||'';$('eFirst').value=x.firstpay||'';$('ePaid1').value=x.paid1||'';$('ePaid2').value=x.paid2||'';$('eDealMsg').textContent='';$('dPartnerLbl').textContent=x.partner?((DATA.canPay?' ותגמול לשותף: ':' דרך שותף: ')+x.partner):'';document.querySelectorAll('#dDeal .pp').forEach(function(e){e.hidden=!x.partner||!DATA.canPay;});$('eLast').textContent=x.lastby?('עודכן לאחרונה: '+x.lastby):'';$('eNext').value=x.next;$('eNotes').value=x.talk;$('eMsg').textContent='';
+  $('eStatus').value=x.status;$('eOwner').value=x.owner||'';$('eClose').value=x.close||'';$('eReward').value=x.reward||'';$('eFirst').value=x.firstpay||'';$('ePaid1').value=x.paid1||'';$('ePaid2').value=x.paid2||'';$('eDealMsg').textContent='';$('dPartnerLbl').textContent=x.partner?((DATA.canPay?' ותגמול לשותף: ':' דרך שותף: ')+x.partner):'';document.querySelectorAll('#dDeal .pp').forEach(function(e){e.hidden=!x.partner||!DATA.canPay;});$('eLast').textContent=x.lastby?('עודכן לאחרונה: '+x.lastby):'';$('eNext').value=x.next;$('eEmail').value=x.email||'';$('eNotes').value=x.talk;$('eMsg').textContent='';
   $('dlg').showModal();
 }
 function save(){
   var x=CUR;if(!x)return;var b=$('eSave');btnLoad(b,true,'שומר...');$('eMsg').textContent='';
-  var p={action:'save',row:x.row,name:x.name,phone:x.phone,status:$('eStatus').value,next:$('eNext').value,notes:$('eNotes').value,owner:$('eOwner').value};
+  var p={action:'save',row:x.row,name:x.name,phone:x.phone,status:$('eStatus').value,next:$('eNext').value,notes:$('eNotes').value,owner:$('eOwner').value,email:$('eEmail').value.trim()};
+  if(p.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)){btnLoad(b,false);$('eMsg').textContent='המייל לא תקין.';return;}
   call(p).then(function(r){
     btnLoad(b,false);
-    if(r.ok){if(p.status==='נסגר'&&!x.close)x.close=today();x.status=p.status;x.next=p.next;x.talk=p.notes;x.owner=r.owner;x.lastby=r.lastby;$('eLast').textContent=r.lastby?('עודכן לאחרונה: '+r.lastby):'';$('eMsg').textContent='נשמר';render();toast('הליד נשמר');}
+    if(r.ok){if(p.status==='נסגר'&&!x.close)x.close=today();x.status=p.status;x.next=p.next;x.talk=p.notes;x.email=p.email.toLowerCase();x.owner=r.owner;x.lastby=r.lastby;$('eLast').textContent=r.lastby?('עודכן לאחרונה: '+r.lastby):'';$('eMsg').textContent='נשמר';render();toast('הליד נשמר');}
+    else if(r.error==='email'){$('eMsg').textContent='המייל לא תקין.';}
     else if(r.error==='changed'){$('eMsg').textContent='השורה השתנתה בגיליון. מרעננים, ואז לנסות שוב.';refresh();}
     else $('eMsg').textContent='לא נשמר. אפשר לנסות שוב.';
   }).catch(function(){btnLoad(b,false);$('eMsg').textContent='אין חיבור לשרת. לא נשמר.';});
@@ -512,7 +517,8 @@ $('dClose').addEventListener('click',function(){$('dlg').close();});
 $('eSave').addEventListener('click',save);
 document.querySelectorAll('.tabs button').forEach(function(t){t.addEventListener('click',function(){showTab(t.dataset.tab);});});
 /* ---------- calendar ---------- */
-var WK=weekStart(new Date()),EVENTS=[],SLOTS=['11:00','13:00','15:00'],MEETDAYS=[0,1,2],DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+var WK=curWeek(),EVENTS=[],SLOTS=['11:00','13:00','15:00'],MEETDAYS=[0,1,2],DN=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+function curWeek(){var n=new Date(),w=weekStart(n);return n.getDay()>=5?addDays(w,7):w;}
 function weekStart(d){var x=new Date(d.getFullYear(),d.getMonth(),d.getDate());x.setDate(x.getDate()-x.getDay());return x;}
 function addDays(d,n){var x=new Date(d);x.setDate(x.getDate()+n);return x;}
 function ymd(d){return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
@@ -561,7 +567,7 @@ function bkOpen(row,date,time){
   $('bkDate').value=date||ymd(addDays(WK,0)<new Date()?addDays(weekStart(new Date()),7):WK);
   $('bkTime').value=time||'11:00';$('bkDur').value='90';$('bkWarn').textContent='';
   var x=row&&DATA.items.filter(function(i){return String(i.row)===String(row);})[0];
-  $('bkAddr').value=x&&x.city?(', '+x.city):'';$('bkNotes').value=x?[x.plan,x.property,x.budget?('תקציב: '+x.budget):''].filter(Boolean).join('\n'):'';
+  $('bkAddr').value=x&&x.city?(', '+x.city):'';$('bkEmail').value=x&&x.email||'';$('bkNotes').value=x?[x.plan,x.property,x.budget?('תקציב: '+x.budget):''].filter(Boolean).join('\n'):'';
   $('bk').showModal();(x?$('bkAddr'):$('bkQ')).focus();if(x)$('bkAddr').setSelectionRange(0,0);
 }
 function bkSave(force){
@@ -573,9 +579,9 @@ function bkSave(force){
   var st=new Date(+p[0],+p[1]-1,+p[2],+h[0],+h[1]);
   if(st<new Date()){$('bkWarn').textContent='המועד כבר עבר.';return;}
   var b=$('bkSave');btnLoad(b,true,'קובע ושולח זימונים...');$('bkWarn').textContent='';
-  call({action:'book',row:x.row,name:x.name,phone:x.phone,start:st.toISOString(),mins:+$('bkDur').value,address:$('bkAddr').value,notes:$('bkNotes').value,force:!!force}).then(function(r){
+  call({action:'book',row:x.row,name:x.name,phone:x.phone,start:st.toISOString(),mins:+$('bkDur').value,address:$('bkAddr').value,email:$('bkEmail').value.trim(),notes:$('bkNotes').value,force:!!force}).then(function(r){
     btnLoad(b,false);
-    if(r.ok){x.status='נקבעה פגישה';x.next=r.next||x.next;if(r.owner)x.owner=r.owner;$('bk').close();if($('dlg').open)$('dlg').close();render();toast('הפגישה נקבעה והזימונים נשלחו');WK=weekStart(st);showTab('cal');}
+    if(r.ok){var be=$('bkEmail').value.trim().toLowerCase();if(/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(be))x.email=be;x.status='נקבעה פגישה';x.next=r.next||x.next;if(r.owner)x.owner=r.owner;$('bk').close();if($('dlg').open)$('dlg').close();render();toast('הפגישה נקבעה והזימונים נשלחו');WK=weekStart(st);showTab('cal');}
     else if(r.error==='busy'){if(confirm('יש כבר פגישה בזמן הזה: '+r.with+'. לקבוע בכל זאת?'))bkSave(true);}
     else if(r.error==='changed'){$('bkWarn').textContent='השורה השתנתה בגיליון. מרעננים, ואז לנסות שוב.';refresh();}
     else if(r.error==='auth'){$('bkWarn').textContent='היומן עוד לא מחובר. צריך לאשר הרשאה ב-Apps Script.';}
@@ -633,7 +639,7 @@ function renderLog(){var L=DATA.log||[];$('logRows').innerHTML=L.length?L.map(fu
 function showTab(name){document.querySelectorAll('.tabs button').forEach(function(o){o.setAttribute('aria-selected',o.dataset.tab===name?'true':'false');});try{var sel=document.querySelector('.tabs [data-tab='+name+']');if(sel&&sel.scrollIntoView)sel.scrollIntoView({inline:'center',block:'nearest',behavior:'smooth'});}catch(e){}['leads','cal','sources','log','pay','month'].forEach(function(n){$('tab-'+n).hidden=n!==name;});if(name==='cal')loadCal();if(name==='pay')renderPay();if(name==='month'){if(!$('mYm').value)$('mYm').value=ymd(new Date()).slice(0,7);loadMonth();}}
 $('wkPrev').addEventListener('click',function(){WK=addDays(WK,-7);loadCal();});
 $('wkNext').addEventListener('click',function(){WK=addDays(WK,7);loadCal();});
-$('wkToday').addEventListener('click',function(){WK=weekStart(new Date());loadCal();});
+$('wkToday').addEventListener('click',function(){WK=curWeek();loadCal();});
 $('bkNew').addEventListener('click',function(){bkOpen(null);});
 $('cal').addEventListener('click',function(e){var f=e.target.closest('[data-d]');if(f){bkOpen(null,f.dataset.d,f.dataset.t||'');return;}var o=e.target.closest('[data-open]');if(o){openLead(o.dataset.open);return;}var c=e.target.closest('[data-cx]');if(c)cancelEv(c.dataset.cx,c);});
 $('bkQ').addEventListener('input',bkList);
@@ -643,7 +649,7 @@ $('eDealSave').addEventListener('click',function(){if(!CUR)return;var p={close:$
 $('mLoad').addEventListener('click',loadMonth);$('mYm').addEventListener('change',loadMonth);$('mPrint').addEventListener('click',function(){window.print();});
 $('mOut').addEventListener('click',function(e){var a=e.target.closest('[data-open]');if(a){e.preventDefault();openLead(a.dataset.open);}});
 $('logRows').addEventListener('click',function(e){var a=e.target.closest('[data-open]');if(a){e.preventDefault();openLead(a.dataset.open);}});
-$('bkLead').addEventListener('change',function(){BKROW=this.value;var x=DATA.items.filter(function(i){return String(i.row)===String(BKROW);})[0];if(x&&!$('bkAddr').value.trim())$('bkAddr').value=x.city?(', '+x.city):'';});
+$('bkLead').addEventListener('change',function(){BKROW=this.value;var x=DATA.items.filter(function(i){return String(i.row)===String(BKROW);})[0];if(x&&!$('bkAddr').value.trim())$('bkAddr').value=x.city?(', '+x.city):'';if(x)$('bkEmail').value=x.email||'';});
 $('bkClose').addEventListener('click',function(){$('bk').close();});
 $('bkSave').addEventListener('click',function(){bkSave(false);});
 $('dActs').addEventListener('click',function(e){if(e.target.id==='dBook'&&CUR)bkOpen(CUR.row);if(e.target.id==='dNa'&&CUR)noAnswer(CUR,e.target);if(e.target.id==='dArch'&&CUR)setArch(CUR,!CUR.arch,e.target);});
