@@ -117,6 +117,7 @@ fbq('init','1623083018977894');fbq('track','PageView');
 <div class="q"><h2>פרטי התקשרות</h2></div>
 <div class="field"><label for="f-name">שם מלא</label><input id="f-name" name="name" autocomplete="name" required></div>
 <div class="field"><label for="f-phone">טלפון נייד</label><input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" dir="ltr" placeholder="05X-XXXXXXX" required></div>
+<div class="field"><label for="f-email">מייל (רשות)</label><input id="f-email" name="email" type="email" inputmode="email" autocomplete="email" dir="ltr" placeholder="name@gmail.com"></div>
 <div class="field" style="position:relative"><label for="f-city">עיר מגורים</label><input id="f-city" name="city" autocomplete="off" placeholder="הקלידו ובחרו מהרשימה" role="combobox" aria-autocomplete="list" aria-controls="citySug" aria-expanded="false" required><ul id="citySug" role="listbox" hidden></ul></div>
 <div class="field"><label for="f-notes">הערות נוספות (רשות)</label><textarea id="f-notes" name="notes"></textarea></div>
 <div class="hp" aria-hidden="true"><label for="f-web">אתר</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
@@ -271,7 +272,9 @@ form.addEventListener('submit',function(e){
   var btn=document.getElementById('sendBtn'); btn.disabled=true; btn.textContent='שולח...';
   var rg=regionOf(city); if(rg){A.region=rg.t;} Q=Q.filter(function(x){return !(x.k==='region'&&rg);}); QA=QA.filter(function(x){return !(x.k==='region'&&rg);});
   var id=Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-  send({type:'lead',id:id,name:name,phone:phone,city:city,notes:document.getElementById('f-notes').value.trim(),website:document.getElementById('f-web').value,
+  var email=document.getElementById('f-email').value.trim();
+  if(email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){err.textContent='כתובת המייל לא תקינה. אפשר גם להשאיר ריק.';btn.disabled=false;btn.textContent='שליחה';return;}
+  send({type:'lead',id:id,name:name,phone:phone,city:city,email:email,notes:document.getElementById('f-notes').value.trim(),website:document.getElementById('f-web').value,
         plan:A.plan||'',region:A.region||'',tab:'check',reason:classify()})
   .then(function(res){
     if(!res||res.ok!==true) throw new Error('bad');
