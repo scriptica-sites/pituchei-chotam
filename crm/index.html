@@ -231,6 +231,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
   .mhead .btn{flex:1}
   #toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
+td.dt{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -284,7 +285,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 <p class="count" id="count"></p>
 <div class="tbl leads"><table>
 <thead><tr>
-<th data-k="date">תאריך <span class="ar"></span></th>
+<th data-k="date">תאריך כניסה <span class="ar"></span></th>
 <th data-k="name">שם <span class="ar"></span></th>
 <th data-k="phone">טלפון</th>
 <th data-k="city">יישוב <span class="ar"></span></th>
@@ -502,8 +503,8 @@ function render(){
   var narch=DATA.items.length-it.length;$('count').textContent=f.length+' מתוך '+it.length+' לידים · פגישות ומעלה: '+met+(narch?' · בארכיון: '+narch:'');
   document.querySelectorAll('th[data-k]').forEach(function(th){var a=th.querySelector('.ar');if(a)a.textContent=th.dataset.k===SORT.k?(SORT.dir>0?'▲':'▼'):'';});
   if(!f.length){$('rows').innerHTML='<tr><td colspan="10" class="empty">אין לידים שמתאימים לסינון.</td></tr>';$('cards').innerHTML='<div class="empty">אין לידים שמתאימים לסינון.</div>';return;}
-  $('rows').innerHTML=f.map(function(x){return '<tr tabindex="0" data-row="'+x.row+'"><td>'+esc(x.date.slice(0,10))+'</td><td class="l"><b>'+esc(x.name)+'</b></td><td dir="ltr">'+esc(x.phone)+'</td><td>'+esc(x.city)+'</td><td class="l">'+kindTag(x)+esc(x.plan)+'</td><td class="l"><div class="tk">'+talkHtml(x)+'</div></td><td class="lvl">'+esc(x.level)+'</td><td>'+esc(x.srcLabel)+'</td><td class="own'+(x.owner?'':' none')+'">'+esc(x.owner||'—')+'</td><td><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+naBadge(x)+remBadge(x)+'</td></tr>';}).join('');
-  $('cards').innerHTML=f.map(function(x){return '<div class="lc '+kind(x)+'" tabindex="0" data-row="'+x.row+'"><div class="h"><b>'+esc(x.name)+kindTag(x)+'</b><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div><div class="m" dir="ltr" style="text-align:right">'+esc(x.phone)+'</div><div class="m">'+esc([x.city,x.plan].filter(Boolean).join(' · '))+'</div><div class="m">'+esc(x.date.slice(0,10))+' · '+esc(x.srcLabel)+(x.owner?' · אחראי: '+esc(x.owner):'')+naBadge(x)+remBadge(x)+'</div>'+(x.tags?'<div>'+tagsHtml(x)+'</div>':'')+(x.next||x.talk?'<div class="tk">'+talkHtml(x)+'</div>':'')+(function(){var t=(x.phone||'').replace(/\D/g,'');return t?'<div class="qa"><a href="tel:'+t+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>'+(x.arch?'':'<button type="button" class="nab" data-na="'+x.row+'">לא ענה +1</button>')+'</div>':'';})()+'</div>';}).join('');
+  $('rows').innerHTML=f.map(function(x){return '<tr tabindex="0" data-row="'+x.row+'"><td class="dt">'+esc(fmtIn(x.date))+'</td><td class="l"><b>'+esc(x.name)+'</b></td><td dir="ltr">'+esc(x.phone)+'</td><td>'+esc(x.city)+'</td><td class="l">'+kindTag(x)+esc(x.plan)+'</td><td class="l"><div class="tk">'+talkHtml(x)+'</div></td><td class="lvl">'+esc(x.level)+'</td><td>'+esc(x.srcLabel)+'</td><td class="own'+(x.owner?'':' none')+'">'+esc(x.owner||'—')+'</td><td><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+naBadge(x)+remBadge(x)+'</td></tr>';}).join('');
+  $('cards').innerHTML=f.map(function(x){return '<div class="lc '+kind(x)+'" tabindex="0" data-row="'+x.row+'"><div class="h"><b>'+esc(x.name)+kindTag(x)+'</b><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div><div class="m" dir="ltr" style="text-align:right">'+esc(x.phone)+'</div><div class="m">'+esc([x.city,x.plan].filter(Boolean).join(' · '))+'</div><div class="m">'+'נכנס: '+esc(fmtIn(x.date))+' · '+esc(x.srcLabel)+(x.owner?' · אחראי: '+esc(x.owner):'')+naBadge(x)+remBadge(x)+'</div>'+(x.tags?'<div>'+tagsHtml(x)+'</div>':'')+(x.next||x.talk?'<div class="tk">'+talkHtml(x)+'</div>':'')+(function(){var t=(x.phone||'').replace(/\D/g,'');return t?'<div class="qa"><a href="tel:'+t+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>'+(x.arch?'':'<button type="button" class="nab" data-na="'+x.row+'">לא ענה +1</button>')+'</div>':'';})()+'</div>';}).join('');
   renderSources();
 }
 function renderSources(){
@@ -516,7 +517,7 @@ function renderSources(){
 function openLead(row){
   var x=DATA.items.filter(function(i){return String(i.row)===String(row);})[0];if(!x)return;CUR=x;
   $('dName').innerHTML=esc(x.name||'ללא שם')+qfTag(x);
-  $('dSub').textContent=[x.date,x.srcLabel].filter(Boolean).join(' · ');
+  $('dSub').textContent=[x.date?'נכנס: '+fmtIn(x.date):'',x.srcLabel].filter(Boolean).join(' · ');
   var tel=(x.phone||'').replace(/\D/g,'');
   $('dActs').innerHTML=(tel?'<a class="btn" href="tel:'+tel+'">חיוג '+esc(x.phone)+'</a><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ עם הודעה מוכנה</a>':'<span class="note" style="margin:0">אין טלפון. לפנות דרך פייסבוק או אינסטגרם.</span>');
   $('dActs').insertAdjacentHTML('beforeend',waButtons(x)+'<button class="btn ghost" type="button" id="dBook">קביעת פגישה</button>'+(tel&&!x.arch?'<button class="btn ghost" type="button" id="dNa">לא ענה +1 ('+(Number(x.noans)||0)+'/'+NA_MAX+')</button>':'')+'<button class="btn ghost" type="button" id="dArch">'+(x.arch?'החזרה מהארכיון':'העברה לארכיון')+'</button>');
@@ -579,6 +580,7 @@ function setStatusTo(x,val){var prev=x.status;toast('שומר סטטוס: '+val,
 function naBadge(x){var n=Number(x.noans)||0;if(x.arch)return ' <span class="nabg arch">בארכיון</span>';return n?' <span class="nabg">לא ענה '+n+'/'+NA_MAX+'</span>':'';}
 function noAnswer(x,btn){btnLoad(btn,true,'שומר...');call({action:'save',row:x.row,name:x.name,phone:x.phone,noans:true}).then(function(r){btnLoad(btn,false);if(!r.ok){toast(r.error==='changed'?'השורה השתנתה בגיליון. מרעננים.':'לא נשמר','err');if(r.error==='changed')refresh();return;}x.noans=String(r.noans);x.status=r.status;x.talk=r.talk;x.arch=r.arch||'';if(r.owner)x.owner=r.owner;if($('dlg').open){if(x.arch)$('dlg').close();else openLead(x.row);}render();toast(x.arch?'אין מענה '+r.noans+' פעמים: הליד עבר ל"לא רלוונטי" ולארכיון':'נרשם: אין מענה ('+r.noans+'/'+NA_MAX+')');}).catch(function(){btnLoad(btn,false);toast('אין חיבור לשרת. לא נשמר.','err');});}
 function setArch(x,on,btn){btnLoad(btn,true,'שומר...');call({action:'save',row:x.row,name:x.name,phone:x.phone,archive:on}).then(function(r){btnLoad(btn,false);if(!r.ok){toast('לא נשמר','err');return;}x.arch=r.arch||'';if(!on)x.noans='';$('dlg').close();render();toast(on?'הליד הועבר לארכיון':'הליד הוחזר מהארכיון');}).catch(function(){btnLoad(btn,false);toast('אין חיבור לשרת. לא נשמר.','err');});}
+function fmtIn(d){var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);if(!m)return String(d||'');return m[3]+'.'+m[2]+'.'+m[1]+(m[4]?' '+('0'+m[4]).slice(-2)+':'+m[5]:'');}
 function rowClick(e){var nb=e.target.closest('[data-na]');if(nb){var xx=DATA.items.filter(function(i){return String(i.row)===nb.dataset.na;})[0];if(xx)noAnswer(xx,nb);return;}if(e.target.closest('select.st,a,button'))return;var r=e.target.closest('[data-row]');if(r)openLead(r.dataset.row);}
 function rowKey(e){if(e.target.closest('select.st'))return;if(e.key==='Enter'){var r=e.target.closest('[data-row]');if(r)openLead(r.dataset.row);}}
 ['rows','cards'].forEach(function(id){$(id).addEventListener('change',quickStatus);$(id).addEventListener('click',rowClick);$(id).addEventListener('keydown',rowKey);});
