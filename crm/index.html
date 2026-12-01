@@ -739,7 +739,31 @@ var saved=load('pc_key'),cached=null;try{cached=JSON.parse(load('pc_data')||'nul
 if(saved&&cached&&cached.ok){KEY=saved;DATA=cached;prep();$('login').hidden=true;$('app').hidden=false;render();$('upd').textContent='מעדכן...';
   call({action:'list'}).then(function(r){if(r.ok){store('pc_data',JSON.stringify(r));DATA=r;prep();render();if(!$('tab-pay').hidden)renderPay();}else if(r.error==='key'){store('pc_key',null);store('pc_data',null);location.reload();}}).catch(function(){$('upd').textContent='אין חיבור, מוצג מידע שמור';});}
 else if(saved){$('code').value=saved;login(saved);}
+
+// רואי 1.12: כפתור חזור בדפדפן/טלפון סוגר חלון פתוח או חוזר ללשונית הקודמת, במקום לצאת מהמערכת
+(function(){
+  if(!window.history||!history.pushState)return;
+  var NAV={ign:0,pend:0,t:null,after:[],stack:[]};
+  function cur(){var b=document.querySelector('.tabs button[aria-selected=true]');return b?b.dataset.tab:'leads';}
+  function push(st){if(NAV.pend||NAV.ign){NAV.after.push(st);return;}try{history.pushState(st,'');}catch(e){}}
+  function back(){NAV.pend++;if(!NAV.t)NAV.t=setTimeout(function(){var n=NAV.pend;NAV.pend=0;NAV.t=null;NAV.ign=1;history.go(-n);},0);}
+  try{history.replaceState({nav:'tab',tab:cur()},'');}catch(e){}
+  ['dlg','bk','ad'].forEach(function(id){
+    var d=$(id);if(!d)return;var orig=d.showModal.bind(d);
+    d.showModal=function(){var was=d.open;orig();if(!was&&!d._pushed){d._pushed=true;NAV.stack.push(id);push({nav:'dlg',id:id,tab:cur()});}};
+    d.addEventListener('close',function(){if(!d._pushed)return;d._pushed=false;var i=NAV.stack.lastIndexOf(id);if(i>=0)NAV.stack.splice(i,1);back();});
+  });
+  var origShow=showTab;
+  showTab=function(name){var was=cur();origShow(name);if(name!==was)push({nav:'tab',tab:name});};
+  window.addEventListener('popstate',function(ev){
+    if(NAV.ign){NAV.ign=0;var a=NAV.after;NAV.after=[];a.forEach(function(st){try{history.pushState(st,'');}catch(e){}});return;}
+    if(NAV.stack.length){var id=NAV.stack.pop(),d=$(id);if(d){d._pushed=false;if(d.open)d.close();}return;}
+    var st=ev.state;var t=(st&&st.tab)||'leads';if(t!==cur())origShow(t);
+  });
 })();
+
+})();
+
 </script>
 </body>
 </html>
