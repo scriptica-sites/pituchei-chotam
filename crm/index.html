@@ -562,7 +562,7 @@ function meetInfo(x){var m=DATA.meets&&DATA.meets[x.row];if(m)return {d:new Date
 function waTo(x,t){var d=(x.phone||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='972'+d.slice(1);return d?'https://wa.me/'+d+'?text='+encodeURIComponent(t):'';}
 function waMsg(x,type,mi){var f=(x.name||'').split(' ')[0],when=mi?(DNAMES[mi.d.getDay()]+' '+('0'+mi.d.getDate()).slice(-2)+'.'+('0'+(mi.d.getMonth()+1)).slice(-2)):'',hr=mi?hm(mi.d):'',loc=mi&&mi.loc?mi.loc:'';
   if(type==='ok')return 'שלום '+f+', תודה שקבעתם פגישה עם פיתוחי חותם.\nהפגישה נקבעה ליום '+when+' בשעה '+hr+(loc?', אצלכם ב'+loc:'')+'.\nגואל יגיע אליכם לפגישה, וייתכן שיתקשר לפני כן מהמספר 052-5143632.\nאם משהו משתנה אפשר לכתוב לי כאן.\nפיתוחי חותם';
-  if(type==='rem')return 'שלום '+f+', תזכורת לפגישה עם פיתוחי חותם מחר, '+when+' בשעה '+hr+(loc?', ב'+loc:'')+'.\nגואל יגיע מהמספר 052-5143632.\nנשמח אם תאשרו שהמועד עדיין מתאים.\nאם יש לכם תוכניות או היתר, כדאי שיהיו זמינים בפגישה.\nפיתוחי חותם';
+  if(type==='rem')return 'שלום '+f+', תזכורת לפגישה עם פיתוחי חותם מחר, '+when+' בשעה '+hr+(loc?', ב'+loc:'')+'.\nגואל ייצור איתכם קשר מהמספר 052-5143632.\nנשמח אם תאשרו שהמועד עדיין מתאים.\nאם יש לכם תוכניות או היתר, כדאי שיהיו זמינים בפגישה.\nפיתוחי חותם';
   return 'שלום '+f+', תודה שאירחתם אותנו היום, היה נעים להכיר ולשמוע על התוכניות שלכם.\nנמשיך איתכם לפי מה שסיכמנו בפגישה.\nלכל שאלה אפשר לכתוב לי כאן.\nפיתוחי חותם';}
 function waButtons(x){if(!(x.phone||'').replace(/\D/g,''))return '';var mi=meetInfo(x),o='';
   if(x.status==='נקבעה פגישה'&&mi){o+='<a class="wab" target="_blank" rel="noopener" href="'+waTo(x,waMsg(x,'ok',mi))+'">וואטסאפ: אישור פגישה</a><a class="wab" target="_blank" rel="noopener" href="'+waTo(x,waMsg(x,'rem',mi))+'">וואטסאפ: תזכורת יום לפני</a>';}
