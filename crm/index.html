@@ -232,7 +232,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
   #toast{bottom:calc(16px + env(safe-area-inset-bottom))}
 }
 td.dt{white-space:nowrap}
-.live{background:#FFF4D6;border:1px solid #E8C46A;color:#6B4A00;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px;line-height:1.5}.live .btn{margin-inline-start:6px;padding:4px 10px;font-size:13px}.nabg.live{background:#FFF4D6;color:#6B4A00}
+.live{background:#FFF4D6;border:1px solid #E8C46A;color:#6B4A00;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px;line-height:1.5}.live .btn{margin-inline-start:6px;padding:4px 10px;font-size:13px}.nabg.live{background:#FFF4D6;color:#6B4A00}.nabg.live.hot,.live.hot{background:#FDE2E1;color:#8A1C1C;border-color:#E9A3A0}
 </style>
 </head>
 <body>
@@ -743,15 +743,16 @@ if(saved&&cached&&cached.ok){KEY=saved;DATA=cached;prep();$('login').hidden=true
   call({action:'list'}).then(function(r){if(r.ok){store('pc_data',JSON.stringify(r));DATA=r;prep();render();if(!$('tab-pay').hidden)renderPay();}else if(r.error==='key'){store('pc_key',null);store('pc_data',null);location.reload();}}).catch(function(){$('upd').textContent='אין חיבור, מוצג מידע שמור';});}
 else if(saved){$('code').value=saved;login(saved);}
 
-// רואי 2.12: סנכרון בין משתמשים. בדיקת שינויים כל 15 שניות, תג "בשיחה" ו"עודכן עכשיו", והגנה מדריסה בשמירה
+// רואי 2.12: סנכרון בין משתמשים. בדיקת שינויים כל 5 שניות, תג "בשיחה" ו"עודכן עכשיו", והגנה מדריסה בשמירה
 var SYNC={v:null,busy:false,full:0};
 function lbUser(s){return String(s||'').replace(/\s+\d{1,2}\.\d{1,2}\s+\d{1,2}:\d{2}$/,'').trim();}
 function lbMin(s){var m=String(s||'').match(/(\d{1,2})\.(\d{1,2})\s+(\d{1,2}):(\d{2})$/);if(!m)return null;var n=new Date(),d=new Date(n.getFullYear(),+m[2]-1,+m[1],+m[3],+m[4]);if(d-n>864e5)d.setFullYear(d.getFullYear()-1);return Math.max(0,Math.round((n-d)/6e4));}
 function ago(mi){return mi<1?'עכשיו':'לפני '+mi+' דק\'';}
 function callInfo(x){var c=(DATA.calling||{})[x.row];if(!c)return null;var p=String(c).split('|'),mi=Math.round((Date.now()-Number(p[1]))/6e4);if(!(mi<=20))return null;return {u:p[0],m:Math.max(0,mi)};}
-function liveTag(x){var c=callInfo(x);if(c&&c.u!==DATA.me)return ' <span class="nabg live">בשיחה: '+esc(c.u)+'</span>';var u=lbUser(x.lastby),mi=lbMin(x.lastby);if(u&&u!==DATA.me&&mi!=null&&mi<=60)return ' <span class="nabg live">'+esc(u)+' '+ago(mi)+'</span>';return '';}
-function liveMsg(x){var o=[],c=callInfo(x);if(c&&c.u!==DATA.me)o.push(c.u+' התחיל/ה שיחה עם הליד '+ago(c.m)+'. לבדוק איתו/ה לפני שמתקשרים.');var u=lbUser(x.lastby),mi=lbMin(x.lastby);if(u&&u!==DATA.me&&mi!=null&&mi<=120)o.push(u+' עדכן/ה את הליד '+ago(mi)+'.');return o.join(' ');}
-function showLiveText(t){var el=$('dLive');el.hidden=!t;el.textContent=t||'';}
+function openInfo(x){var c=(DATA.opened||{})[x.row];if(!c)return null;var p=String(c).split('|');if(p[0]===DATA.me||!(Date.now()-Number(p[2]||p[1])<100000))return null;var d=new Date(Number(p[1]));return {u:p[0],t:('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2)};}
+function liveTag(x){var o=openInfo(x);if(o)return ' <span class="nabg live hot">פתוח אצל '+esc(o.u)+'</span>';var c=callInfo(x);if(c&&c.u!==DATA.me)return ' <span class="nabg live">בשיחה: '+esc(c.u)+'</span>';var u=lbUser(x.lastby),mi=lbMin(x.lastby);if(u&&u!==DATA.me&&mi!=null&&mi<=60)return ' <span class="nabg live">'+esc(u)+' '+ago(mi)+'</span>';return '';}
+function liveMsg(x){var o=[],op=openInfo(x);if(op)o.push('הכרטיס פתוח עכשיו אצל '+op.u+' (מ-'+op.t+'). כנראה בשיחה או בטיפול. לא להתקשר ולא לשנות בלי לבדוק איתו/ה.');var c=callInfo(x);if(c&&c.u!==DATA.me)o.push(c.u+' התחיל/ה שיחה עם הליד '+ago(c.m)+'. לבדוק איתו/ה לפני שמתקשרים.');var u=lbUser(x.lastby),mi=lbMin(x.lastby);if(u&&u!==DATA.me&&mi!=null&&mi<=120)o.push(u+' עדכן/ה את הליד '+ago(mi)+'.');return o.join(' ');}
+function showLiveText(t){var el=$('dLive');el.hidden=!t;el.textContent=t||'';el.classList.toggle('hot',/פתוח עכשיו אצל/.test(t||''));}
 function syncList(r){var open=$('dlg').open&&CUR?CUR:null;store('pc_data',JSON.stringify(r));DATA=r;prep();
   var ae=document.activeElement;if(!(ae&&ae.matches&&ae.matches('select.st')))render();
   if(!$('tab-board').hidden&&typeof renderBoard==='function')renderBoard();
@@ -766,10 +767,15 @@ function poll(force){
     if(pg&&pg.ok&&pg.v===SYNC.v)return null;if(pg&&pg.ok)SYNC.v=pg.v;
     return post({action:'list'}).then(function(r){if(r.ok){SYNC.full=Date.now();syncList(r);}});
   }).then(function(){SYNC.busy=false;},function(){SYNC.busy=false;});}
-setInterval(poll,15000);
+setInterval(poll,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll(true);});
 window.addEventListener('focus',function(){poll();});
-var _openLead=openLead;openLead=function(row){_openLead(row);if(CUR)showLiveText(liveMsg(CUR));poll(true);};
+function markOpen(row,on,keep){try{fetch(API,{method:'POST',keepalive:!!keep,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'crm',key:KEY,action:'open',row:Number(row),on:!!on})}).catch(function(){});}catch(e){}}
+var OPEN={row:null,hb:null};
+function openStop(keep){if(OPEN.row){markOpen(OPEN.row,false,keep);}clearInterval(OPEN.hb);OPEN.row=null;}
+var _openLead=openLead;openLead=function(row){if(OPEN.row&&String(OPEN.row)!==String(row))openStop();_openLead(row);if(CUR){showLiveText(liveMsg(CUR));if(String(OPEN.row)!==String(row)){OPEN.row=row;markOpen(row,true);clearInterval(OPEN.hb);OPEN.hb=setInterval(function(){if(OPEN.row&&$('dlg').open)markOpen(OPEN.row,true);},30000);}}poll(true);};
+$('dlg').addEventListener('close',function(){openStop();});
+window.addEventListener('pagehide',function(){openStop(true);});
 $('dlg').addEventListener('click',function(e){if(e.target.id==='dReload'&&CUR){var r=CUR.row;showLiveText('');_openLead(r);}});
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="wa.me"]');if(!a||!DATA)return;var h=a.closest('[data-row]'),row=h?h.dataset.row:($('dlg').open&&CUR?CUR.row:null);if(!row)return;DATA.calling=DATA.calling||{};DATA.calling[row]=DATA.me+'|'+Date.now();
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'crm',key:KEY,action:'calling',row:Number(row)})}).catch(function(){});},true);
