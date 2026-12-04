@@ -440,7 +440,8 @@ var COLS=['date','status','name','phone','city','region','plan','property','perm
 var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','נסגר':'s-won','לא רלוונטי':'s-lost'};
 var LABELS={region:'אזור',plan:'מה מתכננים',property:'פרטי הנכס',permit:'היתר',budget:'תקציב',when:'מתי מתחילים',architect:'אדריכל',notes:'הערות הלקוח',src:'קוד מקור',partner:'שותף מפנה',reason:'רמת רלוונטיות'};
 function $(id){return document.getElementById(id);}
-function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+if(window.top!==window.self){document.documentElement.style.display='none';try{window.top.location=window.location.href;}catch(e){}} // רואי 4.12: לא נטען בתוך אתר אחר
 function stg(k){return k==='pc_key'?localStorage:sessionStorage;}
 function store(k,v){try{if(v==null)stg(k).removeItem(k);else stg(k).setItem(k,v);}catch(e){}}
 function load(k){try{return stg(k).getItem(k);}catch(e){return null;}}
