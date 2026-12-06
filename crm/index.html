@@ -437,7 +437,7 @@ td[dir=ltr]{white-space:nowrap}#rows td:last-child{min-width:130px;max-width:160
 var API='https://script.google.com/macros/s/AKfycbyNUXPd1BSIjdQEL42h5gQDsNkdEEv_D5m2NzTy1FWrrwUiMT7t7I2DOorCZkyt8O8FnA/exec';
 var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='', CUR=null;
 var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch','email','remind','tags'];
-var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','נסגר':'s-won','לא רלוונטי':'s-lost'};
+var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
 var LABELS={region:'אזור',plan:'מה מתכננים',property:'פרטי הנכס',permit:'היתר',budget:'תקציב',when:'מתי מתחילים',architect:'אדריכל',notes:'הערות הלקוח',src:'קוד מקור',partner:'שותף מפנה',reason:'רמת רלוונטיות'};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -457,7 +457,7 @@ function waLink(x){var d=(x.phone||'').replace(/\D/g,'');if(d.indexOf('0')===0)d
   var hi='שלום '+first+', כאן '+who+'. ',na=Number(x.noans)||0,st=x.status,t;
   if(st==='אין מענה'&&na>=2)t=hi+'ניסינו כמה פעמים להשיג אותך לגבי הפנייה שלך'+what+'. אם זה עדיין רלוונטי, אפשר לכתוב '+(who==='פיתוחי חותם'?'לנו':'לי')+' כאן שעה נוחה ונחזור אליך. ואם כבר לא, נשמח לעדכון.';
   else if(st==='אין מענה')t=hi+'ניסינו להשיג אותך בטלפון לגבי הפנייה שלך'+what+' ולא הצלחנו לתפוס אותך. מתי יהיה לך נוח שנדבר כמה דקות?';
-  else if(st==='היה בפגישה')t=''; // רואי 6.12: אחרי פגישה עדן מטפלת, בלי הודעה מוכנה
+  else if(['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה'].indexOf(st)>=0)t=''; // רואי 6.12: אחרי פגישה עדן מטפלת, בלי הודעה מוכנה
   else if(st==='בטיפול'||st==='מעקב עתידי')t='שלום '+first+', כאן '+who+', בהמשך לשיחה שלנו'+(x.plan?' לגבי '+x.plan:'')+'. מתי יהיה לך נוח שנדבר שוב כמה דקות?';
   else t=hi+'קיבלנו את פנייתך'+what+'. מתי יהיה לך נוח לשוחח כמה דקות?';
   return 'https://wa.me/'+d+(t?'?text='+encodeURIComponent(t):'');}
@@ -511,7 +511,7 @@ function filtered(){
 }
 function render(){
   var it=DATA.items.filter(function(x){return !x.arch;}),c=function(s){return it.filter(function(x){return x.status===s;}).length;};
-  var met=it.filter(function(x){return ['נקבעה פגישה','היה בפגישה','נסגר'].indexOf(x.status)>=0;}).length;
+  var met=it.filter(function(x){return ['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(x.status)>=0;}).length;
   var S=[['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['לבדיקה','לבדיקה',c('לבדיקה')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')],['__due','לחזור היום',it.filter(function(x){return ['due','today'].indexOf(remState(x))>=0;}).length]];
   $('stats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(FILTER_STAT===s[0]&&!$('fStatus').value?'true':'false')+'"><b>'+s[2]+'</b><span>'+esc(s[1])+'</span></button>';}).join('');
   var f=filtered();
@@ -525,7 +525,7 @@ function render(){
 function renderSources(){
   var agg={};
   Object.keys(DATA.sources||{}).forEach(function(k){var n=k==='direct'?'כניסה ישירה':(DATA.codes[k]||(k==='gag'?'קמפיין עליות גג':k));agg[n]=agg[n]||{visit:0,start:0,lead:0,rows:0,meet:0,won:0};agg[n].visit+=DATA.sources[k].visit;agg[n].start+=DATA.sources[k].start;agg[n].lead+=DATA.sources[k].lead;});
-  DATA.items.forEach(function(x){var n=x.srcLabel;agg[n]=agg[n]||{visit:0,start:0,lead:0,rows:0,meet:0,won:0};agg[n].rows++;if(['נקבעה פגישה','היה בפגישה','נסגר'].indexOf(x.status)>=0)agg[n].meet++;if(x.status==='נסגר')agg[n].won++;});
+  DATA.items.forEach(function(x){var n=x.srcLabel;agg[n]=agg[n]||{visit:0,start:0,lead:0,rows:0,meet:0,won:0};agg[n].rows++;if(['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(x.status)>=0)agg[n].meet++;if(x.status==='נסגר')agg[n].won++;});
   var keys=Object.keys(agg).sort(function(a,b){return agg[b].rows-agg[a].rows||agg[b].visit-agg[a].visit;});
   $('srcRows').innerHTML=keys.length?keys.map(function(k){var a=agg[k];return '<tr><td class="l"><b>'+esc(k)+'</b></td><td>'+a.visit+'</td><td>'+a.start+'</td><td>'+a.lead+'</td><td>'+a.rows+'</td><td>'+a.meet+'</td><td>'+a.won+'</td></tr>';}).join(''):'<tr><td colspan="7" class="empty">עוד אין נתונים.</td></tr>';
 }
@@ -715,7 +715,7 @@ function loadMonth(){
 }
 function renderMonth(ym,r){
   var it=DATA.items,nw=it.filter(function(x){return inMonth(x.date,ym);});
-  var MET=['נקבעה פגישה','היה בפגישה','נסגר'];
+  var MET=['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'];
   var closed=it.filter(function(x){return inMonth(x.close,ym);});
   var nowD=new Date(),mt=r.meetings||[],held=mt.filter(function(e){return new Date(e.start)<nowD;}).length;
   var bySrc={};nw.forEach(function(x){var k=x.srcLabel;bySrc[k]=bySrc[k]||{n:0,ph:0,met:0,won:0};bySrc[k].n++;if((x.phone||'').replace(/\D/g,'').length>=9)bySrc[k].ph++;if(MET.indexOf(x.status)>=0)bySrc[k].met++;if(x.status==='נסגר')bySrc[k].won++;});
