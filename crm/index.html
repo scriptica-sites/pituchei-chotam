@@ -451,7 +451,16 @@ function btnLoad(b,on,txt){if(on){if(!b.dataset.t)b.dataset.t=b.innerHTML;b.inne
 var TT;function toast(msg,kind,spin){var el=$('toast');clearTimeout(TT);el.className='on'+(kind==='err'?' err':'');el.innerHTML=(spin?'<span class="spin" aria-hidden="true"></span>':'')+esc(msg);if(!spin)TT=setTimeout(function(){el.className='';},kind==='err'?4000:1800);}
 function level(x){var r=x.reason||'';return /גבוהה/.test(r)?'גבוהה':/בינונית/.test(r)?'בינונית':/נמוכה/.test(r)?'נמוכה':/בדיקה|לא זוהה|לסינון/.test(r)?'לבדיקה':'';}
 function srcName(x){if(x.partner)return x.partner;var s=x.src||'';if(!s||s==='direct')return 'כניסה ישירה';if(DATA.codes[s])return DATA.codes[s];if(s==='gag')return 'קמפיין עליות גג';return s;}
-function waLink(x){var d=(x.phone||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='972'+d.slice(1);var first=(x.name||'').split(' ')[0];var what=x.plan?(' בנושא '+x.plan):'';var t='שלום '+first+', כאן פיתוחי חותם. קיבלנו את פנייתך'+what+'. מתי יהיה לך נוח לשוחח כמה דקות?';return 'https://wa.me/'+d+'?text='+encodeURIComponent(t);}
+function waLink(x){var d=(x.phone||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='972'+d.slice(1);var first=(x.name||'').split(' ')[0];var what=x.plan?(' בנושא '+x.plan):'';
+  // רואי 6.12: הנוסח משתנה לפי סטטוס ומספר ניסיונות, והשולח לפי המשתמש המחובר
+  var me=String(DATA.me||''),who=/כפיר/.test(me)?'כפיר מפיתוחי חותם':/רואי/.test(me)?'רואי מפיתוחי חותם':/עדן/.test(me)?'עדן מפיתוחי חותם':'פיתוחי חותם';
+  var hi='שלום '+first+', כאן '+who+'. ',na=Number(x.noans)||0,st=x.status,t;
+  if(st==='אין מענה'&&na>=2)t=hi+'ניסינו כמה פעמים להשיג אותך לגבי הפנייה שלך'+what+'. אם זה עדיין רלוונטי, אפשר לכתוב '+(who==='פיתוחי חותם'?'לנו':'לי')+' כאן שעה נוחה ונחזור אליך. ואם כבר לא, נשמח לעדכון.';
+  else if(st==='אין מענה')t=hi+'ניסינו להשיג אותך בטלפון לגבי הפנייה שלך'+what+' ולא הצלחנו לתפוס אותך. מתי יהיה לך נוח שנדבר כמה דקות?';
+  else if(st==='היה בפגישה')t=hi+'תודה על הפגישה עם גואל. רציתי לבדוק אם יש שאלות ומתי נוח לך שנדבר על הצעד הבא?';
+  else if(st==='בטיפול'||st==='מעקב עתידי')t=hi+'רציתי לבדוק איפה עומדת הפנייה שלך'+what+'. מתי יהיה לך נוח שנדבר כמה דקות?';
+  else t=hi+'קיבלנו את פנייתך'+what+'. מתי יהיה לך נוח לשוחח כמה דקות?';
+  return 'https://wa.me/'+d+'?text='+encodeURIComponent(t);}
 
 function login(code){
   KEY=code.trim().toUpperCase();btnLoad($('lbtn'),true,'מתחבר...');$('lerr').textContent='';$('lstat').innerHTML='טוען את הלידים מהגיליון, זה לוקח כמה שניות';
