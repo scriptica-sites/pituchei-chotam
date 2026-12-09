@@ -160,6 +160,7 @@ body.nopay .payonly{display:none!important}
 .ev .a{display:flex;gap:10px;margin-top:4px;flex-wrap:wrap}
 .ev .a a,.ev .a button{font-size:13px;color:var(--ink);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
 .ev .a button.cx{color:var(--err)}
+.qmv{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:6px}.qmv input{font:inherit;font-size:14px;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:#fff}.qmv .btn.sm{padding:4px 12px;font-size:13px}.qmv .lnk{background:none;border:0;text-decoration:underline;cursor:pointer;font-size:13px;color:var(--ink2)}
 .free{border:1.5px dashed var(--line);border-radius:10px;padding:8px 10px;background:var(--cream);color:var(--ink2);font-size:14px;cursor:pointer;text-align:right;min-height:44px;display:flex;justify-content:space-between;align-items:center}
 .free:hover{border-color:var(--gold);color:var(--ink)}
 .free b{font-weight:700}
@@ -406,6 +407,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <label for="eStatus">סטטוס</label><select id="eStatus"></select>
 <label for="eOwner">אחראי על הליד</label><select id="eOwner"></select>
 <label for="eNoans">ניסיונות ללא מענה (0 עד 10)</label><input id="eNoans" type="number" min="0" max="10" step="1" inputmode="numeric">
+<label for="eCity">יישוב / כתובת הלקוח</label><input id="eCity" autocomplete="off" placeholder="למשל: נווה ירק, הזית 12">
 <label for="eEmail">מייל הלקוח</label><input id="eEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" dir="ltr">
 <label for="eNext">צעד הבא</label><input id="eNext" placeholder="למשל: לחזור ביום ראשון בבוקר">
 <label for="eRemind">תזכורת לחזור (תאריך ושעה)</label><input id="eRemind" type="datetime-local" step="900">
@@ -592,12 +594,12 @@ function openLead(row){
   $('dActs').insertAdjacentHTML('beforeend',waButtons(x)+(futureMeet(x.row)?'<button class="btn ghost" type="button" id="dMove">שינוי מועד הפגישה</button>':'<button class="btn ghost" type="button" id="dBook">קביעת פגישה</button>')+(tel&&!x.arch?'<button class="btn ghost" type="button" id="dNa">לא ענה +1 ('+(Number(x.noans)||0)+'/'+NA_MAX+')</button>':'')+'<button class="btn ghost" type="button" id="dArch">'+(x.arch?'החזרה מהארכיון':'העברה לארכיון')+'</button>');
   var qm=qfMiss(x);
   $('dKv').innerHTML=(qm&&qm.length?'<dt>שאלון</dt><dd style="color:#8A4B08;font-weight:600">לא השלים. לשאול בשיחה: '+esc(qm.join(', '))+'</dd>':'')+'<dt>יישוב</dt><dd>'+esc(x.city||'לא צוין')+'</dd>'+Object.keys(LABELS).filter(function(k){return x[k]&&k!=='src';}).map(function(k){return '<dt>'+LABELS[k]+'</dt><dd>'+esc(x[k])+'</dd>';}).join('');
-  $('eStatus').value=x.status;$('eOwner').value=x.owner||'';$('eClose').value=x.close||'';$('eReward').value=x.reward||'';$('eFirst').value=x.firstpay||'';$('ePaid1').value=x.paid1||'';$('ePaid2').value=x.paid2||'';$('eDealMsg').textContent='';$('dPartnerLbl').textContent=x.partner?((DATA.canPay?' ותגמול לשותף: ':' דרך שותף: ')+x.partner):'';document.querySelectorAll('#dDeal .pp').forEach(function(e){e.hidden=!x.partner||!DATA.canPay;});$('eLast').textContent=x.lastby?('עודכן לאחרונה: '+x.lastby):'';$('eNext').value=x.next;$('eEmail').value=x.email||'';$('eNoans').value=Number(x.noans)||0;$('eRemind').value=(x.remind||'').replace(/^'/,'').slice(0,16);$('eTags').value=x.tags||'';syncChips();$('eNotes').value=x.talk;$('eMsg').textContent='';
+  $('eStatus').value=x.status;$('eOwner').value=x.owner||'';$('eClose').value=x.close||'';$('eReward').value=x.reward||'';$('eFirst').value=x.firstpay||'';$('ePaid1').value=x.paid1||'';$('ePaid2').value=x.paid2||'';$('eDealMsg').textContent='';$('dPartnerLbl').textContent=x.partner?((DATA.canPay?' ותגמול לשותף: ':' דרך שותף: ')+x.partner):'';document.querySelectorAll('#dDeal .pp').forEach(function(e){e.hidden=!x.partner||!DATA.canPay;});$('eLast').textContent=x.lastby?('עודכן לאחרונה: '+x.lastby):'';$('eNext').value=x.next;$('eEmail').value=x.email||'';$('eCity').value=x.city||'';$('eNoans').value=Number(x.noans)||0;$('eRemind').value=(x.remind||'').replace(/^'/,'').slice(0,16);$('eTags').value=x.tags||'';syncChips();$('eNotes').value=x.talk;$('eMsg').textContent='';
   $('dlg').showModal();
 }
 function save(){
   var x=CUR;if(!x)return;var b=$('eSave');btnLoad(b,true,'שומר...');$('eMsg').textContent='';
-  var p={action:'save',row:x.row,base:x.lastby||'',name:x.name,phone:x.phone,status:$('eStatus').value,next:$('eNext').value,notes:$('eNotes').value,owner:$('eOwner').value,email:$('eEmail').value.trim()};
+  var p={action:'save',row:x.row,base:x.lastby||'',name:x.name,phone:x.phone,status:$('eStatus').value,next:$('eNext').value,notes:$('eNotes').value,owner:$('eOwner').value,email:$('eEmail').value.trim(),city:$('eCity').value.trim()};
   p.remind=$('eRemind').value.slice(0,16);p.tags=$('eTags').value.split(',').map(function(t){return t.trim();}).filter(Boolean).join(', ');
   var nav=Math.max(0,Math.min(10,parseInt($('eNoans').value,10)||0));if(nav!==(Number(x.noans)||0))p.noansSet=nav;
   if(p.email&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(p.email)){btnLoad(b,false);$('eMsg').textContent='המייל לא תקין.';return;}
@@ -605,7 +607,7 @@ function save(){
   if(MEETST.indexOf(p.status)>=0&&p.status!==x.status&&!futureMeet(x.row)){btnLoad(b,false);$('eMsg').textContent='כדי לסמן "'+p.status+'" קובעים את הפגישה בכפתור "קביעת פגישה" למעלה. הסטטוס יתעדכן לבד.';return;}
   call(p).then(function(r){
     btnLoad(b,false);
-    if(r.ok){if(p.status==='נסגר'&&!x.close)x.close=today();x.status=p.status;x.next=p.next;x.talk=p.notes;x.email=p.email.toLowerCase();if(p.noansSet!=null)x.noans=p.noansSet?String(p.noansSet):'';x.remind=(r.remind!=null?r.remind:p.remind);x.tags=p.tags;x.owner=r.owner;x.lastby=r.lastby;$('eLast').textContent=r.lastby?('עודכן לאחרונה: '+r.lastby):'';$('eMsg').textContent='נשמר';render();toast('הליד נשמר');afterSt(x,p.status);}
+    if(r.ok){if(p.status==='נסגר'&&!x.close)x.close=today();x.status=p.status;x.next=p.next;x.talk=p.notes;x.email=p.email.toLowerCase();x.city=p.city;if(p.noansSet!=null)x.noans=p.noansSet?String(p.noansSet):'';x.remind=(r.remind!=null?r.remind:p.remind);x.tags=p.tags;x.owner=r.owner;x.lastby=r.lastby;$('eLast').textContent=r.lastby?('עודכן לאחרונה: '+r.lastby):'';$('eMsg').textContent='נשמר';render();toast('הליד נשמר');afterSt(x,p.status);}
     else if(r.error==='email'){$('eMsg').textContent='המייל לא תקין.';}
     else if(r.error==='stale'){x.lastby=r.lastby;$('eMsg').textContent='השינויים לא נשמרו: הליד עודכן בינתיים ע"י '+lbUser(r.lastby)+' (סטטוס: '+(r.status||'-')+(r.next?', צעד הבא: '+r.next:'')+'). מה שהזנת נשאר בטופס. לשמירה בכל זאת, יש ללחוץ שוב על "שמירה".';showLiveText('הליד עודכן ע"י '+lbUser(r.lastby)+' בזמן שהכרטיס היה פתוח. הערות השיחה שלו: '+(r.talk||'-'));poll(true);}
     else if(r.error==='changed'){$('eMsg').textContent='השורה השתנתה בגיליון. מרעננים, ואז לנסות שוב.';refresh();}
@@ -693,7 +695,7 @@ function renderCal(){
     items.forEach(function(it){
       if(it.free){html+=past?'':'<button type="button" class="free" data-d="'+k+'" data-t="'+it.t+'"><b>'+it.t+'</b><span>פנוי · קביעה</span></button>';return;}
       var e=it.ev,addr=e.loc?'<a target="_blank" rel="noopener" href="https://waze.com/ul?q='+encodeURIComponent(e.loc)+'&navigate=yes">ניווט</a>':'';
-      html+='<div class="ev"><span class="t">'+hm(e.s)+'–'+hm(e.e)+'</span><span class="n">'+esc(e.title.replace(/^פגישה:\s*/,''))+'</span>'+(e.loc?'<span class="l">'+esc(e.loc)+'</span>':'')+'<span class="a">'+(e.row?'<button type="button" data-open="'+esc(e.row)+'">כרטיס ליד</button>':'')+addr+(past||!e.row?'':'<button type="button" data-mv="'+esc(e.id)+'">שינוי מועד</button>')+(past?'':'<button type="button" class="cx" data-cx="'+esc(e.id)+'">ביטול</button>')+'</span></div>';
+      html+='<div class="ev"><span class="t">'+hm(e.s)+'–'+hm(e.e)+'</span><span class="n">'+esc(e.title.replace(/^פגישה:\s*/,''))+'</span>'+(e.loc?'<span class="l">'+esc(e.loc)+'</span>':'')+'<span class="a">'+(e.row?'<button type="button" data-open="'+esc(e.row)+'">כרטיס ליד</button>':'')+addr+(past||!e.row?'':'<button type="button" data-qm="'+esc(e.id)+'">שינוי מועד</button>')+(past?'':'<button type="button" class="cx" data-cx="'+esc(e.id)+'">ביטול</button>')+'</span></div>';
     });
     if(!past)html+='<button type="button" class="other" data-d="'+k+'" data-t="">שעה אחרת</button>';
     html+='</div>';
@@ -748,6 +750,20 @@ function bkSave(force){
     else $('bkWarn').textContent='הפגישה לא נקבעה. אפשר לנסות שוב.';
   }).catch(function(){btnLoad(b,false);$('bkWarn').textContent='אין חיבור לשרת. הפגישה לא נקבעה.';});
 }
+// רואי 9.12: שינוי מועד מהיר ביומן, בלי לפתוח כרטיס
+function qmOpen(btn){var ev=EVENTS.filter(function(z){return z.id===btn.dataset.qm;})[0];if(!ev)return;var box=btn.closest('.ev');var a=box.querySelector('.a');
+  a.outerHTML='<div class="qmv"><input type="date" class="qd" value="'+ymd(ev.s)+'" aria-label="תאריך חדש"><input type="time" class="qt" step="900" value="'+hm(ev.s)+'" aria-label="שעה חדשה"><button type="button" class="btn sm" data-qs="'+esc(ev.id)+'">עדכון</button><button type="button" class="lnk" data-qc="1">ביטול</button></div>';
+  var d=box.querySelector('.qd');if(d)d.focus();}
+function qmSave(btn,force){var ev=EVENTS.filter(function(z){return z.id===btn.dataset.qs;})[0];if(!ev)return;var box=btn.closest('.ev'),d=box.querySelector('.qd').value,t=box.querySelector('.qt').value;
+  if(!d||!t){toast('חסר תאריך או שעה','err');return;}var st=new Date(d+'T'+t);if(st<new Date()){toast('המועד החדש עבר','err');return;}
+  var x=DATA.items.filter(function(i){return String(i.row)===String(ev.row);})[0];if(!x){toast('הליד לא נמצא. אפשר לשנות מתוך הכרטיס.','err');return;}
+  var mins=Math.round((ev.e-ev.s)/60000)||90;btnLoad(btn,true,'מעדכן...');
+  call({action:'book',row:x.row,name:x.name,phone:x.phone,start:st.toISOString(),mins:mins,address:ev.loc||'',email:'',notes:'',force:!!force,moveId:ev.id}).then(function(r){btnLoad(btn,false);
+    if(r.ok){x.status=(POSTM.indexOf(x.status)>=0||x.status==='נקבעה פגישת סגירה')?'נקבעה פגישת סגירה':'נקבעה פגישה';x.next=r.next||x.next;if(r.owner)x.owner=r.owner;DATA.meets=DATA.meets||{};DATA.meets[x.row]={s:st.toISOString(),e:new Date(st.getTime()+mins*60000).toISOString(),loc:ev.loc||'',id:r.id};render();toast('המועד עודכן ל-'+fmtMeet(st)+', כפיר והמשרד קיבלו עדכון');WK=weekStart(st);loadCal();if((x.phone||'').replace(/\D/g,'')&&confirm('לשלוח ללקוח עכשיו בוואטסאפ את המועד החדש?'))window.open(waTo(x,waMsg(x,'ok',meetInfo(x))),'_blank');}
+    else if(r.error==='busy'){if(confirm('יש כבר פגישה בזמן הזה: '+r.with+'. לקבוע בכל זאת?'))qmSave(btn,true);}
+    else if(r.error==='notfound'){toast('הפגישה לא נמצאה ביומן (אולי בוטלה)','err');loadCal();}
+    else toast('המועד לא עודכן. אפשר לנסות שוב.','err');
+  }).catch(function(){btnLoad(btn,false);toast('אין חיבור לשרת. לא עודכן.','err');});}
 function cancelEv(id,btn){
   var e=EVENTS.filter(function(x){return x.id===id;})[0];if(!e)return;
   if(!confirm('לבטל את הפגישה עם '+e.title.replace(/^פגישה:\s*/,'')+' ב-'+dm(e.s)+' '+hm(e.s)+'?'))return;
@@ -801,7 +817,7 @@ $('wkPrev').addEventListener('click',function(){WK=addDays(WK,-7);loadCal();});
 $('wkNext').addEventListener('click',function(){WK=addDays(WK,7);loadCal();});
 $('wkToday').addEventListener('click',function(){WK=curWeek();loadCal();});
 $('bkNew').addEventListener('click',function(){bkOpen(null);});
-$('cal').addEventListener('click',function(e){var f=e.target.closest('[data-d]');if(f){bkOpen(null,f.dataset.d,f.dataset.t||'');return;}var o=e.target.closest('[data-open]');if(o){openLead(o.dataset.open);return;}var mv=e.target.closest('[data-mv]');if(mv){var ev=EVENTS.filter(function(z){return z.id===mv.dataset.mv;})[0];if(ev)bkMove(ev.row,{id:ev.id,s:ev.start,e:ev.end,loc:ev.loc});return;}var c=e.target.closest('[data-cx]');if(c)cancelEv(c.dataset.cx,c);});
+$('cal').addEventListener('click',function(e){var f=e.target.closest('[data-d]');if(f){bkOpen(null,f.dataset.d,f.dataset.t||'');return;}var o=e.target.closest('[data-open]');if(o){openLead(o.dataset.open);return;}var qm=e.target.closest('[data-qm]');if(qm){qmOpen(qm);return;}var qs=e.target.closest('[data-qs]');if(qs){qmSave(qs,false);return;}var qc=e.target.closest('[data-qc]');if(qc){renderCal();return;}var mv=e.target.closest('[data-mv]');if(mv){var ev=EVENTS.filter(function(z){return z.id===mv.dataset.mv;})[0];if(ev)bkMove(ev.row,{id:ev.id,s:ev.start,e:ev.end,loc:ev.loc});return;}var c=e.target.closest('[data-cx]');if(c)cancelEv(c.dataset.cx,c);});
 $('bkQ').addEventListener('input',bkList);
 $('payPartner').addEventListener('change',renderPay);$('payState').addEventListener('change',renderPay);
 $('payRows').addEventListener('click',function(e){var a=e.target.closest('[data-open]');if(a){e.preventDefault();openLead(a.dataset.open);return;}var b=e.target.closest('[data-paid]');if(!b)return;var x=DATA.items.filter(function(i){return String(i.row)===b.dataset.paid;})[0];if(!x)return;var p={};p[b.dataset.h==='1'?'paid1':'paid2']=today();if(!confirm('לסמן ששולם לשותף '+x.partner+' החצי '+(b.dataset.h==='1'?'הראשון':'השני')+' על '+x.name+'?'))return;saveDeal(x,p,b);});
