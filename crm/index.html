@@ -187,7 +187,8 @@ body.nopay .payonly{display:none!important}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer}.chips button.on{background:var(--gold,#9A7B4F);color:#fff;border-color:transparent}
 .wab{display:inline-flex;align-items:center;justify-content:center;gap:6px;background:#E7F3EA;color:#22643A;border:1px solid #BFDCC6;border-radius:10px;padding:10px 14px;font-weight:700;text-decoration:none}
 .board{display:grid;grid-template-columns:repeat(7,minmax(175px,1fr));gap:10px;overflow-x:auto;padding-bottom:10px}
-.bcol{background:#F4F1EA;border-radius:12px;padding:8px;min-height:200px}.bcol.over{outline:2px dashed var(--gold,#9A7B4F)}
+.bcol{background:#F4F1EA;border-radius:12px;padding:0 8px 8px;min-height:200px;max-height:calc(100vh - 250px);overflow-y:auto}.bcol h3{position:sticky;top:0;background:#F4F1EA;padding:8px 0 6px;margin:0 6px 4px!important;z-index:1}
+.bwrap{position:relative}.board.pan{cursor:grabbing;user-select:none}.bnav{position:absolute;top:40%;z-index:3;width:36px;height:56px;border:1px solid var(--line);background:rgba(255,255,255,.95);border-radius:10px;font-size:26px;line-height:1;cursor:pointer;box-shadow:0 2px 8px rgba(0,0,0,.12)}.bnav.prev{right:-6px}.bnav.next{left:-6px}.bnav[hidden]{display:none}@media (max-width:820px){.bnav{display:none}}.bcol.over{outline:2px dashed var(--gold,#9A7B4F)}
 .bcol h3{font-size:14px;margin:4px 6px 8px;display:flex;justify-content:space-between}.bcol h3 span{color:#777;font-weight:600}
 .bc{background:#fff;border:1px solid var(--line);border-radius:10px;padding:8px 10px;margin-bottom:8px;cursor:grab;font-size:14px}.bc.gag{border-inline-start:4px solid #3A78C2}.bc.bnia{border-inline-start:4px solid #3E9A5E}
 .bc b{display:block}.bc .m{color:#666;font-size:13px}
@@ -340,8 +341,8 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 </section>
 
 <section id="tab-board" hidden>
-<p class="count">גוררים כרטיס לעמודה אחרת כדי לשנות שלב, או לוחצים עליו כדי לפתוח. לידים בארכיון לא מוצגים.</p>
-<div class="board" id="board"></div>
+<p class="count">גוררים כרטיס לעמודה אחרת כדי לשנות שלב, או לוחצים עליו כדי לפתוח. לזוז בין העמודות: גלגלת העכבר מעל כותרות העמודות, החצים בצדדים, או גרירה של רקע הלוח. לידים בארכיון לא מוצגים.</p>
+<div class="bwrap"><button type="button" class="bnav prev" id="bPrev" aria-label="לעמודות הקודמות">›</button><div class="board" id="board"></div><button type="button" class="bnav next" id="bNext" aria-label="לעמודות הבאות">‹</button></div>
 </section>
 
 <section id="tab-cal" hidden>
@@ -640,6 +641,15 @@ function showNext(on){$('nextBox').hidden=!on;$('nextAdd').hidden=!!on;}
 $('remAdd').addEventListener('click',function(){showRem(true);$('eRemind').focus();});
 $('nextAdd').addEventListener('click',function(){showNext(true);$('eNext').focus();});
 $('eStatus').addEventListener('change',function(){if(REQREM.indexOf(this.value)>=0)showRem(true);});
+// רואי 9.12: גלילה לצדדים בלוח השלבים בלי גלגלת לחיצה
+(function(){var b=$('board');function upd(){var max=b.scrollWidth-b.clientWidth,x=Math.abs(b.scrollLeft);$('bPrev').hidden=x<5;$('bNext').hidden=max<=5||x>=max-5;}
+  b.addEventListener('scroll',upd);window.addEventListener('resize',upd);new MutationObserver(function(){setTimeout(upd,50);}).observe(b,{childList:true});
+  function step(dir){b.scrollBy({left:dir*Math.max(240,b.clientWidth*0.7),behavior:'smooth'});}
+  $('bNext').addEventListener('click',function(){step(-1);});$('bPrev').addEventListener('click',function(){step(1);});
+  b.addEventListener('wheel',function(e){if(e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;var col=e.target.closest('.bcol'),inList=col&&!e.target.closest('.bcol h3');if(inList){var can=e.deltaY>0?col.scrollTop+col.clientHeight<col.scrollHeight-1:col.scrollTop>0;if(can)return;}if(b.scrollWidth<=b.clientWidth)return;e.preventDefault();b.scrollLeft-=e.deltaY;},{passive:false});
+  var px=null,sl=0,moved=false;b.addEventListener('mousedown',function(e){if(e.button!==0||e.target.closest('.bc,[draggable=true],button,a,select,input'))return;px=e.clientX;sl=b.scrollLeft;moved=false;b.classList.add('pan');});
+  window.addEventListener('mousemove',function(e){if(px===null)return;var d=e.clientX-px;if(Math.abs(d)>3)moved=true;b.scrollLeft=sl-d;});
+  window.addEventListener('mouseup',function(){if(px!==null){px=null;b.classList.remove('pan');}});})();
 $('tMore').addEventListener('click',function(){var t=this.closest('.tabs'),o=!t.classList.contains('open');t.classList.toggle('open',o);this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'פחות ▴':'עוד ▾';});
 $('fToggle').addEventListener('click',function(){var f=this.closest('.filters'),o=!f.classList.contains('open');f.classList.toggle('open',o);this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'סגירת סינון ▴':'סינון ▾';});
 $('eRes').addEventListener('click',function(e){var b=e.target.closest('[data-res]');if(!b||!CUR)return;var k=b.dataset.res,n=new Date();
