@@ -172,6 +172,7 @@ body.nopay .payonly{display:none!important}
 @media (max-width:820px){.stats{grid-template-columns:repeat(4,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters input{grid-column:1/-1}.tbl.leads{display:none}.cards{display:grid}.kv{grid-template-columns:100px 1fr}header.top .upd{display:none}}
 /* no-answer counter + archive */
 .stat[data-s="__due"] b{color:#9A2A20}
+.stat[data-s="__deal"] b{color:#2E6B3F}
 .due{display:inline-block;font-size:12px;font-weight:700;border-radius:999px;padding:2px 9px;margin-inline-start:6px;white-space:nowrap;background:#FBE3E1;color:#9A2A20}.due.later{background:#EEF0F3;color:#4A5563;font-weight:600}
 .tg{display:inline-block;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 8px;margin:2px 0 0 4px;color:#555;background:#fff}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 2px}.chips button{font:inherit;font-size:13px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:4px 10px;cursor:pointer}.chips button.on{background:var(--gold,#9A7B4F);color:#fff;border-color:transparent}
@@ -487,6 +488,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <script>
 (function(){
 var API='https://script.google.com/macros/s/AKfycbyNUXPd1BSIjdQEL42h5gQDsNkdEEv_D5m2NzTy1FWrrwUiMT7t7I2DOorCZkyt8O8FnA/exec';
+var DEAL=['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה']; // רואי 9.12: כל מה שבדרך לסגירה במקום אחד
 var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='', CUR=null;
 var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch','email','remind','tags'];
 var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
@@ -545,7 +547,7 @@ function prep(){
 function filtered(){
   var q=$('q').value.trim().toLowerCase(),st=$('fStatus').value||FILTER_STAT,pa=$('fPartner').value,so=$('fSource').value,ph=$('fPhone').value,ow=$('fOwner').value;
   return DATA.items.filter(function(x){
-    if(st==='__arch'){if(!x.arch)return false;}else{if(x.arch)return false;if(st==='__due'){if(['due','today'].indexOf(remState(x))<0)return false;}else if(st&&x.status!==st)return false;}
+    if(st==='__arch'){if(!x.arch)return false;}else{if(x.arch)return false;if(st==='__due'){if(['due','today'].indexOf(remState(x))<0)return false;}else if(st==='__deal'){if(DEAL.indexOf(x.status)<0)return false;}else if(st&&x.status!==st)return false;}
     if(pa==='__none'&&x.partner)return false;
     if(pa&&pa!=='__none'&&x.partner!==pa)return false;
     if(so&&x.srcLabel!==so)return false;
@@ -564,7 +566,7 @@ function filtered(){
 function render(){
   var it=DATA.items.filter(function(x){return !x.arch;}),c=function(s){return it.filter(function(x){return x.status===s;}).length;};
   var met=it.filter(function(x){return ['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(x.status)>=0;}).length;
-  var S=[['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['לבדיקה','לבדיקה',c('לבדיקה')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')],['__due','לחזור היום',it.filter(function(x){return ['due','today'].indexOf(remState(x))>=0;}).length]];
+  var S=[['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['לבדיקה','לבדיקה',c('לבדיקה')],['אין מענה','אין מענה',c('אין מענה')],['__deal','לקראת סגירה',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')],['__due','לחזור היום',it.filter(function(x){return ['due','today'].indexOf(remState(x))>=0;}).length]];
   $('stats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(FILTER_STAT===s[0]&&!$('fStatus').value?'true':'false')+'"><b>'+s[2]+'</b><span>'+esc(s[1])+'</span></button>';}).join('');
   var f=filtered();
   var narch=DATA.items.length-it.length;$('count').textContent=f.length+' מתוך '+it.length+' לידים · פגישות ומעלה: '+met+(narch?' · בארכיון: '+narch:'');
