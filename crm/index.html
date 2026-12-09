@@ -48,6 +48,12 @@ header.top .me{font-size:13px;color:var(--ink);background:var(--sand);border-rad
 .tabs{display:flex;gap:6px;margin:18px 0 14px}
 .tabs button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:500}
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.tabs{flex-wrap:wrap}.tabs .xt{display:none}.tabs.open .xt,.tabs .xt[aria-selected="true"]{display:inline-block}.tabs .tmore{color:var(--ink2)}
+.filters select{display:none}.filters.open select{display:block}.filters{grid-template-columns:minmax(0,1fr) auto!important}.filters.open{grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr))!important}.filters.open .fbtn{grid-column:1/-1;justify-self:start}
+.why{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FBEBD0;color:#7A4A10;vertical-align:middle}.why.r0,.why.r1{background:#F6DADA;color:#8A2A20}
+.qres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px}.qres span{font-weight:600;font-size:14px;margin-inline-end:4px}.qres button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer}.qres button:hover{border-color:var(--gold)}
+details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}details.more summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:6px 0}
+.saveRow{position:sticky;bottom:0;background:var(--white);padding:10px 0;z-index:2;border-top:1px solid var(--line)}
 .stats{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:10px;margin-bottom:16px}
 .stat{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;cursor:pointer;min-height:84px;display:flex;flex-direction:column;justify-content:center}
 .stat b{display:block;font-size:26px;font-weight:600;color:var(--gold-dk);line-height:1.2}
@@ -191,7 +197,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 .qa .nab{flex:1;min-height:40px;border-radius:10px;border:1px solid #E2C9A0;background:#FBF3E6;color:#8A5A1E;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .qa .nab.loading{opacity:.7}
 /* call notes on cards and rows */
-.tk{display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.5;color:var(--ink2);min-width:180px;max-width:320px}
+.tk{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.5;color:var(--ink);min-width:180px;max-width:320px}
 .tk .nx{font-weight:600;color:var(--ink)}
 .tk .tt{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-line}
 .tk .none{color:var(--muted)}
@@ -235,7 +241,7 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 }
 td.dt{white-space:nowrap}
 #dLive{background:#FFF4D6;border:1px solid #E8C46A;color:#6B4A00;border-radius:8px;padding:8px 10px;margin:0 0 10px;font-size:14px;line-height:1.5}#dLive .btn{margin-inline-start:6px;padding:4px 10px;font-size:13px}#dLive.hot{background:#FDE2E1;color:#8A1C1C;border-color:#E9A3A0}.nabg.live{background:#FFF4D6;color:#6B4A00}.nabg.live.hot{background:#FDE2E1;color:#8A1C1C}
-td[dir=ltr]{white-space:nowrap}#rows td:last-child{min-width:130px;max-width:160px;white-space:normal}#rows td.dt{white-space:normal;min-width:84px;max-width:96px}#rows .tk{min-width:140px;max-width:170px}.tbl.leads td,.tbl.leads th{padding-left:8px;padding-right:8px}.tbl.leads{overflow-x:auto}.tbl.leads th{white-space:normal;line-height:1.3}#rows td:last-child .nabg,#rows td:last-child .due{display:inline-block;margin:3px 0 0;white-space:normal;width:auto;max-width:100%}
+td[dir=ltr]{white-space:nowrap}#rows td:last-child{min-width:140px;max-width:170px;white-space:normal;padding-left:14px!important}#rows td.dt{white-space:normal;min-width:84px;max-width:96px}#rows .tk{min-width:140px;max-width:170px}.tbl.leads td,.tbl.leads th{padding-left:8px;padding-right:8px}.tbl.leads{overflow-x:auto}.tbl.leads th{white-space:normal;line-height:1.3}#rows td:last-child .nabg,#rows td:last-child .due{display:inline-block;margin:3px 0 0;white-space:normal;width:auto;max-width:100%}
 .bc .due,.bc .nabg{display:inline-block;margin:4px 0 0;max-width:100%;white-space:normal}
 #bk .db,#dlg .db{scroll-padding-bottom:110px}
 .mode{display:inline-flex;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--white)}
@@ -293,10 +299,11 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <button role="tab" aria-selected="true" data-tab="leads">לידים</button>
 <button role="tab" aria-selected="false" data-tab="board">לוח שלבים</button>
 <button role="tab" aria-selected="false" data-tab="cal">יומן פגישות</button>
-<button role="tab" aria-selected="false" data-tab="sources">מקורות ושותפים</button>
-<button role="tab" aria-selected="false" data-tab="pay">תשלומי שותפים</button>
-<button role="tab" aria-selected="false" data-tab="month">סיכום חודשי</button>
-<button role="tab" aria-selected="false" data-tab="log">יומן פעולות</button>
+<button type="button" class="tmore" id="tMore" aria-expanded="false">עוד ▾</button>
+<button role="tab" aria-selected="false" data-tab="sources" class="xt">מקורות ושותפים</button>
+<button role="tab" aria-selected="false" data-tab="pay" class="xt">תשלומי שותפים</button>
+<button role="tab" aria-selected="false" data-tab="month" class="xt">סיכום חודשי</button>
+<button role="tab" aria-selected="false" data-tab="log" class="xt">יומן פעולות</button>
 </div>
 
 <section id="tab-leads">
@@ -304,6 +311,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <div class="stats" id="stats"></div>
 <div class="filters">
 <input id="q" type="search" placeholder="חיפוש לפי שם, טלפון או יישוב">
+<button type="button" class="btn ghost fbtn" id="fToggle" aria-expanded="false">סינון ▾</button>
 <select id="fStatus" aria-label="סטטוס"><option value="">כל הסטטוסים</option></select>
 <select id="fPartner" aria-label="שותף מפנה"><option value="">כל השותפים</option></select>
 <select id="fSource" aria-label="מקור"><option value="">כל המקורות</option></select>
@@ -320,7 +328,6 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <th data-k="city">יישוב <span class="ar"></span></th>
 <th data-k="plan">מה מתכננים <span class="ar"></span></th>
 <th data-k="talk">הערות שיחה / צעד הבא</th>
-<th data-k="level">רלוונטיות <span class="ar"></span></th>
 <th data-k="partner">שותף / מקור <span class="ar"></span></th>
 <th data-k="owner">אחראי <span class="ar"></span></th>
 <th data-k="status">סטטוס <span class="ar"></span></th>
@@ -406,15 +413,18 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <div class="ed">
 <label for="eStatus">סטטוס</label><select id="eStatus"></select>
 <label for="eOwner">אחראי על הליד</label><select id="eOwner"></select>
-<label for="eNoans">ניסיונות ללא מענה (0 עד 10)</label><input id="eNoans" type="number" min="0" max="10" step="1" inputmode="numeric">
-<label for="eCity">יישוב / כתובת הלקוח</label><input id="eCity" autocomplete="off" placeholder="למשל: נווה ירק, הזית 12">
-<label for="eEmail">מייל הלקוח</label><input id="eEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" dir="ltr">
+<div class="qres" id="eRes"><span>מה קרה בשיחה?</span><button type="button" data-res="back">ענה, לחזור אליו מחר</button><button type="button" data-res="na">לא ענה</button><button type="button" data-res="meet">קבענו פגישה</button><button type="button" data-res="lost">לא רלוונטי</button></div>
+<label for="eNotes">הערות שיחה</label><textarea id="eNotes" placeholder="מה הלקוח אמר, מה סיכמנו"></textarea>
 <label for="eNext">צעד הבא</label><input id="eNext" placeholder="למשל: לחזור ביום ראשון בבוקר">
 <label for="eRemind">תזכורת לחזור (תאריך ושעה)</label><input id="eRemind" type="datetime-local" step="900">
 <div class="chips" id="eRemQ"><button type="button" data-q="2h">בעוד שעתיים</button><button type="button" data-q="tm10">מחר ב-10:00</button><button type="button" data-q="tm17">מחר ב-17:00</button><button type="button" data-q="m1">בעוד חודש</button><button type="button" data-q="m2">חודשיים</button><button type="button" data-q="m3">3 חודשים</button><button type="button" data-q="m6">חצי שנה</button><button type="button" data-q="m12">שנה</button><button type="button" data-q="clr">בלי תזכורת</button></div>
+<details class="more"><summary>עוד פרטים: כתובת, מייל, תוויות</summary>
+<label for="eCity">יישוב / כתובת הלקוח</label><input id="eCity" autocomplete="off" placeholder="למשל: נווה ירק, הזית 12">
+<label for="eEmail">מייל הלקוח</label><input id="eEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" dir="ltr">
+<label for="eNoans">ניסיונות ללא מענה (0 עד 10)</label><input id="eNoans" type="number" min="0" max="10" step="1" inputmode="numeric">
 <label for="eTags">תוויות</label><input id="eTags" placeholder="מופרדות בפסיק">
 <div class="chips" id="eTagQ"><button type="button">חם</button><button type="button">ביקש הצעת מחיר</button><button type="button">לחזור אחרי החגים</button><button type="button">להתקשר בערב</button></div>
-<label for="eNotes">הערות שיחה</label><textarea id="eNotes"></textarea>
+</details>
 <div class="saveRow"><button class="btn" type="button" id="eSave">שמירה</button><span class="saved" id="eMsg" role="status"></span></div>
 <div class="lastby" id="eLast"></div>
 <div class="deal" id="dDeal">
@@ -491,7 +501,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 (function(){
 var API='https://script.google.com/macros/s/AKfycbyNUXPd1BSIjdQEL42h5gQDsNkdEEv_D5m2NzTy1FWrrwUiMT7t7I2DOorCZkyt8O8FnA/exec';
 var DEAL=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה']; // רואי 9.12: אחרי הפגישה ועד הסגירה, במקום אחד (נקבעה פגישה נשאר כפתור נפרד)
-var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='', CUR=null;
+var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='__todo', CUR=null;
 var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch','email','remind','tags'];
 var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
 var LABELS={region:'אזור',plan:'מה מתכננים',property:'פרטי הנכס',permit:'היתר',budget:'תקציב',when:'מתי מתחילים',architect:'אדריכל',notes:'הערות הלקוח',src:'קוד מקור',partner:'שותף מפנה',reason:'רמת רלוונטיות'};
@@ -549,7 +559,7 @@ function prep(){
 function filtered(){
   var q=$('q').value.trim().toLowerCase(),st=$('fStatus').value||FILTER_STAT,pa=$('fPartner').value,so=$('fSource').value,ph=$('fPhone').value,ow=$('fOwner').value;
   return DATA.items.filter(function(x){
-    if(st==='__arch'){if(!x.arch)return false;}else{if(x.arch)return false;if(st==='__due'){if(['due','today'].indexOf(remState(x))<0)return false;}else if(st==='__deal'){if(DEAL.indexOf(x.status)<0)return false;}else if(st&&x.status!==st)return false;}
+    if(st==='__arch'){if(!x.arch)return false;}else{if(x.arch)return false;if(st==='__todo'){if(!todoWhy(x))return false;}else if(st==='__due'){if(['due','today'].indexOf(remState(x))<0)return false;}else if(st==='__deal'){if(DEAL.indexOf(x.status)<0)return false;}else if(st&&x.status!==st)return false;}
     if(pa==='__none'&&x.partner)return false;
     if(pa&&pa!=='__none'&&x.partner!==pa)return false;
     if(so&&x.srcLabel!==so)return false;
@@ -561,6 +571,7 @@ function filtered(){
     var k=SORT.k,va=k==='partner'?a.srcLabel:a[k],vb=k==='partner'?b.srcLabel:b[k];
     if(k==='status'){va=DATA.statuses.indexOf(a.status);vb=DATA.statuses.indexOf(b.status);}
     if(k==='level'){var o={'גבוהה':0,'בינונית':1,'לבדיקה':2,'נמוכה':3,'':4};va=o[a.level];vb=o[b.level];}
+    if(st==='__todo'&&!SORT.user){var ta=todoWhy(a)[0],tb=todoWhy(b)[0];if(ta!==tb)return ta-tb;}
     if(SORT.k==='date'){var da=remState(a)==='due',db=remState(b)==='due';if(da!==db)return da?-1:1;}
     return (va>vb?1:va<vb?-1:0)*SORT.dir;
   });
@@ -568,14 +579,14 @@ function filtered(){
 function render(){
   var it=DATA.items.filter(function(x){return !x.arch;}),c=function(s){return it.filter(function(x){return x.status===s;}).length;};
   var met=it.filter(function(x){return ['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(x.status)>=0;}).length;
-  var S=[['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['לבדיקה','לבדיקה',c('לבדיקה')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['__deal','לקראת סגירה',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')],['__due','לחזור היום',it.filter(function(x){return ['due','today'].indexOf(remState(x))>=0;}).length]];
+  var S=[['__todo','לטיפול עכשיו',it.filter(todoWhy).length],['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['__deal','לקראת סגירה',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')]];
   $('stats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(FILTER_STAT===s[0]&&!$('fStatus').value?'true':'false')+'"><b>'+s[2]+'</b><span>'+esc(s[1])+'</span></button>';}).join('');
   var f=filtered();
   var narch=DATA.items.length-it.length;$('count').textContent=f.length+' מתוך '+it.length+' לידים · פגישות ומעלה: '+met+(narch?' · בארכיון: '+narch:'');
   document.querySelectorAll('th[data-k]').forEach(function(th){var a=th.querySelector('.ar');if(a)a.textContent=th.dataset.k===SORT.k?(SORT.dir>0?'▲':'▼'):'';});
-  if(!f.length){$('rows').innerHTML='<tr><td colspan="10" class="empty">אין לידים שמתאימים לסינון.</td></tr>';$('cards').innerHTML='<div class="empty">אין לידים שמתאימים לסינון.</div>';return;}
-  $('rows').innerHTML=f.map(function(x){return '<tr tabindex="0" data-row="'+x.row+'"><td class="dt">'+esc(fmtIn(x.date))+'</td><td class="l"><b>'+esc(x.name)+'</b></td><td dir="ltr">'+esc(x.phone)+'</td><td>'+esc(x.city)+'</td><td class="l">'+kindTag(x)+esc(x.plan)+'</td><td class="l"><div class="tk">'+talkHtml(x)+'</div></td><td class="lvl">'+esc(x.level)+'</td><td>'+esc(x.srcLabel)+'</td><td class="own'+(x.owner?'':' none')+'">'+esc(x.owner||'—')+'</td><td><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+naBadge(x)+liveTag(x)+remBadge(x)+meetBadge(x)+'</td></tr>';}).join('');
-  $('cards').innerHTML=f.map(function(x){return '<div class="lc '+kind(x)+'" tabindex="0" data-row="'+x.row+'"><div class="h"><b>'+esc(x.name)+kindTag(x)+'</b><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div><div class="m" dir="ltr" style="text-align:right">'+esc(x.phone)+'</div><div class="m">'+esc([x.city,x.plan].filter(Boolean).join(' · '))+'</div><div class="m">'+'נכנס: '+esc(fmtIn(x.date))+' · '+esc(x.srcLabel)+(x.owner?' · אחראי: '+esc(x.owner):'')+naBadge(x)+liveTag(x)+remBadge(x)+meetBadge(x)+'</div>'+(x.tags?'<div>'+tagsHtml(x)+'</div>':'')+(x.next||x.talk?'<div class="tk">'+talkHtml(x)+'</div>':'')+(function(){var t=(x.phone||'').replace(/\D/g,'');return t?'<div class="qa"><a href="tel:'+t+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>'+(x.arch?'':'<button type="button" class="nab" data-na="'+x.row+'">לא ענה +1</button>')+'</div>':'';})()+'</div>';}).join('');
+  if(!f.length){var em=FILTER_STAT==='__todo'&&!$('fStatus').value?'אין כרגע מה לעשות. כל הלידים מטופלים.':'אין לידים שמתאימים לסינון.';$('rows').innerHTML='<tr><td colspan="9" class="empty">'+em+'</td></tr>';$('cards').innerHTML='<div class="empty">'+em+'</div>';return;}
+  $('rows').innerHTML=f.map(function(x){return '<tr tabindex="0" data-row="'+x.row+'"><td class="dt">'+esc(fmtRel(x.date))+'</td><td class="l"><b>'+esc(x.name)+'</b>'+whyTag(x)+'</td><td dir="ltr">'+esc(x.phone)+'</td><td>'+esc(x.city)+'</td><td class="l">'+kindTag(x)+esc(x.plan)+'</td><td class="l"><div class="tk">'+talkHtml(x)+'</div></td><td title="'+esc(x.srcLabel)+'">'+esc(srcShort(x))+'</td><td class="own'+(x.owner?'':' none')+'">'+esc(x.owner||'—')+'</td><td><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+naBadge(x)+liveTag(x)+remBadge(x)+meetBadge(x)+'</td></tr>';}).join('');
+  $('cards').innerHTML=f.map(function(x){return '<div class="lc '+kind(x)+'" tabindex="0" data-row="'+x.row+'"><div class="h"><b>'+esc(x.name)+kindTag(x)+whyTag(x)+'</b><select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+DATA.statuses.map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select></div><div class="m" dir="ltr" style="text-align:right">'+esc(x.phone)+'</div><div class="m">'+esc([x.city,x.plan].filter(Boolean).join(' · '))+'</div><div class="m">'+'נכנס: '+esc(fmtRel(x.date))+' · '+esc(srcShort(x))+(x.owner?' · אחראי: '+esc(x.owner):'')+naBadge(x)+liveTag(x)+remBadge(x)+meetBadge(x)+'</div>'+(x.tags?'<div>'+tagsHtml(x)+'</div>':'')+(x.next||x.talk?'<div class="tk">'+talkHtml(x)+'</div>':'')+(function(){var t=(x.phone||'').replace(/\D/g,'');return t?'<div class="qa"><a href="tel:'+t+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>'+(x.arch?'':'<button type="button" class="nab" data-na="'+x.row+'">לא ענה +1</button>')+'</div>':'';})()+'</div>';}).join('');
   renderSources();
 }
 function renderSources(){
@@ -618,8 +629,17 @@ $('lform').addEventListener('submit',function(e){e.preventDefault();login($('cod
 $('refresh').addEventListener('click',refresh);
 $('logout').addEventListener('click',function(){store('pc_key',null);store('pc_data',null);location.reload();});
 ['q','fStatus','fPartner','fSource','fPhone','fOwner'].forEach(function(id){$(id).addEventListener('input',function(){if(id==='fStatus')FILTER_STAT='';render();});});
+$('tMore').addEventListener('click',function(){var t=this.closest('.tabs'),o=!t.classList.contains('open');t.classList.toggle('open',o);this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'פחות ▴':'עוד ▾';});
+$('fToggle').addEventListener('click',function(){var f=this.closest('.filters'),o=!f.classList.contains('open');f.classList.toggle('open',o);this.setAttribute('aria-expanded',o?'true':'false');this.textContent=o?'סגירת סינון ▴':'סינון ▾';});
+$('eRes').addEventListener('click',function(e){var b=e.target.closest('[data-res]');if(!b||!CUR)return;var k=b.dataset.res,n=new Date();
+  if(k==='na'){var nb=$('dNa');if(nb)nb.click();else toast('אין טלפון לליד הזה','err');return;}
+  if(k==='meet'){var bb=$('dBook')||$('dMove');if(bb)bb.click();return;}
+  var stamp=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' ';
+  if(k==='back'){$('eStatus').value='בטיפול';var t=addDays(n,1);$('eRemind').value=ymd(t)+'T10:00';syncChips();if(!$('eNext').value)$('eNext').value='לחזור מחר';}
+  if(k==='lost'){$('eStatus').value='לא רלוונטי';$('eRemind').value='';syncChips();}
+  var ta=$('eNotes');ta.value=(ta.value?ta.value+'\n':'')+stamp;ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);$('eMsg').textContent='כתבו בהערות מה קרה ולחצו "שמירה".';});
 $('stats').addEventListener('click',function(e){var b=e.target.closest('.stat');if(!b)return;FILTER_STAT=b.dataset.s;$('fStatus').value='';render();});
-document.querySelector('thead').addEventListener('click',function(e){var th=e.target.closest('th[data-k]');if(!th||th.dataset.k==='phone'||th.dataset.k==='talk')return;if(SORT.k===th.dataset.k)SORT.dir*=-1;else{SORT.k=th.dataset.k;SORT.dir=th.dataset.k==='date'?-1:1;}render();});
+document.querySelector('thead').addEventListener('click',function(e){var th=e.target.closest('th[data-k]');if(!th||th.dataset.k==='phone'||th.dataset.k==='talk')return;if(SORT.k===th.dataset.k)SORT.dir*=-1;else{SORT.k=th.dataset.k;SORT.dir=th.dataset.k==='date'?-1:1;}SORT.user=true;render();});
 function quickStatus(e){var el=e.target;if(!el.matches||!el.matches('select.st'))return;var x=DATA.items.filter(function(i){return String(i.row)===el.dataset.row;})[0];if(!x)return;var prev=x.status,val=el.value;if(stGate(x,val)){el.value=prev;return;}el.className='st '+(STCLS[val]||'')+' saving';el.disabled=true;toast('שומר סטטוס: '+val,null,true);
   call({action:'save',row:x.row,base:x.lastby||'',name:x.name,phone:x.phone,status:val}).then(function(r){el.disabled=false;if(r.ok){x.status=val;if(r.remind!=null)x.remind=r.remind;if(val==='נסגר'&&!x.close)x.close=today();if(r.owner!=null){x.owner=r.owner;x.lastby=r.lastby;}render();toast('הסטטוס נשמר: '+val);afterSt(x,val);}else{toast('הסטטוס לא נשמר','err');el.value=prev;el.className='st '+(STCLS[prev]||'');if(r.error==='stale'){toast('הסטטוס לא נשמר: הליד עודכן בינתיים ע"י '+lbUser(r.lastby)+'. הרשימה רועננה.','err');refresh();}else if(r.error==='changed'){toast('השורה השתנתה בגיליון. מרעננים את הרשימה.','err');refresh();}}}).catch(function(){el.disabled=false;el.value=prev;el.className='st '+(STCLS[prev]||'');toast('אין חיבור לשרת. הסטטוס לא נשמר.','err');});}
 function talkHtml(x){var o='';if(x.next)o+='<span class="nx">צעד הבא: '+esc(x.next)+'</span>';if(x.talk)o+='<span class="tt" title="'+esc(x.talk)+'">'+esc(x.talk)+'</span>';return o||'<span class="none">—</span>';}
@@ -764,6 +784,19 @@ function qmSave(btn,force){var ev=EVENTS.filter(function(z){return z.id===btn.da
     else if(r.error==='notfound'){toast('הפגישה לא נמצאה ביומן (אולי בוטלה)','err');loadCal();}
     else toast('המועד לא עודכן. אפשר לנסות שוב.','err');
   }).catch(function(){btnLoad(btn,false);toast('אין חיבור לשרת. לא עודכן.','err');});}
+// רואי 9.12: מסך "לטיפול עכשיו" - מה דורש פעולה, לפי דחיפות
+function todoWhy(x){if(x.arch||x.status==='נסגר'||x.status==='לא רלוונטי')return null;var m=DATA.meets&&DATA.meets[x.row],rs=remState(x),hasP=(x.phone||'').replace(/\D/g,'').length>=9;
+  if(MEETST.indexOf(x.status)>=0&&m&&new Date(m.e||m.s)<new Date())return [0,'הפגישה עברה: לעדכן מה קרה'];
+  if(rs==='due')return [1,'הגיע הזמן לחזור'];
+  if(x.status==='חדש')return [2,hasP?'ליד חדש: להתקשר':'ליד חדש: לבקש טלפון'];
+  if(m&&ymd(new Date(m.s))===today()&&new Date(m.e||m.s)>new Date())return [3,'פגישה היום '+hm(new Date(m.s))];
+  if(rs==='today')return [4,'לחזור היום'];
+  if(x.status==='אין מענה'&&!rs&&hasP)return [5,'לא ענה: לנסות שוב'];
+  if(x.status==='לבדיקה'&&hasP&&!rs)return [6,'לבדוק ולהתקשר'];
+  return null;}
+function whyTag(x){if(FILTER_STAT!=='__todo'||$('fStatus').value)return '';var w=todoWhy(x);return w?' <span class="why r'+w[0]+'">'+esc(w[1])+'</span>':'';}
+function srcShort(x){var s=String(x.srcLabel||''),r=String(x.src||'')+' '+s;if(/fbad1/.test(r))return 'קמפיין עליות גג';if(/fbad2/.test(r))return 'קמפיין בנייה';if(/fbpage/.test(r))return 'פוסט בדף';s=s.replace(/^ידני:\s*/,'').split(/\s-\s|\s\(|\+/)[0].replace(/\?/g,'').trim();return s.length>24?s.slice(0,22)+'…':s;}
+function fmtRel(d){var m=String(d||'').match(/^(\d{4})-(\d{2})-(\d{2})(?:[ T](\d{1,2}):(\d{2}))?/);if(!m)return fmtIn(d);var k=m[1]+'-'+m[2]+'-'+m[3],t=m[4]?' '+('0'+m[4]).slice(-2)+':'+m[5]:'';if(k===today())return 'היום'+t;if(k===ymd(addDays(new Date(),-1)))return 'אתמול'+t;return '\u2066'+m[3]+'.'+m[2]+(m[1]!==String(new Date().getFullYear())?'.'+m[1].slice(2):'')+'\u2069';}
 function cancelEv(id,btn){
   var e=EVENTS.filter(function(x){return x.id===id;})[0];if(!e)return;
   if(!confirm('לבטל את הפגישה עם '+e.title.replace(/^פגישה:\s*/,'')+' ב-'+dm(e.s)+' '+hm(e.s)+'?'))return;
