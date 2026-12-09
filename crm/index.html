@@ -946,8 +946,11 @@ function syncList(r){var open=$('dlg').open&&CUR?CUR:null;store('pc_data',JSON.s
     if(nx&&nx.lastby!==open.lastby&&lbUser(nx.lastby)!==DATA.me){var el=$('dLive');el.hidden=false;el.innerHTML='הליד עודכן כעת ע"י '+esc(lbUser(nx.lastby))+'. סטטוס: '+esc(nx.status)+(nx.next?' · צעד הבא: '+esc(nx.next):'')+' <button type="button" class="btn ghost" id="dReload">טעינת העדכון</button>';}
     else if(nx&&!$('dReload'))showLiveText(liveMsg(nx));}}
 function poll(force){
-  if(SYNC.busy||!KEY||(!force&&document.hidden))return;SYNC.busy=true;
-  var post=function(b){b.type='crm';b.key=KEY;return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b)}).then(function(r){return r.json();});};
+  /* רואי 9.12: בקשה שנתקעה (מחשב שנרדם) לא חוסמת יותר את הריענון */
+  if(SYNC.busy&&Date.now()-(SYNC.t||0)>25000)SYNC.busy=false;
+  if(SYNC.busy||!KEY||(!force&&document.hidden))return;SYNC.busy=true;SYNC.t=Date.now();
+  if(typeof MODE!=='undefined'&&MODE==='part'&&(force||Date.now()-(SYNC.p||0)>60000)&&!$('pd').open){SYNC.p=Date.now();pquiet();}
+  var post=function(b){b.type='crm';b.key=KEY;var ac=window.AbortController?new AbortController():null;if(ac)setTimeout(function(){ac.abort();},20000);return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(b),signal:ac?ac.signal:undefined}).then(function(r){return r.json();});};
   var full=force||Date.now()-SYNC.full>120000;
   (full?Promise.resolve(null):post({action:'ping'})).then(function(pg){
     if(pg&&pg.ok&&pg.v===SYNC.v)return null;if(pg&&pg.ok)SYNC.v=pg.v;
@@ -995,6 +998,7 @@ var PST=['חדש','אין מענה','שוחחנו','נקבעה פגישה עם �
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function setMode(m){MODE=m;document.body.classList.toggle('pmode',m==='part');document.querySelectorAll('.mode button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false');});$('tab-part').hidden=m!=='part';$('h1t').textContent=m==='part'?'מתעניינים בשת"פ':'ניהול לידים';try{localStorage.setItem('pc_mode',m);}catch(e){}
  if(m==='part'){if(!PART)ploadList();else prender();}else{var s=document.querySelector('.tabs [aria-selected=true]');showTab(s?s.dataset.tab:'leads');}}
+function pquiet(){call({action:'plist'}).then(function(r){if(r&&r.ok&&!$('pd').open){PART=r;if(r.statuses)PST=r.statuses;pfill();prender();}}).catch(function(){});}
 function ploadList(){$('pCards').innerHTML='<p class="empty"><span class="spin"></span> טוען...</p>';return call({action:'plist'}).then(function(r){if(!r.ok){$('pCards').innerHTML='<p class="empty">הטעינה נכשלה. אפשר לנסות שוב ברענון.</p>';return;}PART=r;if(r.statuses)PST=r.statuses;pfill();prender();}).catch(function(){$('pCards').innerHTML='<p class="empty">אין חיבור לשרת.</p>';});}
 function pfill(){var s=$('pfSt'),v=s.value;s.innerHTML='<option value="">כל הסטטוסים</option>'+PST.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');s.value=v;
  var roles={};(PART.items||[]).forEach(function(i){if(i.v[3])roles[i.v[3]]=1;});var rr=$('pfRole'),rv=rr.value;rr.innerHTML='<option value="">כל התחומים</option>'+Object.keys(roles).map(function(x){return '<option>'+esc(x)+'</option>';}).join('');rr.value=rv;
