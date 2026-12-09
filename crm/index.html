@@ -141,7 +141,7 @@ dialog::backdrop{background:rgba(31,29,26,.45)}
 .mini:hover{border-color:var(--gold)}
 .mhead{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 14px}
 .mhead input{min-height:44px;border:1.5px solid var(--line);border-radius:10px;padding:0 12px;background:var(--white)}
-.msec{margin:0 0 22px}.msec h3{font-size:17px;margin:0 0 8px}
+.msec{margin:0 0 22px}.fall{background:#FBEBD0;border-radius:10px;padding:10px 12px;margin:10px 0;color:#5A3A0A}.msec h3{font-size:17px;margin:0 0 8px}
 .mrep td{text-align:center;font-size:14px}.mrep td.l{text-align:right}
 @media print{header.top,.tabs,.mhead button,.filters,.calbar,#toast,#busybar{display:none!important}body{background:#fff}.sumc div,.tbl{border-color:#999}}
 @media (max-width:820px){.sumc{grid-template-columns:1fr 1fr}.deal .row2{grid-template-columns:1fr}}
@@ -826,6 +826,26 @@ function loadMonth(){
   var ym=$('mYm').value;if(!ym)return;$('mMsg').style.display='flex';$('mOut').classList.add('calload');
   call({action:'month',ym:ym}).then(function(r){$('mMsg').style.display='none';$('mOut').classList.remove('calload');if(!r.ok){toast('לא הצלחנו להכין סיכום','err');return;}renderMonth(ym,r);}).catch(function(){$('mMsg').style.display='none';$('mOut').classList.remove('calload');toast('אין חיבור לשרת','err');});
 }
+// רואי 9.12: משפך חודשי מפורט - איפה נופלים הלידים (בשבילו ובשביל גואל)
+function fStage(x){var st=x.status,na=Number(x.noans)||0;return {
+  ph:(x.phone||'').replace(/\D/g,'').length>=9,
+  reach:['חדש','לבדיקה','אין מענה'].indexOf(st)<0&&!(st==='לא רלוונטי'&&na>=NA_MAX),
+  set:['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(st)>=0,
+  held:['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(st)>=0,
+  spec:['מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(st)>=0,
+  won:st==='נסגר'};}
+function funnelHtml(nw,title){
+  var steps=[['all','נכנסו לידים'],['ph','עם טלפון'],['reach','דיברנו איתם'],['set','נקבעה פגישה'],['held','הפגישה התקיימה'],['spec','נשלח מפרט / הצעה'],['won','לקוח חדש (נסגר)']];
+  function cnt(list){var o={all:list.length};steps.slice(1).forEach(function(s){o[s[0]]=list.filter(function(x){return fStage(x)[s[0]];}).length;});return o;}
+  var c=cnt(nw),worst=null,h='<div class="msec"><h3>המשפך החודשי · '+esc(title)+'</h3><p class="note">כל ליד שנכנס החודש, ועד איזה שלב הוא הגיע לפי הסטטוס שלו היום.</p><div class="tbl mrep"><table><thead><tr><th>שלב</th><th>כמה</th><th>מתוך השלב הקודם</th><th>נפלו בשלב</th></tr></thead><tbody>';
+  steps.forEach(function(s,i){var v=c[s[0]],pv=i?c[steps[i-1][0]]:v,pc=i&&pv?Math.round(v/pv*100)+'%':'—',drop=i?pv-v:0;if(i&&pv&&(worst===null||drop/pv>worst.r))worst={r:drop/pv,from:steps[i-1][1],to:s[1],n:drop,pv:pv};h+='<tr><td class="l"><b>'+esc(s[1])+'</b></td><td>'+v+'</td><td>'+pc+'</td><td>'+(i?drop:'—')+'</td></tr>';});
+  h+='</tbody></table></div>';
+  if(worst&&worst.n)h+='<p class="fall"><b>הנפילה הגדולה החודש:</b> בין "'+esc(worst.from)+'" ל"'+esc(worst.to)+'". '+worst.n+' מתוך '+worst.pv+' ('+Math.round(worst.r*100)+'%) לא עברו לשלב הבא.</p>';
+  var byS={};nw.forEach(function(x){var k=srcShort(x)||'אחר';(byS[k]=byS[k]||[]).push(x);});var ks=Object.keys(byS).sort(function(a,b){return byS[b].length-byS[a].length;});
+  if(ks.length)h+='<h3 style="margin-top:14px">המשפך לפי מקור</h3><div class="tbl mrep"><table><thead><tr><th>מקור</th>'+steps.map(function(s){return '<th>'+esc(s[1])+'</th>';}).join('')+'</tr></thead><tbody>'+ks.map(function(k){var o=cnt(byS[k]);return '<tr><td class="l">'+esc(k)+'</td>'+steps.map(function(s){return '<td>'+o[s[0]]+'</td>';}).join('')+'</tr>';}).join('')+'</tbody></table></div>';
+  var bySt={};nw.forEach(function(x){var k=x.status||'חדש';if(k==='לא רלוונטי'&&(Number(x.noans)||0)>=NA_MAX)k='לא רלוונטי (לא ענה '+NA_MAX+' פעמים)';bySt[k]=(bySt[k]||0)+1;});
+  h+='<h3 style="margin-top:14px">איפה נמצאים היום הלידים של החודש</h3><div class="tbl mrep"><table><thead><tr><th>סטטוס</th><th>כמה</th></tr></thead><tbody>'+Object.keys(bySt).sort(function(a,b){return bySt[b]-bySt[a];}).map(function(k){return '<tr><td class="l">'+esc(k)+'</td><td>'+bySt[k]+'</td></tr>';}).join('')+'</tbody></table></div></div>';
+  return h;}
 function renderMonth(ym,r){
   var it=DATA.items,nw=it.filter(function(x){return inMonth(x.date,ym);});
   var MET=['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'];
@@ -837,6 +857,7 @@ function renderMonth(ym,r){
   var tr=r.traffic||{},trK=Object.keys(tr);
   var p=ym.split('-'),title=['ינואר','פברואר','מרץ','אפריל','מאי','יוני','יולי','אוגוסט','ספטמבר','אוקטובר','נובמבר','דצמבר'][+p[1]-1]+' '+p[0];
   var h='<div class="msec"><h3>סיכום פעילות · '+esc(title)+'</h3><div class="sumc"><div><b>'+nw.length+'</b><span>לידים חדשים</span></div><div><b>'+mt.length+'</b><span>פגישות ביומן ('+held+' התקיימו)</span></div><div><b>'+closed.length+'</b><span>עסקאות שנסגרו</span></div><div class="payonly"><b>'+nis(pay.a+pay.b)+'</b><span>תגמול לשותפים שנצבר</span></div></div></div>';
+  h+=funnelHtml(nw,title);
   h+='<div class="msec"><h3>לידים לפי מקור</h3><div class="tbl mrep"><table><thead><tr><th>מקור / שותף</th><th>לידים</th><th>עם טלפון</th><th>נקבעה פגישה ומעלה</th><th>נסגרו</th></tr></thead><tbody>'+(Object.keys(bySrc).length?Object.keys(bySrc).sort(function(a,b){return bySrc[b].n-bySrc[a].n;}).map(function(k){var s=bySrc[k];return '<tr><td class="l">'+esc(k)+'</td><td>'+s.n+'</td><td>'+s.ph+'</td><td>'+s.met+'</td><td>'+s.won+'</td></tr>';}).join(''):'<tr><td colspan="5" class="empty">אין לידים חדשים בחודש הזה.</td></tr>')+'</tbody></table></div></div>';
   if(trK.length)h+='<div class="msec"><h3>תנועה באתר השאלון</h3><div class="tbl mrep"><table><thead><tr><th>קוד מקור</th><th>כניסות</th><th>התחילו למלא</th><th>השאירו פרטים</th><th>המרה</th></tr></thead><tbody>'+trK.map(function(k){var s=tr[k];var nm=DATA.codes[k]||(k==='direct'?'כניסה ישירה':k==='gag'?'קמפיין עליות גג':k);return '<tr><td class="l">'+esc(nm)+'</td><td>'+s.visit+'</td><td>'+s.start+'</td><td>'+s.lead+'</td><td>'+(s.visit?Math.round(s.lead/s.visit*100)+'%':'—')+'</td></tr>';}).join('')+'</tbody></table></div></div>';
   h+='<div class="msec"><h3>פעילות הצוות</h3><div class="tbl mrep"><table><thead><tr><th>מי</th><th>כניסות</th><th>לידים שטופלו</th><th>שינויי סטטוס</th><th>פגישות שנקבעו</th></tr></thead><tbody>'+(Object.keys(users).length?Object.keys(users).map(function(u){var s=users[u];return '<tr><td class="l"><b>'+esc(u)+'</b></td><td>'+s.login+'</td><td>'+Object.keys(s.leads).length+'</td><td>'+s.st+'</td><td>'+s.meet+'</td></tr>';}).join(''):'<tr><td colspan="5" class="empty">אין פעולות רשומות בחודש הזה. הרישום התחיל ב-26.11.2026.</td></tr>')+'</tbody></table></div></div>';
