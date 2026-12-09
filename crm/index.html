@@ -413,13 +413,13 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <div class="ed">
 <label for="eStatus">סטטוס</label><select id="eStatus"></select>
 <label for="eOwner">אחראי על הליד</label><select id="eOwner"></select>
+<label for="eCity">יישוב / כתובת הלקוח</label><input id="eCity" autocomplete="off" placeholder="למשל: נווה ירק, הזית 12">
 <div class="qres" id="eRes"><span>מה קרה בשיחה?</span><button type="button" data-res="back">ענה, לחזור אליו מחר</button><button type="button" data-res="na">לא ענה</button><button type="button" data-res="meet">קבענו פגישה</button><button type="button" data-res="lost">לא רלוונטי</button></div>
-<label for="eNotes">הערות שיחה</label><textarea id="eNotes" placeholder="מה הלקוח אמר, מה סיכמנו"></textarea>
+<label for="eNotes">הערות שיחה</label><textarea id="eNotes" rows="5" placeholder="מה הלקוח אמר, מה סיכמנו"></textarea>
 <label for="eNext">צעד הבא</label><input id="eNext" placeholder="למשל: לחזור ביום ראשון בבוקר">
 <label for="eRemind">תזכורת לחזור (תאריך ושעה)</label><input id="eRemind" type="datetime-local" step="900">
 <div class="chips" id="eRemQ"><button type="button" data-q="2h">בעוד שעתיים</button><button type="button" data-q="tm10">מחר ב-10:00</button><button type="button" data-q="tm17">מחר ב-17:00</button><button type="button" data-q="m1">בעוד חודש</button><button type="button" data-q="m2">חודשיים</button><button type="button" data-q="m3">3 חודשים</button><button type="button" data-q="m6">חצי שנה</button><button type="button" data-q="m12">שנה</button><button type="button" data-q="clr">בלי תזכורת</button></div>
-<details class="more"><summary>עוד פרטים: כתובת, מייל, תוויות</summary>
-<label for="eCity">יישוב / כתובת הלקוח</label><input id="eCity" autocomplete="off" placeholder="למשל: נווה ירק, הזית 12">
+<details class="more"><summary>עוד פרטים: מייל, תוויות, ניסיונות חיוג</summary>
 <label for="eEmail">מייל הלקוח</label><input id="eEmail" type="email" inputmode="email" autocomplete="off" placeholder="name@gmail.com" dir="ltr">
 <label for="eNoans">ניסיונות ללא מענה (0 עד 10)</label><input id="eNoans" type="number" min="0" max="10" step="1" inputmode="numeric">
 <label for="eTags">תוויות</label><input id="eTags" placeholder="מופרדות בפסיק">
