@@ -519,7 +519,7 @@ function stg(k){return k==='pc_key'?localStorage:sessionStorage;}
 function store(k,v){try{if(v==null)stg(k).removeItem(k);else stg(k).setItem(k,v);}catch(e){}}
 function load(k){try{return stg(k).getItem(k);}catch(e){return null;}}
 var PENDING=0;function busy(d){PENDING=Math.max(0,PENDING+d);document.body.classList.toggle('busy',PENDING>0);}
-function call(p){p.type='crm';p.key=KEY;busy(1);return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(function(r){return r.json();}).then(function(r){busy(-1);return r;},function(e){busy(-1);throw e;});}
+function call(p){p.type='crm';p.key=KEY;busy(1);var w=['list','ping','plist','open'].indexOf(p.action)<0;var mk=function(){if(w&&typeof SYNC!=='undefined')SYNC.ls=Date.now();};mk();return fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(p)}).then(function(r){return r.json();}).then(function(r){mk();busy(-1);return r;},function(e){mk();busy(-1);throw e;});}
 function btnLoad(b,on,txt){if(on){if(!b.dataset.t)b.dataset.t=b.innerHTML;b.innerHTML='<span class="spin" aria-hidden="true"></span>'+esc(txt);b.classList.add('loading');b.disabled=true;b.setAttribute('aria-busy','true');}else{if(b.dataset.t){b.innerHTML=b.dataset.t;delete b.dataset.t;}b.classList.remove('loading');b.disabled=false;b.removeAttribute('aria-busy');}}
 var TT;function toast(msg,kind,spin){var el=$('toast');clearTimeout(TT);el.className='on'+(kind==='err'?' err':'');el.innerHTML=(spin?'<span class="spin" aria-hidden="true"></span>':'')+esc(msg);if(!spin)TT=setTimeout(function(){el.className='';},kind==='err'?4000:1800);}
 function level(x){var r=x.reason||'';return /גבוהה/.test(r)?'גבוהה':/בינונית/.test(r)?'בינונית':/נמוכה/.test(r)?'נמוכה':/בדיקה|לא זוהה|לסינון/.test(r)?'לבדיקה':'';}
@@ -966,7 +966,7 @@ function poll(force){
   var full=force||Date.now()-SYNC.full>120000;
   (full?Promise.resolve(null):post({action:'ping'})).then(function(pg){
     if(pg&&pg.ok&&pg.v===SYNC.v)return null;if(pg&&pg.ok)SYNC.v=pg.v;
-    return post({action:'list'}).then(function(r){if(r.ok){SYNC.full=Date.now();syncList(r);}});
+    /* רואי 10.12: רשימה שיצאה לפני שמירה לא דורסת את הסטטוס החדש */var t0=Date.now();return post({action:'list'}).then(function(r){if(r.ok&&!((SYNC.ls||0)>=t0)){SYNC.full=Date.now();syncList(r);}else if(r.ok){SYNC.v=null;}});
   }).then(function(){SYNC.busy=false;},function(){SYNC.busy=false;});}
 setInterval(poll,5000);
 document.addEventListener('visibilitychange',function(){if(!document.hidden)poll(true);});
