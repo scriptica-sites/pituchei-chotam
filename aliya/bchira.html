@@ -18,7 +18,7 @@ aside{width:420px;border-right:1px solid var(--line);background:#fff;display:fle
 @media(max-width:800px){main{flex-direction:column}aside{width:auto;height:45vh;border-right:0;border-top:1px solid var(--line)}}
 </style></head><body>
 <header><b>בחירת תמונות לאתר הגג</b><span>1. לוחצים על תמונה באתר (משמאל/למעלה) &nbsp; 2. בוחרים תמונה מהמאגר. השינוי מופיע מיד באתר.</span>
-<button id="copy">העתקת הבחירה</button><button class="sec" id="reset">התחלה מחדש</button></header>
+<button class="sec" id="heroBtn">החלפת תמונת הפתיחה</button><button id="copy">העתקת הבחירה</button><button class="sec" id="reset">התחלה מחדש</button></header>
 <main><iframe id="f" src="./?bchira=1" title="תצוגת האתר"></iframe>
 <aside><div id="cur">לחצו על תמונה באתר כדי להחליף אותה</div><div id="pool"></div><textarea id="out" readonly placeholder="כאן תופיע רשימת השינויים"></textarea></aside></main>
 <script>
@@ -33,9 +33,11 @@ f.onload=function(){var doc=f.contentDocument;var st=doc.createElement('style');
  SLOTS=[].slice.call(doc.querySelectorAll('section img, .hero img')).filter(function(im){return !/logo/.test(im.src)});
  SLOTS.forEach(function(im,k){im.loading='eager';im.dataset.k=k;im.dataset.orig=im.getAttribute('src');im.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(SEL)SEL.classList.remove('pk');SEL=im;im.classList.add('pk');cur.innerHTML='<b>נבחר:</b> '+label(im,k)+'<br>עכשיו בוחרים תמונה מהמאגר'},true)});
  doc.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+ var hero=doc.querySelector('.hero'),him=hero&&hero.querySelector('img');if(hero&&him){hero.style.cursor='pointer';hero.addEventListener('click',function(e){if(e.target===him)return;e.preventDefault();him.dispatchEvent(new MouseEvent('click',{bubbles:true}))});}
 };
 function pick(i){if(!SEL){cur.innerHTML='<b>קודם לוחצים על תמונה באתר</b>';return}SEL.removeAttribute('srcset');SEL.referrerPolicy='no-referrer';SEL.src=POOL[i].big;var k=+SEL.dataset.k;CH[k]={n:i+1,l:label(SEL,k)};render()}
 function render(){out.value=Object.keys(CH).sort(function(a,b){return a-b}).map(function(k){return 'מקום '+(+k+1)+' ('+CH[k].l+') → תמונה '+CH[k].n}).join('\n')}
+document.getElementById('heroBtn').onclick=function(){var d=f.contentDocument,im=d&&d.querySelector('.hero img');if(im){im.dispatchEvent(new MouseEvent('click',{bubbles:true}));d.defaultView.scrollTo(0,0)}};
 document.getElementById('copy').onclick=function(){render();out.select();try{navigator.clipboard.writeText(out.value)}catch(e){document.execCommand('copy')}this.textContent='הועתק. להדביק לי בצ׳אט'};
 document.getElementById('reset').onclick=function(){CH={};render();f.contentWindow.location.reload()};
 </script></body></html>
