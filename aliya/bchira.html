@@ -1,0 +1,41 @@
+<!doctype html><html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>בחירת תמונות לאתר הגג</title>
+<style>
+:root{--bg:#FBF8F2;--ink:#4A3F33;--br:#A8834A;--line:#E2D6C2}
+*{box-sizing:border-box}body{margin:0;font-family:Assistant,Arial,sans-serif;background:var(--bg);color:var(--ink);height:100vh;display:flex;flex-direction:column}
+header{padding:10px 16px;border-bottom:1px solid var(--line);display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fff}
+header b{font-size:17px}header span{font-size:14px;color:#6A5E50}
+button{font:inherit;border:0;border-radius:999px;padding:8px 16px;cursor:pointer;background:var(--br);color:#fff;font-weight:600}
+button.sec{background:#fff;color:var(--ink);border:1px solid var(--line)}
+main{flex:1;display:flex;min-height:0}
+#f{flex:1;border:0;background:#fff;min-width:0}
+aside{width:340px;border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
+#cur{padding:10px 12px;font-size:14px;border-bottom:1px solid var(--line);min-height:56px}
+#pool{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;align-content:start}
+#pool div{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;border:3px solid transparent;aspect-ratio:4/3;background:#eee}
+#pool div:hover{border-color:var(--br)}#pool img{width:100%;height:100%;object-fit:cover;display:block}
+#pool b{position:absolute;top:4px;right:4px;background:var(--br);color:#fff;font-size:13px;padding:1px 7px;border-radius:5px}
+#out{width:100%;height:120px;font:13px monospace;direction:rtl;border:0;border-top:1px solid var(--line);padding:8px}
+@media(max-width:800px){main{flex-direction:column}aside{width:auto;height:45vh;border-right:0;border-top:1px solid var(--line)}}
+</style></head><body>
+<header><b>בחירת תמונות לאתר הגג</b><span>1. לוחצים על תמונה באתר (משמאל/למעלה) &nbsp; 2. בוחרים תמונה מהמאגר. השינוי מופיע מיד באתר.</span>
+<button id="copy">העתקת הבחירה</button><button class="sec" id="reset">התחלה מחדש</button></header>
+<main><iframe id="f" src="./?bchira=1" title="תצוגת האתר"></iframe>
+<aside><div id="cur">לחצו על תמונה באתר כדי להחליף אותה</div><div id="pool"></div><textarea id="out" readonly placeholder="כאן תופיע רשימת השינויים"></textarea></aside></main>
+<script>
+var D=['1sFlAZHVCYqBJMmayeLQ03SmjvLt_LFZ8','1DY5aZhKGBch4-QClQCFN40Rf97V-UZzz','1ZJWkoNetFELg-L9J2nn4bBQh_L9UL-kV','16Z9qS8hsFDphfr70f0oe77SDQycKuAqt','1yJswzn9kQnHZNKP53sGMjmWKGp_sfNqz','15scEJxiiaHMEEhBKfXF8-STQU5QNP0es','13M46AsNWuMPUqJEj_Xbep-9v0HUxoj3q','1IDVscjAf3QSuS3yxSE33ntpeQgb_1S0R','1kCrYBZQoDz3uQZPyE7HfNEGVGJb8TdQn','1EFHLOkwGoG1XSuPLQmDkKdEZf0_HtAIG','1ULFmmsMy3eThAhUN0RJLhCoEO2l8VQHX','1jfsBLQeNA5zyKmTDSDi_INv1lbIya_tK','1Pv4_4uoZAHISdwY8B1OOvOm7XoKcwG8X','1z9RuIHvHKxYmxxsKif9Q9SO526pjsOx7','1rCYoNaJ9XpqyD4xzZ879QYfvbE5p3U3w','1RxRUd022ER56DErQfsxBMID8tD0XV52V','1j6sc_jbeYDu32Bssb14oMV3by5Ymrs8k','1C-97Eo6w6hSgwaKTz7KYTsQ6qNrQsr3B','1Lxz7b_hujDZo_l9Hlj3fi0TzQ6MtufDQ','1LqLRRZFlqR1HSN_WbC09rUdSfGEmJo4H','13Oub5-ZsBneIJ6vGszkOd5bMnDrVEm1b','1_WWKFsqXHzqOjIZL4zs61dSAffkaZ_HC','1bfGO4WfUxL5RotfD3Llu8S-KLTIVSTgy','14e6su7HskVv8VSBdjMswTku0tT8RJhgk','1iJeiMc2zcJqyN1QetCQwRewdY0phWWNX','1osGTf_YiOnQUzMIPzyJmNvc-sbAEQfbG'];
+var P=['g1-1','g1-2','g1-3','g1-4','g1-shlad','g2-1','g2-2','g2-3','g2-4','g2-5','k-1','k-2','k-3','k-4','m-1'];
+var POOL=D.map(function(id){return {big:'https://drive.google.com/thumbnail?id='+id+'&sz=w1600',sm:'https://drive.google.com/thumbnail?id='+id+'&sz=w400'}}).concat(P.map(function(p){var u='../proyektim/img/'+p+'.jpg';return {big:u,sm:u}}));
+var pool=document.getElementById('pool'),cur=document.getElementById('cur'),out=document.getElementById('out'),f=document.getElementById('f');
+POOL.forEach(function(x,i){var d=document.createElement('div');d.innerHTML='<img loading="lazy" referrerpolicy="no-referrer" src="'+x.sm+'"><b>'+(i+1)+'</b>';d.onclick=function(){pick(i)};pool.appendChild(d)});
+var SEL=null,CH={},SLOTS=[];
+function label(im,k){var fc=im.closest('figure');fc=fc&&fc.querySelector('figcaption');var h=im.closest('.use');h=h&&h.querySelector('h3');var sec=im.closest('section');var st=sec&&sec.querySelector('h2');return (k===0?'פתיחה (תמונה ראשית)':'')+(st&&k?st.textContent.trim().slice(0,30)+' · ':'')+(h?h.textContent:'')+(fc?fc.textContent:(im.alt||''))}
+f.onload=function(){var doc=f.contentDocument;var st=doc.createElement('style');st.textContent='img.pk{outline:4px solid #A8834A;outline-offset:-4px}main img:hover,section img:hover{cursor:pointer;filter:brightness(.92)}';doc.head.appendChild(st);
+ SLOTS=[].slice.call(doc.querySelectorAll('section img, .hero img')).filter(function(im){return !/logo/.test(im.src)});
+ SLOTS.forEach(function(im,k){im.loading='eager';im.dataset.k=k;im.dataset.orig=im.getAttribute('src');im.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();if(SEL)SEL.classList.remove('pk');SEL=im;im.classList.add('pk');cur.innerHTML='<b>נבחר:</b> '+label(im,k)+'<br>עכשיו בוחרים תמונה מהמאגר'},true)});
+ doc.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(e){e.preventDefault()})});
+};
+function pick(i){if(!SEL){cur.innerHTML='<b>קודם לוחצים על תמונה באתר</b>';return}SEL.removeAttribute('srcset');SEL.referrerPolicy='no-referrer';SEL.src=POOL[i].big;var k=+SEL.dataset.k;CH[k]={n:i+1,l:label(SEL,k)};render()}
+function render(){out.value=Object.keys(CH).sort(function(a,b){return a-b}).map(function(k){return 'מקום '+(+k+1)+' ('+CH[k].l+') → תמונה '+CH[k].n}).join('\n')}
+document.getElementById('copy').onclick=function(){render();out.select();try{navigator.clipboard.writeText(out.value)}catch(e){document.execCommand('copy')}this.textContent='הועתק. להדביק לי בצ׳אט'};
+document.getElementById('reset').onclick=function(){CH={};render();f.contentWindow.location.reload()};
+</script></body></html>
