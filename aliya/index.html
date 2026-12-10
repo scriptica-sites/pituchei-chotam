@@ -98,6 +98,9 @@ section{padding:64px 0}
 .proj p{color:var(--ink2);font-size:15px;margin-bottom:12px}
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .strip img{height:300px;width:auto;border-radius:4px;scroll-snap-align:start;flex:none;cursor:zoom-in}
+.strip figure{flex:none;scroll-snap-align:start;margin:0}
+.strip figure img{max-width:none}
+.strip figcaption{font-size:13px;color:var(--ink2);margin-top:6px;max-width:240px}
 .places{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:38px;border:1px solid var(--line)}
 .places div{background:var(--sand2);padding:16px 14px}
 .places b{display:block;font-weight:600}
@@ -206,8 +209,8 @@ dialog img{max-height:90vh;max-width:96vw;object-fit:contain;border-radius:4px}
   <h2 id="h-uses">חלל אחד, כמה אפשרויות.</h2>
   <p class="lead">החלוקה נקבעת בשלב התכנון, לפי הצרכים של המשפחה ולפי נתוני הגג.</p>
   <div class="grid4">
-    <div class="use"><img src="../proyektim/img/g1-3.jpg" alt="חדר שינה עם חלון גג" loading="lazy"><div><h3>סוויטת הורים</h3><p>חדר שינה, חדר רחצה צמוד וארונות בגובה מלא, בקומה נפרדת משאר הבית.</p></div></div>
-    <div class="use"><img src="../proyektim/img/g2-4.jpg" alt="חדר עם ארונות וחלונות גג" loading="lazy"><div><h3>חדרי ילדים</h3><p>חדרים נוספים למשפחה שגדלה, בלי לעבור דירה ובלי לוותר על השטח הקיים.</p></div></div>
+    <div class="use"><img src="img/suite-beams.jpg" alt="חדר שינה בעליית גג עם קורות עץ לבנות" loading="lazy"><div><h3>סוויטת הורים</h3><p>חדר שינה, חדר רחצה צמוד וארונות בגובה מלא, בקומה נפרדת משאר הבית.</p></div></div>
+    <div class="use"><img src="../proyektim/img/g1-3.jpg" alt="חדר שינה עם חלון גג" loading="lazy"><div><h3>חדרי ילדים</h3><p>חדרים נוספים למשפחה שגדלה, בלי לעבור דירה ובלי לוותר על השטח הקיים.</p></div></div>
     <div class="use"><img src="../proyektim/img/g1-4.jpg" alt="מטבחון בעליית גג" loading="lazy"><div><h3>יחידת דיור</h3><p>יחידה מלאה עם סלון, מטבחון, חדר שינה וחדר רחצה, לבני משפחה או להשכרה.</p></div></div>
     <div class="use"><img src="../proyektim/img/g2-1.jpg" alt="חלל פתוח עם מטבח ופינת אוכל" loading="lazy"><div><h3>חלל פתוח</h3><p>סלון ומטבח עם אי, חדר עבודה או חלל משפחתי, בתקרה משופעת בגובה מלא.</p></div></div>
   </div>
@@ -250,43 +253,57 @@ dialog img{max-height:90vh;max-width:96vw;object-fit:contain;border-radius:4px}
     <h3>יחידת דיור מלאה בחלל הגג</h3>
     <p>סלון, מטבחון, חדר שינה וחדר רחצה, עם חלונות גג.</p>
     <div class="strip">
-      <img src="../proyektim/img/g1-1.jpg" alt="סלון עם חלונות גג" decoding="async">
-      <img src="../proyektim/img/g1-2.jpg" alt="סלון" decoding="async">
-      <img src="../proyektim/img/g1-3.jpg" alt="חדר שינה" decoding="async">
-      <img src="../proyektim/img/g1-4.jpg" alt="מטבחון" decoding="async">
-      <img src="../proyektim/img/g1-shlad.jpg" alt="החלל במהלך העבודה" decoding="async">
+      <img src="../proyektim/img/g1-1.jpg" alt="סלון עם חלונות גג">
+      <img src="../proyektim/img/g1-2.jpg" alt="סלון">
+      <img src="../proyektim/img/g1-3.jpg" alt="חדר שינה">
+      <img src="../proyektim/img/g1-4.jpg" alt="מטבחון">
+      <img src="../proyektim/img/g1-shlad.jpg" alt="החלל במהלך העבודה">
     </div>
   </div>
   <div class="proj">
     <h3>חלל פתוח, רצפת עץ ותקרה לבנה</h3>
     <p>סלון ומטבח עם אי, חדר שינה עם ארונות בגובה מלא, וחדר רחצה.</p>
     <div class="strip">
-      <img src="../proyektim/img/g2-1.jpg" alt="מטבח ופינת אוכל" decoding="async">
-      <img src="../proyektim/img/g2-2.jpg" alt="מטבח עם אי" decoding="async">
-      <img src="../proyektim/img/g2-3.jpg" alt="סלון" decoding="async">
-      <img src="../proyektim/img/g2-4.jpg" alt="חדר שינה" decoding="async">
-      <img src="../proyektim/img/g2-5.jpg" alt="חדר רחצה" decoding="async">
+      <img src="../proyektim/img/g2-1.jpg" alt="מטבח ופינת אוכל">
+      <img src="../proyektim/img/g2-2.jpg" alt="מטבח עם אי">
+      <img src="../proyektim/img/g2-3.jpg" alt="סלון">
+      <img src="../proyektim/img/g2-4.jpg" alt="חדר שינה">
+      <img src="../proyektim/img/g2-5.jpg" alt="חדר רחצה">
     </div>
   </div>
   <div class="proj">
     <h3>קורות עץ חשופות</h3>
     <p>הקונסטרוקציה נשארת חלק מהעיצוב, בסלון, במטבח ובחדר השינה.</p>
     <div class="strip">
-      <img src="../proyektim/img/k-1.jpg" alt="תקרת קורות עץ" decoding="async">
-      <img src="../proyektim/img/k-2.jpg" alt="מטבח ופינת אוכל" decoding="async">
-      <img src="../proyektim/img/k-3.jpg" alt="סלון" decoding="async">
-      <img src="../proyektim/img/k-4.jpg" alt="חדר שינה עם יציאה למרפסת" decoding="async">
+      <img src="../proyektim/img/k-1.jpg" alt="תקרת קורות עץ">
+      <img src="../proyektim/img/k-2.jpg" alt="מטבח ופינת אוכל">
+      <img src="../proyektim/img/k-3.jpg" alt="סלון">
+      <img src="../proyektim/img/k-4.jpg" alt="חדר שינה עם יציאה למרפסת">
     </div>
   </div>
   <div class="proj">
-    <h3>מאחורי הקלעים</h3>
-    <p>הקמת קונסטרוקציית הגג, כיסוי וקירות פנים, בשטח.</p>
+    <h3>שלב אחר שלב: מחלל אחסון לקומת מגורים</h3>
+    <p>חלל גג רעפים שמשמש לאחסון, פתיחה וחיזוק, רצפה נושאת, בידוד, מחיצות וגמר.</p>
     <div class="strip">
-      <img src="../proyektim/img/s-1.jpg" alt="שלד גג" decoding="async">
-      <img src="../proyektim/img/s-2.jpg" alt="כיסוי הגג" decoding="async">
-      <img src="../proyektim/img/s-3.jpg" alt="קירות פנים" decoding="async">
-      <img src="../proyektim/img/m-1.jpg" alt="מדרגות פנים" decoding="async">
-      <img src="../proyektim/img/m-3.jpg" alt="גישה חיצונית לקומה העליונה" decoding="async">
+      <figure><img src="img/lifnei.jpg" alt="חלל גג רעפים לפני העבודה"><figcaption>לפני: חלל אחסון</figcaption></figure>
+      <figure><img src="img/pticha.jpg" alt="פתיחת הגג הקיים"><figcaption>פתיחה וחיזוק הקונסטרוקציה</figcaption></figure>
+      <figure><img src="img/ritzpa.jpg" alt="הקמת רצפה נושאת מעל הבית"><figcaption>רצפה נושאת מעל הקומה הקיימת</figcaption></figure>
+      <figure><img src="img/gag-reafim.jpg" alt="סגירת גג הרעפים"><figcaption>סגירת גג הרעפים</figcaption></figure>
+      <figure><img src="img/bidud.jpg" alt="בידוד הגג"><figcaption>בידוד תרמי</figcaption></figure>
+      <figure><img src="img/gevs.jpg" alt="מחיצות גבס"><figcaption>שלד מחיצות וגבס</figcaption></figure>
+      <figure><img src="img/tikra-levana.jpg" alt="תקרת עץ לבנה עם קורות חשופות"><figcaption>תקרת עץ בגמר לבן</figcaption></figure>
+      <figure><img src="img/gimur-ritzuf.jpg" alt="שלב הגמר והריצוף"><figcaption>גמר וריצוף</figcaption></figure>
+      <figure><img src="img/gamur-halal.jpg" alt="חלל גמור עם חלונות גג"><figcaption>חלל גמור, מוכן למגורים</figcaption></figure>
+    </div>
+  </div>
+  <div class="proj">
+    <h3>גישה לקומה</h3>
+    <p>מדרגות פנים, או גישה חיצונית נפרדת ליחידת דיור.</p>
+    <div class="strip">
+      <figure><img src="img/madregot-chutz.jpg" alt="מדרגות חוץ ליחידה בעליית הגג"><figcaption>כניסה חיצונית נפרדת</figcaption></figure>
+      <figure><img src="img/madregot-chutz2.jpg" alt="מדרגות חוץ לבנות"><figcaption>מדרגות חוץ</figcaption></figure>
+      <figure><img src="img/madregot-pnim.jpg" alt="חדר מדרגות פנימי"><figcaption>מדרגות פנים</figcaption></figure>
+      <figure><img src="../proyektim/img/m-1.jpg" alt="מדרגות פנים מעץ"><figcaption>מדרגות עץ</figcaption></figure>
     </div>
   </div>
   <div class="places">
