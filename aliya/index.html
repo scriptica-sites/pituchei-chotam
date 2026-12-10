@@ -13,7 +13,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#FAF9F5;--ink:#2F352E;--ink2:#4A4F47;--muted:#6E6B5E;--sand:#EAE7DD;--sand2:#F3EFE5;--line:#DED7C6;--br:#9A8152;--dark:#262B25}
+:root{--bg:#FBF8F2;--ink:#4A3F33;--ink2:#6A5E50;--muted:#857866;--sand:#EFE7D9;--sand2:#F6F0E5;--line:#E2D6C2;--br:#A8834A;--br2:#8E6C38;--cream:#FFFDF8}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Hebrew",system-ui,sans-serif;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
@@ -33,30 +33,31 @@ section{padding:64px 0}
 .top{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
 .top img{height:38px;width:auto}
-.top a.call{font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--ink);border-radius:999px;padding:7px 16px}
+.top a.call{font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--br);color:var(--br2);border-radius:999px;padding:7px 16px}
 
 /* hero */
-.hero{position:relative;color:#fff;min-height:min(86vh,720px);display:flex;align-items:flex-end}
-.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,19,.15) 0%,rgba(20,22,19,.35) 45%,rgba(20,22,19,.82) 100%)}
-.hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px}
-.hero .eyebrow{color:#E6D3A8}
+.hero{position:relative;padding:0;background:var(--sand2)}
+.hero>img{width:100%;height:min(62vh,560px);object-fit:cover}
+
+.hero .wrap{padding-top:36px;padding-bottom:48px}
+
 .hero h1{margin:10px 0 14px;max-width:760px}
-.hero p{font-size:clamp(17px,2.3vw,20px);max-width:600px;color:#F1EEE6}
+.hero p{font-size:clamp(17px,2.3vw,20px);max-width:620px;color:var(--ink2)}
 .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
-.btn.pri{background:#fff;color:var(--ink)}
-.btn.gh{border:1px solid rgba(255,255,255,.7);color:#fff}
-.btn.dk{background:var(--ink);color:#fff}
-.btn.ol{border:1px solid var(--ink);color:var(--ink)}
+.btn.pri{background:var(--br);color:#fff;box-shadow:0 2px 10px rgba(168,131,74,.28)}
+.btn.pri:hover{background:var(--br2)}
+.btn.gh{border:1px solid var(--br);color:var(--br2);background:var(--cream)}
+.btn.dk{background:var(--br);color:#fff}
+.btn.ol{border:1px solid var(--br);color:var(--br2);background:var(--cream)}
 
 /* facts */
-.facts{background:var(--dark);color:#fff;padding:0}
+.facts{background:var(--sand);padding:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
-.fact{padding:26px 14px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.12)}
+.fact{padding:26px 14px;text-align:center;border-inline-start:1px solid var(--line)}
 .fact:first-child{border-inline-start:0}
-.fact b{display:block;font-size:30px;font-weight:700;line-height:1.1}
-.fact span{font-size:14px;color:#CFCABB}
+.fact b{display:block;font-size:30px;font-weight:700;line-height:1.1;color:var(--br2)}
+.fact span{font-size:14px;color:var(--ink2)}
 
 /* principle */
 .split{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
@@ -82,22 +83,22 @@ section{padding:64px 0}
 
 /* steps */
 .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;counter-reset:s}
-.step{border-top:2px solid var(--ink);padding-top:14px}
+.step{border-top:2px solid var(--br);padding-top:14px}
 .step i{font-style:normal;font-size:13px;color:var(--br);font-weight:600}
 .step p{font-size:15px;color:var(--ink2)}
 
 /* gallery */
-.gal{background:var(--dark);color:#fff}
-.gal .eyebrow{color:#E6D3A8}
+.gal{background:var(--cream)}
+
 .proj{margin-top:34px}
 .proj h3{font-size:18px}
-.proj p{color:#CFCABB;font-size:15px;margin-bottom:12px}
+.proj p{color:var(--ink2);font-size:15px;margin-bottom:12px}
 .strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
 .strip img{height:300px;width:auto;border-radius:4px;scroll-snap-align:start;flex:none;cursor:zoom-in}
-.places{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);margin-top:38px;border:1px solid rgba(255,255,255,.12)}
-.places div{background:var(--dark);padding:16px 14px}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);margin-top:38px;border:1px solid var(--line)}
+.places div{background:var(--sand2);padding:16px 14px}
 .places b{display:block;font-weight:600}
-.places span{color:#CFCABB;font-size:14px}
+.places span{color:var(--ink2);font-size:14px}
 
 /* compare */
 .cmp{background:var(--sand)}
@@ -113,20 +114,20 @@ section{padding:64px 0}
 .trust p{font-size:15px;color:var(--ink2)}
 
 /* contact */
-.contact{background:var(--ink);color:#fff;text-align:center}
-.contact h2{color:#fff}
-.contact p{color:#D9D5C8;margin:0 auto;max-width:560px}
+.contact{background:var(--sand);text-align:center}
+
+.contact p{color:var(--ink2);margin:0 auto;max-width:560px}
 .contact .btns{justify-content:center}
-.people{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:#D9D5C8}
-.people b{display:block;color:#fff;font-size:17px}
+.people{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:var(--ink2)}
+.people b{display:block;color:var(--ink);font-size:17px}
 .people a{text-decoration:none}
-footer{background:var(--dark);color:#9E9A8C;font-size:13px;text-align:center;padding:22px 16px}
-footer a{color:#CFCABB}
+footer{background:var(--sand2);color:var(--muted);font-size:13px;text-align:center;padding:22px 16px;border-top:1px solid var(--line)}
+footer a{color:var(--br2)}
 
 /* sticky mobile bar */
 .mbar{display:none}
 dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh;margin:auto}
-dialog::backdrop{background:rgba(10,10,10,.9)}
+dialog::backdrop{background:rgba(74,63,51,.88)}
 dialog img{max-height:90vh;max-width:96vw;object-fit:contain;border-radius:4px}
 
 @media (max-width:860px){
@@ -141,7 +142,7 @@ dialog img{max-height:90vh;max-width:96vw;object-fit:contain;border-radius:4px}
   .places{grid-template-columns:1fr 1fr}
   .facts .wrap{grid-template-columns:1fr 1fr}
   .fact:nth-child(3){border-inline-start:0}
-  .fact{border-top:1px solid rgba(255,255,255,.12)}
+  .fact{border-top:1px solid var(--line)}
   .strip img{height:240px}
   .fact b{font-size:23px}
   .fact{padding:20px 10px}
@@ -321,9 +322,22 @@ dialog img{max-height:90vh;max-width:96vw;object-fit:contain;border-radius:4px}
   </div>
 </div></section>
 
+<section class="gal" aria-labelledby="h-fit"><div class="wrap">
+  <div class="eyebrow">לפני פגישת הבדיקה</div>
+  <h2 id="h-fit">למי הבדיקה באתר מתאימה.</h2>
+  <p class="lead">פגישת בדיקה היא סיור הנדסי בבית, עם הנהלת החברה. כדי שתהיה מועילה, אנו מתאמים אותה כשהפרויקט כבר על הפרק.</p>
+  <ol class="qs">
+    <li><div><b>בית צמוד קרקע עם גג רעפים קיים</b><span>החלל שמתחת לגג הוא הבסיס לפרויקט.</span></div></li>
+    <li><div><b>כוונה לבצע בחודשים הקרובים</b><span>הבדיקה והאומדן נבנים על נתוני הגג והמחירים העדכניים.</span></div></li>
+    <li><div><b>מסגרת תקציבית לפרויקט</b><span>האומדן מוצג בפגישה, בהתאם לשטח, לחלוקה ולרמת הגמר.</span></div></li>
+    <li><div><b>כל מקבלי ההחלטות נוכחים</b><span>כך אפשר לקבל את כל התשובות ולהתקדם בפגישה אחת.</span></div></li>
+  </ol>
+  <p class="note">מי שנמצא בשלב מוקדם יותר מוזמן להשאיר פרטים, ונחזור אליו כשהפרויקט מתקרב לביצוע.</p>
+</div></section>
+
 <section class="contact" id="contact" aria-labelledby="h-contact"><div class="wrap">
   <h2 id="h-contact">בואו נבדוק את הגג שלכם.</h2>
-  <p>כמה שאלות קצרות על הבית והגג, ונחזור אליכם לתיאום בדיקה באתר ואומדן ראשוני.</p>
+  <p>כמה שאלות קצרות על הבית, הגג ולוח הזמנים, ונחזור אליכם לתיאום בדיקה באתר ואומדן ראשוני.</p>
   <div class="btns">
     <a class="btn pri" href="../?t=gag&amp;src=minisite-gag">לבדיקת התאמה</a>
     <a class="btn gh" href="tel:0545065678">שיחה למשרד</a>
