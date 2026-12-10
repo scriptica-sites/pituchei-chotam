@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>פיתוחי חותם | עליות גג למגורים</title>
+<meta name="description" content="הסבת חלל גג הרעפים הקיים למרחב מגורים מלא. תכנון וביצוע מהשלד ועד הגמר, בליווי הנדסי.">
+<meta property="og:title" content="פיתוחי חותם | עליות גג למגורים">
+<meta property="og:description" content="הסבת חלל גג הרעפים הקיים למרחב מגורים מלא, מהשלד ועד הגמר.">
+<meta property="og:image" content="https://scriptica-sites.github.io/pituchei-chotam/proyektim/img/g1-1.jpg">
+<link rel="icon" href="../favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Hebrew:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF9F5;--ink:#2F352E;--ink2:#4A4F47;--muted:#6E6B5E;--sand:#EAE7DD;--sand2:#F3EFE5;--line:#DED7C6;--br:#9A8152;--dark:#262B25}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:"Noto Sans Hebrew",system-ui,sans-serif;line-height:1.65;font-size:17px;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.eyebrow{font-size:13px;letter-spacing:.08em;color:var(--br);font-weight:600}
+h1{font-size:clamp(32px,6.4vw,56px);line-height:1.12;font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4.4vw,38px);line-height:1.2;font-weight:700;margin:8px 0 14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p.lead{font-size:clamp(17px,2.2vw,20px);color:var(--ink2);max-width:640px}
+section{padding:64px 0}
+.muted{color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:18px;max-width:720px}
+
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(250,249,245,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:62px}
+.top img{height:38px;width:auto}
+.top a.call{font-weight:600;text-decoration:none;font-size:15px;border:1px solid var(--ink);border-radius:999px;padding:7px 16px}
+
+/* hero */
+.hero{position:relative;color:#fff;min-height:min(86vh,720px);display:flex;align-items:flex-end}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,22,19,.15) 0%,rgba(20,22,19,.35) 45%,rgba(20,22,19,.82) 100%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:56px;padding-top:120px}
+.hero .eyebrow{color:#E6D3A8}
+.hero h1{margin:10px 0 14px;max-width:760px}
+.hero p{font-size:clamp(17px,2.3vw,20px);max-width:600px;color:#F1EEE6}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 22px;border-radius:999px;font-weight:600;text-decoration:none;font-size:16px}
+.btn.pri{background:#fff;color:var(--ink)}
+.btn.gh{border:1px solid rgba(255,255,255,.7);color:#fff}
+.btn.dk{background:var(--ink);color:#fff}
+.btn.ol{border:1px solid var(--ink);color:var(--ink)}
+
+/* facts */
+.facts{background:var(--dark);color:#fff;padding:0}
+.facts .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.fact{padding:26px 14px;text-align:center;border-inline-start:1px solid rgba(255,255,255,.12)}
+.fact:first-child{border-inline-start:0}
+.fact b{display:block;font-size:30px;font-weight:700;line-height:1.1}
+.fact span{font-size:14px;color:#CFCABB}
+
+/* principle */
+.split{display:grid;grid-template-columns:1.05fr 1fr;gap:44px;align-items:center}
+.split img{border-radius:6px;aspect-ratio:4/5;object-fit:cover;width:100%}
+.pts{list-style:none;margin-top:22px;display:grid;gap:16px}
+.pts li{padding-inline-start:18px;border-inline-start:2px solid var(--br)}
+.pts li b{display:block;font-weight:600}
+.pts li span{color:var(--ink2);font-size:16px}
+
+/* uses */
+.uses{background:var(--sand2)}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.use{background:#fff;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.use img{aspect-ratio:4/3;object-fit:cover;width:100%}
+.use div{padding:14px 16px 18px}
+.use p{font-size:15px;color:var(--ink2)}
+
+/* scope */
+.scope{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin-top:26px;border-top:1px solid var(--line)}
+.scope div{padding:20px 4px 20px 18px;border-bottom:1px solid var(--line)}
+.scope b{display:block;font-weight:600;margin-bottom:2px}
+.scope span{font-size:15px;color:var(--ink2)}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:28px;counter-reset:s}
+.step{border-top:2px solid var(--ink);padding-top:14px}
+.step i{font-style:normal;font-size:13px;color:var(--br);font-weight:600}
+.step p{font-size:15px;color:var(--ink2)}
+
+/* gallery */
+.gal{background:var(--dark);color:#fff}
+.gal .eyebrow{color:#E6D3A8}
+.proj{margin-top:34px}
+.proj h3{font-size:18px}
+.proj p{color:#CFCABB;font-size:15px;margin-bottom:12px}
+.strip{display:flex;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.strip img{height:300px;width:auto;border-radius:4px;scroll-snap-align:start;flex:none;cursor:zoom-in}
+.places{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.12);margin-top:38px;border:1px solid rgba(255,255,255,.12)}
+.places div{background:var(--dark);padding:16px 14px}
+.places b{display:block;font-weight:600}
+.places span{color:#CFCABB;font-size:14px}
+
+/* compare */
+.cmp{background:var(--sand)}
+.qs{list-style:none;margin-top:24px;display:grid;grid-template-columns:1fr 1fr;gap:12px 28px;counter-reset:q}
+.qs li{counter-increment:q;display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.qs li::before{content:counter(q,decimal-leading-zero);color:var(--br);font-weight:700;font-size:14px;min-width:24px;padding-top:2px}
+.qs b{display:block;font-weight:600}
+.qs span{font-size:15px;color:var(--ink2)}
+
+/* trust */
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.trust div{border:1px solid var(--line);border-radius:6px;padding:20px;background:#fff}
+.trust p{font-size:15px;color:var(--ink2)}
+
+/* contact */
+.contact{background:var(--ink);color:#fff;text-align:center}
+.contact h2{color:#fff}
+.contact p{color:#D9D5C8;margin:0 auto;max-width:560px}
+.contact .btns{justify-content:center}
+.people{display:flex;justify-content:center;gap:34px;flex-wrap:wrap;margin-top:28px;font-size:15px;color:#D9D5C8}
+.people b{display:block;color:#fff;font-size:17px}
+.people a{text-decoration:none}
+footer{background:var(--dark);color:#9E9A8C;font-size:13px;text-align:center;padding:22px 16px}
+footer a{color:#CFCABB}
+
+/* sticky mobile bar */
+.mbar{display:none}
+dialog{border:0;padding:0;background:transparent;max-width:96vw;max-height:92vh;margin:auto}
+dialog::backdrop{background:rgba(10,10,10,.9)}
+dialog img{max-height:90vh;max-width:96vw;object-fit:contain;border-radius:4px}
+
+@media (max-width:860px){
+  section{padding:48px 0}
+  .split{grid-template-columns:1fr;gap:26px}
+  .split img{aspect-ratio:4/3}
+  .grid4{grid-template-columns:1fr 1fr}
+  .scope{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .qs{grid-template-columns:1fr}
+  .trust{grid-template-columns:1fr}
+  .places{grid-template-columns:1fr 1fr}
+  .facts .wrap{grid-template-columns:1fr 1fr}
+  .fact:nth-child(3){border-inline-start:0}
+  .fact{border-top:1px solid rgba(255,255,255,.12)}
+  .strip img{height:240px}
+  .fact b{font-size:23px}
+  .fact{padding:20px 10px}
+  .mbar{display:grid;grid-template-columns:1fr 1fr;gap:8px;position:fixed;bottom:0;inset-inline:0;z-index:30;background:rgba(250,249,245,.97);border-top:1px solid var(--line);padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+  .mbar .btn{min-height:46px;font-size:15px}
+  body{padding-bottom:76px}
+  .top a.call{display:none}
+}
+@media (max-width:480px){
+  .grid4,.scope{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="top"><div class="wrap">
+  <img src="../proyektim/logo.svg" alt="פיתוחי חותם בע״מ">
+  <a class="call" href="tel:0545065678">054-5065678</a>
+</div></header>
+
+<section class="hero" aria-label="פתיחה">
+  <img src="../proyektim/img/g1-1.jpg" alt="עליית גג שהוסבה לסלון עם חלונות גג">
+  <div class="wrap">
+    <div class="eyebrow">פיתוחי חותם · עליות גג למגורים</div>
+    <h1>הקומה הבאה של הבית כבר קיימת.<br>היא מתחת לגג הרעפים.</h1>
+    <p>תכנון וביצוע של הסבת חלל גג הרעפים הקיים למרחב מגורים מלא: סוויטת הורים, חדרי ילדים או יחידת דיור. גורם ביצוע אחד, מהשלד ועד הגמר.</p>
+    <div class="btns">
+      <a class="btn pri" href="https://scriptica-sites.github.io/pituchei-chotam/gag">לבדיקת התאמה לבית שלכם</a>
+      <a class="btn gh" href="https://wa.me/972545065678?text=%D7%94%D7%99%D7%99%2C%20%D7%90%D7%A9%D7%9E%D7%97%20%D7%9C%D7%A9%D7%9E%D7%95%D7%A2%20%D7%A2%D7%9C%20%D7%A2%D7%9C%D7%99%D7%99%D7%AA%20%D7%92%D7%92">וואטסאפ למשרד</a>
+    </div>
+  </div>
+</section>
+
+<section class="facts" aria-label="נתונים"><div class="wrap">
+  <div class="fact"><b>כ־40 יום</b><span>משך ביצוע ברוב הפרויקטים</span></div>
+  <div class="fact"><b>20 שנה</b><span>ניסיון בביצוע</span></div>
+  <div class="fact"><b>עד 90 מ״ר</b><span>שטח מגורים שנוסף בפרויקטים שבוצעו</span></div>
+  <div class="fact"><b>מהנדס מוסמך</b><span>מלווה כל פרויקט</span></div>
+</div></section>
+
+<section aria-labelledby="h-principle"><div class="wrap split">
+  <div>
+    <div class="eyebrow">העיקרון</div>
+    <h2 id="h-principle">מרחב חדש, בתוך הנפח הקיים של הבית.</h2>
+    <p class="lead">עליית הגג מוקמת בתוך חלל גג הרעפים, מעל הקומה הקיימת. אין תוספת שטח מחוץ למעטפת המבנה, אין עבודות יסוד ואין צורך בקרקע נוספת.</p>
+    <ul class="pts">
+      <li><b>ההשקעה מופנית לבנייה עצמה</b><span>מכיוון שהפרויקט מנצל נפח שכבר קיים, עיקר העלות היא עבודות הביצוע והגמר.</span></li>
+      <li><b>הליך פשוט יחסית</b><span>במרבית המקרים ההסבה אינה מחייבת הליך רישוי מורכב. ההתאמה של כל נכס נבחנת מראש, בבדיקת היתכנות הנדסית.</span></li>
+      <li><b>ממשיכים לגור בבית</b><span>העבודה מתבצעת מעל הבית הקיים, ככל הניתן, תוך מזעור ההפרעה לשגרת המגורים בקומה שמתחת.</span></li>
+      <li><b>שיטת עבודה ייעודית</b><span>הסבת חלל גג רעפים למגורים דורשת ידע ספציפי בקונסטרוקציה, בבידוד ובאיטום. זו התמחות שהחברה פיתחה ומיישמת בפרויקטים ברחבי הארץ.</span></li>
+    </ul>
+  </div>
+  <img src="../proyektim/img/k-1.jpg" alt="תקרת קורות עץ חשופות בעליית גג" loading="lazy">
+</div></section>
+
+<section class="uses" aria-labelledby="h-uses"><div class="wrap">
+  <div class="eyebrow">שימושים</div>
+  <h2 id="h-uses">חלל אחד, כמה אפשרויות.</h2>
+  <p class="lead">החלוקה נקבעת בשלב התכנון, לפי הצרכים של המשפחה ולפי נתוני הגג.</p>
+  <div class="grid4">
+    <div class="use"><img src="../proyektim/img/g1-3.jpg" alt="חדר שינה עם חלון גג" loading="lazy"><div><h3>סוויטת הורים</h3><p>חדר שינה, חדר רחצה צמוד וארונות בגובה מלא, בקומה נפרדת משאר הבית.</p></div></div>
+    <div class="use"><img src="../proyektim/img/g2-4.jpg" alt="חדר עם ארונות וחלונות גג" loading="lazy"><div><h3>חדרי ילדים</h3><p>חדרים נוספים למשפחה שגדלה, בלי לעבור דירה ובלי לוותר על השטח הקיים.</p></div></div>
+    <div class="use"><img src="../proyektim/img/g1-4.jpg" alt="מטבחון בעליית גג" loading="lazy"><div><h3>יחידת דיור</h3><p>יחידה מלאה עם סלון, מטבחון, חדר שינה וחדר רחצה, לבני משפחה או להשכרה.</p></div></div>
+    <div class="use"><img src="../proyektim/img/g2-1.jpg" alt="חלל פתוח עם מטבח ופינת אוכל" loading="lazy"><div><h3>חלל פתוח</h3><p>סלון ומטבח עם אי, חדר עבודה או חלל משפחתי, בתקרה משופעת בגובה מלא.</p></div></div>
+  </div>
+</div></section>
+
+<section aria-labelledby="h-scope"><div class="wrap">
+  <div class="eyebrow">תכולת העבודה</div>
+  <h2 id="h-scope">כל העבודות, תחת גורם ביצוע אחד.</h2>
+  <p class="lead">אין צורך לתאם בין קבלני משנה. התכולה מוגדרת מראש, לפי התכנון והמפרט שאושרו לפרויקט.</p>
+  <div class="scope">
+    <div><b>בדיקת היתכנות ותכנון</b><span>בחינת הגג והמבנה הקיים, חלוקת חללים ואומדן.</span></div>
+    <div><b>קונסטרוקציה</b><span>שלד מפלדה דקת דופן ועץ, לפי התכנון ההנדסי.</span></div>
+    <div><b>חלונות גג</b><span>אור טבעי ואוורור, במיקום ובמידות לפי התכנון.</span></div>
+    <div><b>בידוד ומחיצות</b><span>מחיצות גבס בשכבה כפולה עם בידוד, לפי מפרט החברה.</span></div>
+    <div><b>חשמל ותאורה</b><span>תשתית חשמל, תאורה שקועה ומיזוג אוויר לפי התוכנית.</span></div>
+    <div><b>אינסטלציה וחדרי רחצה</b><span>צנרת, חדרי רחצה ומטבחון, כולל חיבור לתשתיות הבית.</span></div>
+    <div><b>גישה לקומה</b><span>מדרגות פנים או גישה חיצונית נפרדת, לפי ייעוד החלל.</span></div>
+    <div><b>גמר</b><span>ריצוף, חיפויים, צבע ותקרה בגמר לבן או בקורות עץ חשופות.</span></div>
+    <div><b>איטום הגג</b><span>שיקום ואיטום של גג הרעפים כחלק מהפרויקט, בהתאם למצבו.</span></div>
+  </div>
+  <p class="note">החומרים, התכולה ופרטי הביצוע נקבעים לפי התכנון ההנדסי והמפרט המאושר של כל פרויקט.</p>
+</div></section>
+
+<section class="uses" aria-labelledby="h-steps"><div class="wrap">
+  <div class="eyebrow">תהליך העבודה</div>
+  <h2 id="h-steps">ארבעה שלבים, מהבדיקה ועד המסירה.</h2>
+  <div class="steps">
+    <div class="step"><i>01</i><h3>בדיקת הגג</h3><p>בחינת החלל והמבנה הקיים באתר, ואפיון האפשרויות לניצולו.</p></div>
+    <div class="step"><i>02</i><h3>תכנון</h3><p>חלוקת חללים, מיקום חלונות גג, חדרי רחצה ומטבחון, ואומדן מפורט לפרויקט.</p></div>
+    <div class="step"><i>03</i><h3>ביצוע</h3><p>שלד, חלונות, חשמל, אינסטלציה וגמר, בליווי מהנדס מוסמך ובנוכחות הנהלת החברה באתר.</p></div>
+    <div class="step"><i>04</i><h3>מסירה</h3><p>רוב הפרויקטים מושלמים בתוך כ־40 יום מתחילת הבנייה, בהתאם להיקפם ולתנאי האתר.</p></div>
+  </div>
+  <p class="note">מימוש עליית הגג כפוף לבדיקת היתכנות, לתכנון, לאישור הנדסי ולהיתר ככל שנדרש. משך הביצוע הוא הערכה על סמך ניסיון החברה ואינו מהווה התחייבות ללוח זמנים.</p>
+</div></section>
+
+<section class="gal" aria-labelledby="h-gal"><div class="wrap">
+  <div class="eyebrow">פרויקטים שביצעה החברה</div>
+  <h2 id="h-gal">מחלל גג, לקומת מגורים.</h2>
+  <div class="proj">
+    <h3>יחידת דיור מלאה בחלל הגג</h3>
+    <p>סלון, מטבחון, חדר שינה וחדר רחצה, עם חלונות גג.</p>
+    <div class="strip">
+      <img src="../proyektim/img/g1-1.jpg" alt="סלון עם חלונות גג" loading="lazy">
+      <img src="../proyektim/img/g1-2.jpg" alt="סלון" loading="lazy">
+      <img src="../proyektim/img/g1-3.jpg" alt="חדר שינה" loading="lazy">
+      <img src="../proyektim/img/g1-4.jpg" alt="מטבחון" loading="lazy">
+      <img src="../proyektim/img/g1-shlad.jpg" alt="החלל במהלך העבודה" loading="lazy">
+    </div>
+  </div>
+  <div class="proj">
+    <h3>חלל פתוח, רצפת עץ ותקרה לבנה</h3>
+    <p>סלון ומטבח עם אי, חדר שינה עם ארונות בגובה מלא, וחדר רחצה.</p>
+    <div class="strip">
+      <img src="../proyektim/img/g2-1.jpg" alt="מטבח ופינת אוכל" loading="lazy">
+      <img src="../proyektim/img/g2-2.jpg" alt="מטבח עם אי" loading="lazy">
+      <img src="../proyektim/img/g2-3.jpg" alt="סלון" loading="lazy">
+      <img src="../proyektim/img/g2-4.jpg" alt="חדר שינה" loading="lazy">
+      <img src="../proyektim/img/g2-5.jpg" alt="חדר רחצה" loading="lazy">
+    </div>
+  </div>
+  <div class="proj">
+    <h3>קורות עץ חשופות</h3>
+    <p>הקונסטרוקציה נשארת חלק מהעיצוב, בסלון, במטבח ובחדר השינה.</p>
+    <div class="strip">
+      <img src="../proyektim/img/k-1.jpg" alt="תקרת קורות עץ" loading="lazy">
+      <img src="../proyektim/img/k-2.jpg" alt="מטבח ופינת אוכל" loading="lazy">
+      <img src="../proyektim/img/k-3.jpg" alt="סלון" loading="lazy">
+      <img src="../proyektim/img/k-4.jpg" alt="חדר שינה עם יציאה למרפסת" loading="lazy">
+    </div>
+  </div>
+  <div class="proj">
+    <h3>מאחורי הקלעים</h3>
+    <p>הקמת קונסטרוקציית הגג, כיסוי וקירות פנים, בשטח.</p>
+    <div class="strip">
+      <img src="../proyektim/img/s-1.jpg" alt="שלד גג" loading="lazy">
+      <img src="../proyektim/img/s-2.jpg" alt="כיסוי הגג" loading="lazy">
+      <img src="../proyektim/img/s-3.jpg" alt="קירות פנים" loading="lazy">
+      <img src="../proyektim/img/m-1.jpg" alt="מדרגות פנים" loading="lazy">
+      <img src="../proyektim/img/m-3.jpg" alt="גישה חיצונית לקומה העליונה" loading="lazy">
+    </div>
+  </div>
+  <div class="places">
+    <div><b>קריית גת</b><span>90 מ״ר</span></div>
+    <div><b>אשקלון</b><span>75 מ״ר</span></div>
+    <div><b>אשקלון</b><span>60 מ״ר</span></div>
+    <div><b>לוד</b><span>60 מ״ר, כולל פיתוח חוץ</span></div>
+    <div><b>פרדס חנה</b><span>55 מ״ר</span></div>
+    <div><b>הרצליה</b><span>45 מ״ר</span></div>
+    <div><b>גן יאשיה</b><span>עליית גג</span></div>
+    <div><b>קריית אתא</b><span>עליית גג</span></div>
+  </div>
+</div></section>
+
+<section class="cmp" aria-labelledby="h-cmp"><div class="wrap">
+  <div class="eyebrow">לפני שמשווים הצעות</div>
+  <h2 id="h-cmp">שש שאלות שכדאי לשאול כל מבצע.</h2>
+  <p class="lead">הסבת עליית גג היא פרויקט הנדסי. כך משווים בין הצעות על בסיס זהה.</p>
+  <ol class="qs">
+    <li><div><b>מי מבצע בפועל את כל העבודות?</b><span>גורם אחד, או כמה קבלני משנה שאתם מתאמים ביניהם.</span></div></li>
+    <li><div><b>האם מהנדס מוסמך מלווה את הפרויקט?</b><span>ומי מאשר את הקונסטרוקציה מעל הבית הקיים.</span></div></li>
+    <li><div><b>מה בדיוק כלול בהצעה?</b><span>חלונות גג, חדרי רחצה, חשמל, מדרגות, גמר ואיטום הגג.</span></div></li>
+    <li><div><b>כמה פרויקטים דומים בוצעו?</b><span>ואפשר לראות אותם, בתמונות או בשטח.</span></div></li>
+    <li><div><b>מה משך הביצוע הצפוי?</b><span>ומה קורה בבית בזמן העבודה.</span></div></li>
+    <li><div><b>ביטוח, רישוי ואחריות.</b><span>ביטוח קבלנים, עובדים מורשים ואחריות על העבודה.</span></div></li>
+  </ol>
+</div></section>
+
+<section aria-labelledby="h-trust"><div class="wrap">
+  <div class="eyebrow">ראש שקט לאורך הדרך</div>
+  <h2 id="h-trust">אחריות מלאה על הביצוע.</h2>
+  <div class="trust">
+    <div><h3>ביטוח ורישוי</h3><p>החברה פועלת עם ביטוח קבלנים, עובדים מורשים ותעודות הרישוי הנדרשות, ועובדת מול חברות הביטוח.</p></div>
+    <div><h3>אחריות</h3><p>אחריות על העבודה בהתאם לתנאי ההתקשרות, ומפרט מוגדר מראש לכל פרויקט.</p></div>
+    <div><h3>נוכחות באתר</h3><p>הנהלת החברה נוכחת באתר לאורך שלבי הביצוע, ומהנדס מוסמך מלווה את הפרויקט.</p></div>
+  </div>
+</div></section>
+
+<section class="contact" id="contact" aria-labelledby="h-contact"><div class="wrap">
+  <h2 id="h-contact">בואו נבדוק את הגג שלכם.</h2>
+  <p>כמה שאלות קצרות על הבית והגג, ונחזור אליכם לתיאום בדיקה באתר ואומדן ראשוני.</p>
+  <div class="btns">
+    <a class="btn pri" href="https://scriptica-sites.github.io/pituchei-chotam/gag">לבדיקת התאמה</a>
+    <a class="btn gh" href="tel:0545065678">שיחה למשרד</a>
+  </div>
+  <div class="people">
+    <div><b>גואל, מנהל החברה</b><a href="tel:0525143632">052-5143632</a></div>
+    <div><b>משרד</b><a href="tel:0545065678">054-5065678</a></div>
+    <div><b>מייל</b><a href="mailto:office@p-hotam.co.il">office@p-hotam.co.il</a></div>
+  </div>
+</div></section>
+
+<footer>פיתוחי חותם בע״מ · בנייה מתקדמת · איכות · אמינות · <a href="../shita/">על שיטת הבנייה</a> · <a href="../privacy.html">פרטיות</a></footer>
+
+<div class="mbar">
+  <a class="btn dk" href="https://scriptica-sites.github.io/pituchei-chotam/gag">בדיקת התאמה</a>
+  <a class="btn ol" href="tel:0545065678">שיחה למשרד</a>
+</div>
+
+<dialog id="lb" aria-label="תמונה מוגדלת"><img alt=""></dialog>
+<script>
+(function(){var d=document.getElementById('lb'),im=d.querySelector('img');
+document.querySelectorAll('.strip img').forEach(function(i){i.addEventListener('click',function(){im.src=i.src;im.alt=i.alt;d.showModal();});});
+d.addEventListener('click',function(){d.close();});})();
+</script>
+</body>
+</html>
