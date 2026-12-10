@@ -510,7 +510,7 @@ var API='https://script.google.com/macros/s/AKfycbyNUXPd1BSIjdQEL42h5gQDsNkdEEv_
 var DEAL=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה']; // רואי 9.12: אחרי הפגישה ועד הסגירה, במקום אחד (נקבעה פגישה נשאר כפתור נפרד)
 var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='__todo', CUR=null;
 var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch','email','remind','tags'];
-var STCLS={'חדש':'s-new','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
+var STCLS={'חדש':'s-new','פולואפ':'s-later','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
 var LABELS={region:'אזור',plan:'מה מתכננים',property:'פרטי הנכס',permit:'היתר',budget:'תקציב',when:'מתי מתחילים',architect:'אדריכל',notes:'הערות הלקוח',src:'קוד מקור',partner:'שותף מפנה',reason:'רמת רלוונטיות'};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -586,7 +586,7 @@ function filtered(){
 function render(){
   var it=DATA.items.filter(function(x){return !x.arch;}),c=function(s){return it.filter(function(x){return x.status===s;}).length;};
   var met=it.filter(function(x){return ['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(x.status)>=0;}).length;
-  var S=[['__todo','לטיפול עכשיו',it.filter(todoWhy).length],['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['__deal','מפרט',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')]];
+  var S=[['__todo','לטיפול עכשיו',it.filter(todoWhy).length],['','כל הלידים',it.length],['חדש','חדשים',c('חדש')],['פולואפ','פולואפ',c('פולואפ')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['__deal','מפרט',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')]];
   $('stats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(FILTER_STAT===s[0]&&!$('fStatus').value?'true':'false')+'"><b>'+s[2]+'</b><span>'+esc(s[1])+'</span></button>';}).join('');
   var f=filtered();
   var narch=DATA.items.length-it.length;$('count').textContent=f.length+' מתוך '+it.length+' לידים · פגישות ומעלה: '+met+(narch?' · בארכיון: '+narch:'');
@@ -752,7 +752,7 @@ function bkList(){
 var MOVE=null;
 function bkMode(mv){MOVE=mv||null;$('bkT').textContent=MOVE?'שינוי מועד פגישה':'קביעת פגישה בבית הלקוח';var sb=$('bk').querySelector('.dh .sub');if(sb)sb.textContent=MOVE?'הפגישה הקיימת תוזז, וכפיר והמשרד יקבלו עדכון. מועד נוכחי: '+fmtMeet(MOVE.s):'הזימון יישלח לכפיר ולמשרד פיתוחי חותם';$('bkSave').textContent=MOVE?'עדכון המועד':'קביעה ושליחת זימונים';}
 function fmtMeet(iso){var d=new Date(iso);return DNAMES[d.getDay()]+' '+('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-var POSTM=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה'],REQREM=['מעקב עתידי','ממתין להחלטה'],MEETST=['נקבעה פגישה','נקבעה פגישת סגירה'];
+var POSTM=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה'],REQREM=['פולואפ','מעקב עתידי','ממתין להחלטה'],MEETST=['נקבעה פגישה','נקבעה פגישת סגירה'];
 function stGate(x,val){/* רואי 7.12: סטטוס שדורש תזכורת או פגישה ביומן לא נשמר בלי זה */
   if(REQREM.indexOf(val)>=0&&['later','today'].indexOf(remState(x))<0){openLead(x.row);$('eStatus').value=val;$('eMsg').textContent='בסטטוס "'+val+'" צריך לבחור מתי לחזור ללקוח. בחרו תזכורת ושמרו.';try{showRem(true);$('eRemind').focus();}catch(e){}return true;}
   if(MEETST.indexOf(val)>=0&&!futureMeet(x.row)){if($('dlg').open)$('dlg').close();bkOpen(x.row);toast('קובעים את הפגישה ביומן, והסטטוס מתעדכן לבד');return true;}
