@@ -10,11 +10,11 @@ main{flex:1;display:flex;min-height:0}
 #f{flex:1;border:0;background:#fff;min-width:0}
 aside{width:340px;border-right:1px solid var(--line);background:#fff;display:flex;flex-direction:column;min-height:0}
 #cur{padding:10px 12px;font-size:14px;border-bottom:1px solid var(--line);min-height:56px}
-#pool{flex:1;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;align-content:start}
-#pool div{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;border:3px solid transparent;aspect-ratio:4/3;background:#eee}
+#pool{flex:1;min-height:0;overflow:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:8px;align-content:start}
+#pool div{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;border:3px solid transparent;height:118px;background:#eee}
 #pool div:hover{border-color:var(--br)}#pool img{width:100%;height:100%;object-fit:cover;display:block}
 #pool b{position:absolute;top:4px;right:4px;background:var(--br);color:#fff;font-size:13px;padding:1px 7px;border-radius:5px}
-#out{width:100%;height:120px;font:13px monospace;direction:rtl;border:0;border-top:1px solid var(--line);padding:8px}
+#out{flex:none;width:100%;height:110px;font:13px monospace;direction:rtl;border:0;border-top:1px solid var(--line);padding:8px}
 @media(max-width:800px){main{flex-direction:column}aside{width:auto;height:45vh;border-right:0;border-top:1px solid var(--line)}}
 </style></head><body>
 <header><b>בחירת תמונות לאתר הגג</b><span>1. לוחצים על תמונה באתר (משמאל/למעלה) &nbsp; 2. בוחרים תמונה מהמאגר. השינוי מופיע מיד באתר.</span>
