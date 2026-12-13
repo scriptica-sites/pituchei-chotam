@@ -251,7 +251,10 @@ td[dir=ltr]{white-space:nowrap}#rows td:last-child{min-width:140px;max-width:170
 .mode button{border:0;background:transparent;padding:6px 14px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;color:var(--ink);min-height:34px;white-space:nowrap;line-height:1.2}
 .mode button[aria-pressed=true]{background:var(--ink);color:#fff}
 body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
-#pStats .stat{cursor:default}#pStats{grid-template-columns:repeat(5,minmax(0,1fr))}
+#pStats{grid-template-columns:repeat(8,minmax(0,1fr))}
+.proles{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}.proles button{border:1px solid var(--line);background:var(--white);border-radius:999px;padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer;color:inherit}.proles button[aria-pressed=true]{border-color:var(--gold);background:#F7F3EA;box-shadow:inset 0 0 0 1px var(--gold)}.proles button b{margin-inline-start:4px}
+.pcard .pst2{font:inherit;font-size:13px;font-weight:600;border:1px solid var(--line);border-radius:999px;padding:3px 8px;background:#E8EEF8;max-width:100%}.pcard .pst2.s2{background:#FFF1D6}.pcard .pst2.s3{background:#E3F1E3}.pcard .pst2.s4{background:#EEE;color:#777}.pcard .pst2.s5{background:#FBE3E3;color:#8A2B2B}
+.pcard .pqa{display:flex;gap:8px;margin-top:10px}.pcard .pqa a,.pcard .pqa button{flex:1;min-height:38px;display:flex;align-items:center;justify-content:center;border-radius:10px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font:inherit;font-weight:600;font-size:13.5px;text-decoration:none;cursor:pointer}.pcard .pqa a.wa{background:#2E7D4F;border-color:#2E7D4F;color:#fff}.pcard .pqa button{border-color:#E2C9A0;background:#FBF3E6;color:#8A5A1E}
 #tab-part .pfil{display:grid;grid-template-columns:minmax(0,2fr) repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
 #tab-part .pfil>*{min-width:0;width:100%}
 .pcards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
@@ -263,7 +266,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 .pst{display:inline-block;border-radius:999px;padding:2px 10px;background:var(--sand,#EAE7DD);font-size:12.5px;font-weight:600}
 .pst.s0{background:#E8EEF8}.pst.s2{background:#FFF1D6}.pst.s3{background:#E3F1E3}.pst.s4{background:#EEE;color:#777}.pst.s5{background:#FBE3E3;color:#8A2B2B}
 .pdue{color:#A33A3A;font-weight:600}
-@media (max-width:700px){.mode .lg{display:none}header.top .me{display:none}#pStats{grid-template-columns:repeat(5,minmax(0,1fr))}
+@media (max-width:700px){.mode .lg{display:none}header.top .me{display:none}#pStats{grid-template-columns:repeat(4,minmax(0,1fr))}
 #tab-part .pfil{grid-template-columns:1fr 1fr}#tab-part .pfil input{grid-column:span 2}.mode button{padding:6px 10px;font-size:13px}}
 .remx{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;padding:0 0 0 2px;margin-inline-start:6px;opacity:.75}.remx:hover{opacity:1}
 .pcards .empty{grid-column:1/-1}
@@ -400,6 +403,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <select id="pfSt" aria-label="סטטוס"><option value="">כל הסטטוסים</option></select>
 <select id="pfRole" aria-label="תחום"><option value="">כל התחומים</option></select>
 </div>
+<div class="proles" id="pRoles" role="group" aria-label="סינון לפי תחום"></div>
 <p class="count" id="pCount"></p>
 <div class="pcards" id="pCards"></div>
 <p class="note">מי שממלא את הטופס בדף לאנשי מקצוע נכנס לכאן ולא לרשימת הלידים. "הפנה" = כמה לידים ב-CRM רשומים על שמו כשותף מפנה.</p>
@@ -1005,7 +1009,7 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
 })();
 
 (function(){
-var PART=null,PROW=null,MODE='leads';
+var PART=null,PROW=null,MODE='leads',PFS='__todo';
 var PST=['חדש','אין מענה','שוחחנו','נקבעה פגישה עם גואל','הסכים, קיבל קישור','לא רלוונטי'];
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);}
 function setMode(m){MODE=m;document.body.classList.toggle('pmode',m==='part');document.querySelectorAll('.mode button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.mode===m?'true':'false');});$('tab-part').hidden=m!=='part';$('h1t').textContent=m==='part'?'מתעניינים בשת"פ':'ניהול לידים';try{localStorage.setItem('pc_mode',m);}catch(e){}
@@ -1013,15 +1017,27 @@ function setMode(m){MODE=m;document.body.classList.toggle('pmode',m==='part');do
 function pquiet(){call({action:'plist'}).then(function(r){if(r&&r.ok&&!$('pd').open){PART=r;if(r.statuses)PST=r.statuses;pfill();prender();}}).catch(function(){});}
 function ploadList(){$('pCards').innerHTML='<p class="empty"><span class="spin"></span> טוען...</p>';return call({action:'plist'}).then(function(r){if(!r.ok){$('pCards').innerHTML='<p class="empty">הטעינה נכשלה. אפשר לנסות שוב ברענון.</p>';return;}PART=r;if(r.statuses)PST=r.statuses;pfill();prender();}).catch(function(){$('pCards').innerHTML='<p class="empty">אין חיבור לשרת.</p>';});}
 function pfill(){var s=$('pfSt'),v=s.value;s.innerHTML='<option value="">כל הסטטוסים</option>'+PST.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');s.value=v;
- var roles={};(PART.items||[]).forEach(function(i){if(i.v[3])roles[i.v[3]]=1;});var rr=$('pfRole'),rv=rr.value;rr.innerHTML='<option value="">כל התחומים</option>'+Object.keys(roles).map(function(x){return '<option>'+esc(x)+'</option>';}).join('');rr.value=rv;
+ var roles={};(PART.items||[]).forEach(function(i){var r=proleN(i.v[3]);if(r)roles[r]=1;});var rr=$('pfRole'),rv=rr.value;rr.innerHTML='<option value="">כל התחומים</option>'+Object.keys(roles).map(function(x){return '<option>'+esc(x)+'</option>';}).join('');rr.value=rv;
  $('pdSt').innerHTML=PST.map(function(x){return '<option>'+esc(x)+'</option>';}).join('');$('pdOwner').innerHTML='<option value="">ללא</option>'+(PART.owners||[]).map(function(x){return '<option>'+esc(x)+'</option>';}).join('');}
 var PCLS={'חדש':'s0','אין מענה':'s5','שוחחנו':'s1','נקבעה פגישה עם גואל':'s2','הסכים, קיבל קישור':'s3','לא רלוונטי':'s4'};
+function proleN(r){r=String(r||'').trim();if(!r)return '';if(/משכנת/.test(r))return 'יועצי משכנתאות';if(/אדריכל/.test(r))return 'אדריכלים';if(/מהנדס|הנדס/.test(r))return 'מהנדסים';if(/עיצוב|מעצב/.test(r))return 'מעצבי פנים';return r;}
+function pdueOf(v,td){var st=v[1]||'חדש';return ['הסכים, קיבל קישור','לא רלוונטי'].indexOf(st)<0&&(st==='חדש'||(v[10]&&v[10]<=td));}
 function prender(){var it=(PART&&PART.items)||[],q=$('pq').value.trim().toLowerCase(),fs=$('pfSt').value,fr=$('pfRole').value,td=today();
  var cnt={};PST.forEach(function(s){cnt[s]=0;});it.forEach(function(i){cnt[i.v[1]||'חדש']=(cnt[i.v[1]||'חדש']||0)+1;});
- $('pStats').innerHTML=PST.map(function(s){return '<div class="stat"><b>'+(cnt[s]||0)+'</b><span>'+esc(s)+'</span></div>';}).join('');
- var L=it.filter(function(i){var v=i.v;if(fs&&(v[1]||'חדש')!==fs)return false;if(fr&&v[3]!==fr)return false;if(q&&(v[2]+' '+v[4]+' '+v[5]+' '+v[3]).toLowerCase().indexOf(q)<0&&String(v[4]).replace(/\D/g,'').indexOf(q.replace(/\D/g,'')||'#')<0)return false;return true;}).slice().reverse();
+ var nd=it.filter(function(i){return pdueOf(i.v,td);}).length;
+ var S=[['__todo','לטיפול עכשיו',nd],['','כולם',it.length]].concat(PST.map(function(s){return [s,s,cnt[s]||0];}));
+ $('pStats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(PFS===s[0]&&!fs?'true':'false')+'"><b>'+s[2]+'</b><span>'+esc(s[1])+'</span></button>';}).join('');
+ var rc={};it.forEach(function(i){var r=proleN(i.v[3]);if(r)rc[r]=(rc[r]||0)+1;});
+ $('pRoles').innerHTML='<button type="button" data-r="" aria-pressed="'+(!fr)+'">כל התחומים<b>'+it.length+'</b></button>'+Object.keys(rc).sort(function(x,y){return rc[y]-rc[x];}).map(function(r){return '<button type="button" data-r="'+esc(r)+'" aria-pressed="'+(fr===r)+'">'+esc(r)+'<b>'+rc[r]+'</b></button>';}).join('');
+ var L=it.filter(function(i){var v=i.v;if(fs){if((v[1]||'חדש')!==fs)return false;}else if(PFS==='__todo'){if(!pdueOf(v,td))return false;}else if(PFS&&(v[1]||'חדש')!==PFS)return false;if(fr&&proleN(v[3])!==fr)return false;if(q&&(v[2]+' '+v[4]+' '+v[5]+' '+v[3]).toLowerCase().indexOf(q)<0&&String(v[4]).replace(/\D/g,'').indexOf(q.replace(/\D/g,'')||'#')<0)return false;return true;}).slice().reverse();
  $('pCount').textContent=L.length+' מתוך '+it.length;
- $('pCards').innerHTML=L.length?L.map(function(i){var v=i.v,st=v[1]||'חדש',si=PCLS[st]||'s0',due=v[10]&&v[10]<=td&&['הסכים, קיבל קישור','לא רלוונטי'].indexOf(st)<0;return '<button type="button" class="pcard" data-prow="'+i.row+'"><h3>'+esc(v[2]||'ללא שם')+'</h3><div class="pm">'+esc([v[3],v[5]].filter(Boolean).join(' · '))+'</div><div class="pr"><span class="pst '+si+'">'+esc(st)+'</span>'+(v[4]?'<span dir="ltr">'+esc(v[4])+'</span>':'')+(i.refs?'<span>הפנה '+i.refs+'</span>':'')+(v[11]?'<span>· '+esc(v[11])+'</span>':'')+(due?'<span class="pdue">לחזור '+esc(v[10])+'</span>':'')+'</div>'+(v[9]?'<div class="pm" style="margin-top:8px">'+esc(String(v[9]).slice(0,120))+'</div>':'')+'</button>';}).join(''):'<p class="empty">'+(it.length?'אין תוצאות לסינון הזה.':'עדיין אין מתעניינים. מי שימלא את הטופס בדף לאנשי מקצוע יופיע כאן.')+'</p>';}
+ $('pCards').innerHTML=L.length?L.map(function(i){var v=i.v,st=v[1]||'חדש',si=PCLS[st]||'s0',due=v[10]&&v[10]<=td&&['הסכים, קיבל קישור','לא רלוונטי'].indexOf(st)<0,ph=String(v[4]||'').replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';
+  return '<div class="pcard" tabindex="0" role="button" data-prow="'+i.row+'"><h3>'+esc(v[2]||'ללא שם')+'</h3><div class="pm">'+esc([v[3],v[5]].filter(Boolean).join(' · '))+'</div><div class="pr"><select class="pst2 '+si+'" data-psr="'+i.row+'" aria-label="סטטוס של '+esc(v[2]||'')+'">'+PST.map(function(o){return '<option'+(o===st?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+(v[4]?'<span dir="ltr">'+esc(v[4])+'</span>':'')+(i.refs?'<span>הפנה '+i.refs+'</span>':'')+(v[11]?'<span>· '+esc(v[11])+'</span>':'')+(due?'<span class="pdue">לחזור '+esc(v[10])+'</span>':'')+'</div>'+(v[9]?'<div class="pm" style="margin-top:8px">'+esc(String(v[9]).slice(0,120))+'</div>':'')+(ph?'<div class="pqa"><a href="tel:'+esc(ph)+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">וואטסאפ</a><button type="button" data-pna="'+i.row+'">לא ענה</button></div>':'')+'</div>';}).join(''):'<p class="empty">'+(it.length?(PFS==='__todo'&&!fs?'אין כרגע מה לעשות בשת"פ. כולם מטופלים.':'אין תוצאות לסינון הזה.'):'עדיין אין מתעניינים. מי שימלא את הטופס בדף לאנשי מקצוע יופיע כאן.')+'</p>';}
+function pquick(row,st,naTxt){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,p={action:'psave',row:i.row,name:v[2],status:st,owner:v[11]||'',due:/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'',talk:v[9]||''};
+ if(naTxt){p.talk=naTxt+(p.talk?'\n'+p.talk:'');if(!p.due||p.due<today())p.due=ymd(new Date(Date.now()+864e5));if(!p.owner&&DATA&&DATA.me)p.owner=DATA.me;}
+ else if(st==='אין מענה'&&(!p.due||p.due<today()))p.due=ymd(new Date(Date.now()+864e5));
+ v[1]=st;v[9]=p.talk;v[10]=p.due;v[11]=p.owner;prender();toast('שומר...','',true);
+ call(p).then(function(r){if(r.ok){toast('נשמר');pquiet();}else{toast(r.error==='changed'?'מישהו אחר שינה את השורה. מרעננים.':'השמירה נכשלה','err');ploadList();}}).catch(function(){toast('אין חיבור לשרת','err');ploadList();});}
 function popen(row){var i=row?(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0]:null;PROW=i;$('pdWarn').textContent='';
  $('pdNew').hidden=!!i;$('pdNa').hidden=!i;$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
  if(i){var v=i.v,ph=String(v[4]).replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';$('pdSub').textContent=[v[3],v[5]].filter(Boolean).join(' · ');
@@ -1033,7 +1049,11 @@ function psave(){var b=$('pdSave'),p;if(PROW){p={action:'psave',row:PROW.row,nam
  p.status=$('pdSt').value;p.owner=$('pdOwner').value;p.due=$('pdDue').value;p.talk=$('pdTalk').value;
  btnLoad(b,true,'שומר...');call(p).then(function(r){btnLoad(b,false);if(r.ok){$('pd').close();toast('נשמר');ploadList();}else $('pdWarn').textContent=r.error==='changed'?'מישהו אחר שינה את השורה. סוגרים ופותחים שוב.':(r.error==='phone'?'הטלפון לא תקין.':'השמירה נכשלה. אפשר לנסות שוב.');}).catch(function(){btnLoad(b,false);$('pdWarn').textContent='אין חיבור לשרת.';});}
 document.querySelectorAll('.mode button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
-$('pCards').addEventListener('click',function(e){var c=e.target.closest('[data-prow]');if(c)popen(c.dataset.prow);});
+$('pCards').addEventListener('click',function(e){var nb=e.target.closest('[data-pna]');if(nb){e.preventDefault();var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);pquick(nb.dataset.pna,'אין מענה',t+' לא ענה');return;}if(e.target.closest('select,a,.pqa'))return;var c=e.target.closest('[data-prow]');if(c)popen(c.dataset.prow);});
+$('pCards').addEventListener('change',function(e){var s=e.target.closest('[data-psr]');if(s)pquick(s.dataset.psr,s.value);});
+$('pCards').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pcard')){e.preventDefault();popen(e.target.dataset.prow);}});
+$('pStats').addEventListener('click',function(e){var b=e.target.closest('.stat');if(!b)return;PFS=b.dataset.s;$('pfSt').value='';prender();});
+$('pRoles').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b)return;$('pfRole').value=b.dataset.r;prender();});
 ['pq','pfSt','pfRole'].forEach(function(k){$(k).addEventListener('input',prender);$(k).addEventListener('change',prender);});
 $('paOpen').addEventListener('click',function(){popen(null);});
 $('pdClose').addEventListener('click',function(){$('pd').close();});
