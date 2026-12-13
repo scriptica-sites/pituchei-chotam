@@ -984,6 +984,7 @@ var _openLead=openLead;openLead=function(row){if(OPEN.row&&String(OPEN.row)!==St
 $('dlg').addEventListener('close',function(){openStop();});
 window.addEventListener('pagehide',function(){openStop(true);});
 $('dlg').addEventListener('click',function(e){if(e.target.id==='dReload'&&CUR){var r=CUR.row;showLiveText('');_openLead(r);}});
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href*="wa.me/"]');if(!a||!window.waOpen)return;var m=a.getAttribute('href').match(/wa\.me\/(\d+)(?:\?text=([^#]*))?/);if(!m)return;e.preventDefault();var t='';try{t=m[2]?decodeURIComponent(m[2]):'';}catch(x){}window.waOpen(m[1],t);},true);
 document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="tel:"],a[href*="wa.me"]');if(!a||!DATA)return;var h=a.closest('[data-row]'),row=h?h.dataset.row:($('dlg').open&&CUR?CUR.row:null);if(!row)return;DATA.calling=DATA.calling||{};DATA.calling[row]=DATA.me+'|'+Date.now();
   fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({type:'crm',key:KEY,action:'calling',row:Number(row)})}).catch(function(){});},true);
 
@@ -1033,7 +1034,7 @@ function prender(){var it=(PART&&PART.items)||[],q=$('pq').value.trim().toLowerC
  var L=it.filter(function(i){var v=i.v;if(fs){if((v[1]||'חדש')!==fs)return false;}else if(PFS==='__todo'){if(!pdueOf(v,td))return false;}else if(PFS&&(v[1]||'חדש')!==PFS)return false;if(fr&&proleN(v[3])!==fr)return false;if(q&&(v[2]+' '+v[4]+' '+v[5]+' '+v[3]).toLowerCase().indexOf(q)<0&&String(v[4]).replace(/\D/g,'').indexOf(q.replace(/\D/g,'')||'#')<0)return false;return true;}).slice().reverse();
  $('pCount').textContent=L.length+' מתוך '+it.length;
  $('pCards').innerHTML=L.length?L.map(function(i){var v=i.v,st=v[1]||'חדש',si=PCLS[st]||'s0',due=v[10]&&v[10]<=td&&['הסכים, קיבל קישור','לא רלוונטי'].indexOf(st)<0,ph=String(v[4]||'').replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';
-  return '<div class="pcard" tabindex="0" role="button" data-prow="'+i.row+'"><h3>'+esc(v[2]||'ללא שם')+'</h3><div class="pm">'+esc([v[3],v[5]].filter(Boolean).join(' · '))+'</div><div class="pr"><select class="pst2 '+si+'" data-psr="'+i.row+'" aria-label="סטטוס של '+esc(v[2]||'')+'">'+PST.map(function(o){return '<option'+(o===st?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+(v[4]?'<span dir="ltr">'+esc(v[4])+'</span>':'')+(i.refs?'<span>הפנה '+i.refs+'</span>':'')+(v[11]?'<span>· '+esc(v[11])+'</span>':'')+(due?'<span class="pdue">לחזור '+esc(v[10])+'</span>':'')+'</div>'+(v[9]?'<div class="pm" style="margin-top:8px">'+esc(String(v[9]).slice(0,120))+'</div>':'')+(ph?'<div class="pqa"><a href="tel:'+esc(ph)+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">וואטסאפ</a><button type="button" data-pna="'+i.row+'">לא ענה</button><button type="button" class="ppk" data-ppk="'+i.row+'">חבילת שת"פ</button></div>':'')+(i.code?'<div class="pcode">קוד '+esc(i.code)+' · '+(i.signed?'<b class="ok">חתם על ההסכם</b>':'<b>עוד לא חתם</b>')+'</div>':'')+'</div>';}).join(''):'<p class="empty">'+(it.length?(PFS==='__todo'&&!fs?'אין כרגע מה לעשות בשת"פ. כולם מטופלים.':'אין תוצאות לסינון הזה.'):'עדיין אין מתעניינים. מי שימלא את הטופס בדף לאנשי מקצוע יופיע כאן.')+'</p>';}
+  return '<div class="pcard" tabindex="0" role="button" data-prow="'+i.row+'"><h3>'+esc(v[2]||'ללא שם')+'</h3><div class="pm">'+esc([v[3],v[5]].filter(Boolean).join(' · '))+'</div><div class="pr"><select class="pst2 '+si+'" data-psr="'+i.row+'" aria-label="סטטוס של '+esc(v[2]||'')+'">'+PST.map(function(o){return '<option'+(o===st?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+(v[4]?'<span dir="ltr">'+esc(v[4])+'</span>':'')+(i.refs?'<span>הפנה '+i.refs+'</span>':'')+(v[11]?'<span>· '+esc(v[11])+'</span>':'')+(due?'<span class="pdue">לחזור '+esc(v[10])+'</span>':'')+'</div>'+(v[9]?'<div class="pm" style="margin-top:8px">'+esc(String(v[9]).slice(0,120))+'</div>':'')+(ph?'<div class="pqa"><a href="tel:'+esc(ph)+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">וואטסאפ</a>'+(['חדש','אין מענה'].indexOf(st)>=0?'<button type="button" data-pna="'+i.row+'">לא ענה</button>':'')+(pact(i)?'<button type="button" class="ppk" data-ppk="'+i.row+'">'+pact(i).label+'</button>':'')+'</div>':'')+(i.code?'<div class="pcode">קוד '+esc(i.code)+' · '+(i.signed?'<b class="ok">חתם על ההסכם</b>':'<b>עוד לא חתם</b>')+'</div>':'')+'</div>';}).join(''):'<p class="empty">'+(it.length?(PFS==='__todo'&&!fs?'אין כרגע מה לעשות בשת"פ. כולם מטופלים.':'אין תוצאות לסינון הזה.'):'עדיין אין מתעניינים. מי שימלא את הטופס בדף לאנשי מקצוע יופיע כאן.')+'</p>';}
 function pquick(row,st,naTxt){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,p={action:'psave',row:i.row,name:v[2],status:st,owner:v[11]||'',due:/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'',talk:v[9]||''};
  if(naTxt){p.talk=naTxt+(p.talk?'\n'+p.talk:'');if(!p.due||p.due<today())p.due=ymd(new Date(Date.now()+864e5));if(!p.owner&&DATA&&DATA.me)p.owner=DATA.me;}
  else if(st==='אין מענה'&&(!p.due||p.due<today()))p.due=ymd(new Date(Date.now()+864e5));
@@ -1041,25 +1042,47 @@ function pquick(row,st,naTxt){var i=(PART.items||[]).filter(function(x){return S
  call(p).then(function(r){if(r.ok){toast('נשמר');pquiet();}else{toast(r.error==='changed'?'מישהו אחר שינה את השורה. מרעננים.':'השמירה נכשלה','err');ploadList();}}).catch(function(){toast('אין חיבור לשרת','err');ploadList();});}
 /* רואי 13.12: חבילת שת"פ - קוד שותף, הסכם ומידע בהודעת וואטסאפ אחת */
 var SITE='https://scriptica-sites.github.io/pituchei-chotam/';
+/* רואי 13.12: וואטסאפ ישר לאפליקציה בטלפון, ובמחשב תמיד באותה לשונית של וואטסאפ ווב */
+var WA_MOB=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function waUrl(ph,t){var d=String(ph||'').replace(/\D/g,'');if(d.indexOf('0')===0)d='972'+d.slice(1);
+ return WA_MOB?'whatsapp://send?phone='+d+(t?'&text='+encodeURIComponent(t):''):'https://web.whatsapp.com/send?phone='+d+(t?'&text='+encodeURIComponent(t):'');}
+function waPre(){return WA_MOB?null:window.open('','pc_wa');}
+function waAbort(w){try{if(w&&w.location.href==='about:blank')w.close();}catch(e){}}
+function waOpen(ph,t,w){var u=waUrl(ph,t);if(WA_MOB){location.href=u;return;}w=w||window.open('','pc_wa');if(w){w.location.href=u;try{w.focus();}catch(e){}}else location.href=u;}
+window.waOpen=waOpen;window.waUrl=waUrl;
 function pfirst(n){n=String(n||'').trim();var m=n.match(/^[A-Za-z][^(]*\(([^)]*)\)/);var t=m?m[1]:n.replace(/\(.*$/,'');return (t.trim().split(/[\s,]+/)[0]||'').trim();}
+/* רואי 13.12: הפעולה בכרטיס לפי שלב. חדש/אין מענה: הודעת היכרות. שוחחנו/פגישה: חבילת שת"פ. הסכים ולא חתם: תזכורת לחתימה */
+function pact(i){var st=i.v[1]||'חדש';
+ if(st==='חדש'||st==='אין מענה')return {k:'intro',label:'הודעת היכרות',dlg:'הודעת היכרות בוואטסאפ'};
+ if(st==='שוחחנו'||st==='נקבעה פגישה עם גואל')return {k:'pack',label:'חבילת שת"פ',dlg:'חבילת שת"פ לוואטסאפ'};
+ if(st==='הסכים, קיבל קישור')return i.signed?null:(i.code?{k:'sign',label:'תזכורת לחתימה',dlg:'תזכורת לחתימה בוואטסאפ'}:{k:'pack',label:'חבילת שת"פ',dlg:'חבילת שת"פ לוואטסאפ'});
+ return null;}
 function pmsg(v,code){var mash=/משכנת/.test(v[3]||''),fn=pfirst(v[2]);
  return 'היי'+(fn?' '+fn:'')+', מעולה שאנחנו מתחילים לעבוד יחד. מצרף את כל מה שצריך:\n\n'
  +'1. הקישור האישי שלך ללקוחות. כל מי שממלא דרכו נרשם אצלנו על שמך:\n'+SITE+'?src='+code+'\n\n'
  +'2. הסכם שיתוף הפעולה, לקריאה ולחתימה (2 דקות):\n'+SITE+'shutafim/hozeh.html?src='+code+'\n\n'
  +'3. '+(mash?'מידע על השיטה, זמני עבודה ומחירים, להעביר ללקוחות':'השיטה שלנו, להעביר ללקוחות')+':\n'+SITE+(mash?'yoatzim.pdf':'shita.pdf')+'\n\n'
  +'אפשר גם לשלוח לנו כאן שם וטלפון של לקוח, ונחזור אליו בהקדם.\nכל שאלה, אני כאן.';}
-function ppack(row,fromDlg){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,ph=String(v[4]||'').replace(/\D/g,'');
- if(ph.length<9){toast('אין טלפון תקין לשותף','err');return;}
- var w=window.open('','_blank');toast('מכין חבילה...','',true);
- call({action:'pcode',row:i.row}).then(function(r){if(!r.ok){if(w)w.close();toast('יצירת קוד השותף נכשלה','err');return;}
-  i.code=r.code;i.signed=r.signed||'';var url='https://wa.me/972'+ph.replace(/^0/,'')+'?text='+encodeURIComponent(pmsg(v,r.code));
-  if(w)w.location.href=url;else location.href=url;
-  if(fromDlg&&$('pd').open)$('pd').close();
-  var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);
-  pquick(i.row,'הסכים, קיבל קישור',t+' נשלחה חבילת שת"פ (קוד '+r.code+')');
- }).catch(function(){if(w)w.close();toast('אין חיבור לשרת','err');});}
+function pintro(v){var mash=/משכנת/.test(v[3]||''),fn=pfirst(v[2]),me=(DATA&&DATA.me)||'';
+ return 'היי'+(fn?' '+fn:'')+', כאן '+(me?me+' ':'')+'מפיתוחי חותם. ראיתי שהתעניינת בשיתוף פעולה איתנו.\n'
+ +'אנחנו בונים בתים פרטיים בבנייה מתקדמת ועליות גג מעל בתים קיימים, ועובדים עם אנשי מקצוע שהלקוחות שלהם בונים או מוסיפים קומה.\n\n'
+ +'כאן אפשר לראות איך עובדים יחד:\n'+SITE+'shutafim/\n'
+ +(mash?'\nומידע על השיטה, זמני עבודה ומחירים:\n'+SITE+'yoatzim.pdf\n':'')
+ +'\nמתי נוח לך לדבר כמה דקות?';}
+function psign(v,code){var fn=pfirst(v[2]);return 'היי'+(fn?' '+fn:'')+', רק תזכורת קטנה לגבי הסכם שיתוף הפעולה. לוקח 2 דקות:\n'+SITE+'shutafim/hozeh.html?src='+code+'\nאחרי החתימה כל לקוח שתעביר נרשם על שמך.';}
+function pstamp(){var n=new Date();return ('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);}
+function ppack(row,fromDlg){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,ph=String(v[4]||'').replace(/\D/g,''),a=pact(i);
+ if(!a)return;if(ph.length<9){toast('אין טלפון תקין לשותף','err');return;}
+ var done=function(st,note){if(fromDlg&&$('pd').open)$('pd').close();pquick(i.row,st,pstamp()+' '+note);};
+ if(a.k==='intro'){waOpen(ph,pintro(v));done(v[1]||'חדש','נשלחה הודעת היכרות');return;}
+ if(a.k==='sign'){waOpen(ph,psign(v,i.code));done(v[1],'נשלחה תזכורת לחתימה');return;}
+ if(i.code){waOpen(ph,pmsg(v,i.code));done('הסכים, קיבל קישור','נשלחה חבילת שת"פ (קוד '+i.code+')');return;}
+ var w=waPre();toast('מכין חבילה...','',true);
+ call({action:'pcode',row:i.row}).then(function(r){if(!r.ok){waAbort(w);toast('יצירת קוד השותף נכשלה','err');return;}
+  i.code=r.code;i.signed=r.signed||'';waOpen(ph,pmsg(v,r.code),w);done('הסכים, קיבל קישור','נשלחה חבילת שת"פ (קוד '+r.code+')');
+ }).catch(function(){waAbort(w);toast('אין חיבור לשרת','err');});}
 function popen(row){var i=row?(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0]:null;PROW=i;$('pdWarn').textContent='';
- $('pdNew').hidden=!!i;$('pdNa').hidden=!i;$('pdPk').hidden=!i;$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
+ $('pdNew').hidden=!!i;$('pdNa').hidden=!i;var pa=i?pact(i):null;$('pdPk').hidden=!pa;if(pa)$('pdPk').textContent=pa.dlg;$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
  if(i){var v=i.v,ph=String(v[4]).replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';$('pdSub').textContent=[v[3],v[5]].filter(Boolean).join(' · ');
   $('pdInfo').innerHTML='<p>'+(ph?'<a href="tel:'+esc(ph)+'" dir="ltr">'+esc(v[4])+'</a> · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+(v[6]?' · '+esc(v[6]):'')+'</p><p class="pm">נכנס: '+esc(v[0])+(v[8]?' · מקור: '+esc(v[8]):'')+(i.refs?' · הפנה '+i.refs+' לידים':'')+(v[12]?' · עודכן: '+esc(v[12]):'')+'</p>'+(v[7]?'<p>מהטופס: '+esc(v[7])+'</p>':'');
   $('pdSt').value=v[1]||'חדש';$('pdOwner').value=v[11]||'';$('pdDue').value=/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'';$('pdTalk').value=v[9]||'';}
