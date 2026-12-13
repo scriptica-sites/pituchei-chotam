@@ -266,6 +266,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 .pst{display:inline-block;border-radius:999px;padding:2px 10px;background:var(--sand,#EAE7DD);font-size:12.5px;font-weight:600}
 .pst.s0{background:#E8EEF8}.pst.s2{background:#FFF1D6}.pst.s3{background:#E3F1E3}.pst.s4{background:#EEE;color:#777}.pst.s5{background:#FBE3E3;color:#8A2B2B}
 .pdue{color:#A33A3A;font-weight:600}
+.pcard .pqa .ppk{background:#25D366;border-color:#1FAF55;color:#fff}.pcode{margin-top:8px;font-size:13px;color:var(--muted)}.pcode b{color:#A33A3A;font-weight:600}.pcode b.ok{color:#2E7D4F}
 @media (max-width:700px){.mode .lg{display:none}header.top .me{display:none}#pStats{grid-template-columns:repeat(4,minmax(0,1fr))}
 #tab-part .pfil{grid-template-columns:1fr 1fr}#tab-part .pfil input{grid-column:span 2}.mode button{padding:6px 10px;font-size:13px}}
 .remx{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;padding:0 0 0 2px;margin-inline-start:6px;opacity:.75}.remx:hover{opacity:1}
@@ -505,7 +506,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <label for="pdDue">תזכורת לחזור</label><input id="pdDue" type="date">
 <label for="pdTalk">הערות שיחה / צעד הבא</label><textarea id="pdTalk"></textarea>
 <div class="warn" id="pdWarn" role="alert"></div>
-<div class="saveRow"><button class="btn" type="button" id="pdSave">שמירה</button> <button class="btn ghost" type="button" id="pdNa" hidden>לא ענה</button></div>
+<div class="saveRow"><button class="btn" type="button" id="pdSave">שמירה</button> <button class="btn ghost" type="button" id="pdNa" hidden>לא ענה</button> <button class="btn ghost" type="button" id="pdPk" hidden>חבילת שת"פ לוואטסאפ</button></div>
 </div></div>
 </dialog>
 <script>
@@ -1032,14 +1033,33 @@ function prender(){var it=(PART&&PART.items)||[],q=$('pq').value.trim().toLowerC
  var L=it.filter(function(i){var v=i.v;if(fs){if((v[1]||'חדש')!==fs)return false;}else if(PFS==='__todo'){if(!pdueOf(v,td))return false;}else if(PFS&&(v[1]||'חדש')!==PFS)return false;if(fr&&proleN(v[3])!==fr)return false;if(q&&(v[2]+' '+v[4]+' '+v[5]+' '+v[3]).toLowerCase().indexOf(q)<0&&String(v[4]).replace(/\D/g,'').indexOf(q.replace(/\D/g,'')||'#')<0)return false;return true;}).slice().reverse();
  $('pCount').textContent=L.length+' מתוך '+it.length;
  $('pCards').innerHTML=L.length?L.map(function(i){var v=i.v,st=v[1]||'חדש',si=PCLS[st]||'s0',due=v[10]&&v[10]<=td&&['הסכים, קיבל קישור','לא רלוונטי'].indexOf(st)<0,ph=String(v[4]||'').replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';
-  return '<div class="pcard" tabindex="0" role="button" data-prow="'+i.row+'"><h3>'+esc(v[2]||'ללא שם')+'</h3><div class="pm">'+esc([v[3],v[5]].filter(Boolean).join(' · '))+'</div><div class="pr"><select class="pst2 '+si+'" data-psr="'+i.row+'" aria-label="סטטוס של '+esc(v[2]||'')+'">'+PST.map(function(o){return '<option'+(o===st?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+(v[4]?'<span dir="ltr">'+esc(v[4])+'</span>':'')+(i.refs?'<span>הפנה '+i.refs+'</span>':'')+(v[11]?'<span>· '+esc(v[11])+'</span>':'')+(due?'<span class="pdue">לחזור '+esc(v[10])+'</span>':'')+'</div>'+(v[9]?'<div class="pm" style="margin-top:8px">'+esc(String(v[9]).slice(0,120))+'</div>':'')+(ph?'<div class="pqa"><a href="tel:'+esc(ph)+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">וואטסאפ</a><button type="button" data-pna="'+i.row+'">לא ענה</button></div>':'')+'</div>';}).join(''):'<p class="empty">'+(it.length?(PFS==='__todo'&&!fs?'אין כרגע מה לעשות בשת"פ. כולם מטופלים.':'אין תוצאות לסינון הזה.'):'עדיין אין מתעניינים. מי שימלא את הטופס בדף לאנשי מקצוע יופיע כאן.')+'</p>';}
+  return '<div class="pcard" tabindex="0" role="button" data-prow="'+i.row+'"><h3>'+esc(v[2]||'ללא שם')+'</h3><div class="pm">'+esc([v[3],v[5]].filter(Boolean).join(' · '))+'</div><div class="pr"><select class="pst2 '+si+'" data-psr="'+i.row+'" aria-label="סטטוס של '+esc(v[2]||'')+'">'+PST.map(function(o){return '<option'+(o===st?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>'+(v[4]?'<span dir="ltr">'+esc(v[4])+'</span>':'')+(i.refs?'<span>הפנה '+i.refs+'</span>':'')+(v[11]?'<span>· '+esc(v[11])+'</span>':'')+(due?'<span class="pdue">לחזור '+esc(v[10])+'</span>':'')+'</div>'+(v[9]?'<div class="pm" style="margin-top:8px">'+esc(String(v[9]).slice(0,120))+'</div>':'')+(ph?'<div class="pqa"><a href="tel:'+esc(ph)+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="https://wa.me/'+wa+'">וואטסאפ</a><button type="button" data-pna="'+i.row+'">לא ענה</button><button type="button" class="ppk" data-ppk="'+i.row+'">חבילת שת"פ</button></div>':'')+(i.code?'<div class="pcode">קוד '+esc(i.code)+' · '+(i.signed?'<b class="ok">חתם על ההסכם</b>':'<b>עוד לא חתם</b>')+'</div>':'')+'</div>';}).join(''):'<p class="empty">'+(it.length?(PFS==='__todo'&&!fs?'אין כרגע מה לעשות בשת"פ. כולם מטופלים.':'אין תוצאות לסינון הזה.'):'עדיין אין מתעניינים. מי שימלא את הטופס בדף לאנשי מקצוע יופיע כאן.')+'</p>';}
 function pquick(row,st,naTxt){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,p={action:'psave',row:i.row,name:v[2],status:st,owner:v[11]||'',due:/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'',talk:v[9]||''};
  if(naTxt){p.talk=naTxt+(p.talk?'\n'+p.talk:'');if(!p.due||p.due<today())p.due=ymd(new Date(Date.now()+864e5));if(!p.owner&&DATA&&DATA.me)p.owner=DATA.me;}
  else if(st==='אין מענה'&&(!p.due||p.due<today()))p.due=ymd(new Date(Date.now()+864e5));
  v[1]=st;v[9]=p.talk;v[10]=p.due;v[11]=p.owner;prender();toast('שומר...','',true);
  call(p).then(function(r){if(r.ok){toast('נשמר');pquiet();}else{toast(r.error==='changed'?'מישהו אחר שינה את השורה. מרעננים.':'השמירה נכשלה','err');ploadList();}}).catch(function(){toast('אין חיבור לשרת','err');ploadList();});}
+/* רואי 13.12: חבילת שת"פ - קוד שותף, הסכם ומידע בהודעת וואטסאפ אחת */
+var SITE='https://scriptica-sites.github.io/pituchei-chotam/';
+function pfirst(n){n=String(n||'').trim();var m=n.match(/^[A-Za-z][^(]*\(([^)]*)\)/);var t=m?m[1]:n.replace(/\(.*$/,'');return (t.trim().split(/[\s,]+/)[0]||'').trim();}
+function pmsg(v,code){var mash=/משכנת/.test(v[3]||''),fn=pfirst(v[2]);
+ return 'היי'+(fn?' '+fn:'')+', מעולה שאנחנו מתחילים לעבוד יחד. מצרף את כל מה שצריך:\n\n'
+ +'1. הקישור האישי שלך ללקוחות. כל מי שממלא דרכו נרשם אצלנו על שמך:\n'+SITE+'?src='+code+'\n\n'
+ +'2. הסכם שיתוף הפעולה, לקריאה ולחתימה (2 דקות):\n'+SITE+'shutafim/hozeh.html?src='+code+'\n\n'
+ +'3. '+(mash?'מידע על השיטה, זמני עבודה ומחירים, להעביר ללקוחות':'השיטה שלנו, להעביר ללקוחות')+':\n'+SITE+(mash?'yoatzim.pdf':'shita.pdf')+'\n\n'
+ +'אפשר גם לשלוח לנו כאן שם וטלפון של לקוח, ונחזור אליו בהקדם.\nכל שאלה, אני כאן.';}
+function ppack(row,fromDlg){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,ph=String(v[4]||'').replace(/\D/g,'');
+ if(ph.length<9){toast('אין טלפון תקין לשותף','err');return;}
+ var w=window.open('','_blank');toast('מכין חבילה...','',true);
+ call({action:'pcode',row:i.row}).then(function(r){if(!r.ok){if(w)w.close();toast('יצירת קוד השותף נכשלה','err');return;}
+  i.code=r.code;i.signed=r.signed||'';var url='https://wa.me/972'+ph.replace(/^0/,'')+'?text='+encodeURIComponent(pmsg(v,r.code));
+  if(w)w.location.href=url;else location.href=url;
+  if(fromDlg&&$('pd').open)$('pd').close();
+  var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);
+  pquick(i.row,'הסכים, קיבל קישור',t+' נשלחה חבילת שת"פ (קוד '+r.code+')');
+ }).catch(function(){if(w)w.close();toast('אין חיבור לשרת','err');});}
 function popen(row){var i=row?(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0]:null;PROW=i;$('pdWarn').textContent='';
- $('pdNew').hidden=!!i;$('pdNa').hidden=!i;$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
+ $('pdNew').hidden=!!i;$('pdNa').hidden=!i;$('pdPk').hidden=!i;$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
  if(i){var v=i.v,ph=String(v[4]).replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';$('pdSub').textContent=[v[3],v[5]].filter(Boolean).join(' · ');
   $('pdInfo').innerHTML='<p>'+(ph?'<a href="tel:'+esc(ph)+'" dir="ltr">'+esc(v[4])+'</a> · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+(v[6]?' · '+esc(v[6]):'')+'</p><p class="pm">נכנס: '+esc(v[0])+(v[8]?' · מקור: '+esc(v[8]):'')+(i.refs?' · הפנה '+i.refs+' לידים':'')+(v[12]?' · עודכן: '+esc(v[12]):'')+'</p>'+(v[7]?'<p>מהטופס: '+esc(v[7])+'</p>':'');
   $('pdSt').value=v[1]||'חדש';$('pdOwner').value=v[11]||'';$('pdDue').value=/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'';$('pdTalk').value=v[9]||'';}
@@ -1049,7 +1069,7 @@ function psave(){var b=$('pdSave'),p;if(PROW){p={action:'psave',row:PROW.row,nam
  p.status=$('pdSt').value;p.owner=$('pdOwner').value;p.due=$('pdDue').value;p.talk=$('pdTalk').value;
  btnLoad(b,true,'שומר...');call(p).then(function(r){btnLoad(b,false);if(r.ok){$('pd').close();toast('נשמר');ploadList();}else $('pdWarn').textContent=r.error==='changed'?'מישהו אחר שינה את השורה. סוגרים ופותחים שוב.':(r.error==='phone'?'הטלפון לא תקין.':'השמירה נכשלה. אפשר לנסות שוב.');}).catch(function(){btnLoad(b,false);$('pdWarn').textContent='אין חיבור לשרת.';});}
 document.querySelectorAll('.mode button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
-$('pCards').addEventListener('click',function(e){var nb=e.target.closest('[data-pna]');if(nb){e.preventDefault();var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);pquick(nb.dataset.pna,'אין מענה',t+' לא ענה');return;}if(e.target.closest('select,a,.pqa'))return;var c=e.target.closest('[data-prow]');if(c)popen(c.dataset.prow);});
+$('pCards').addEventListener('click',function(e){var pk=e.target.closest('[data-ppk]');if(pk){e.preventDefault();ppack(pk.dataset.ppk);return;}var nb=e.target.closest('[data-pna]');if(nb){e.preventDefault();var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);pquick(nb.dataset.pna,'אין מענה',t+' לא ענה');return;}if(e.target.closest('select,a,.pqa'))return;var c=e.target.closest('[data-prow]');if(c)popen(c.dataset.prow);});
 $('pCards').addEventListener('change',function(e){var s=e.target.closest('[data-psr]');if(s)pquick(s.dataset.psr,s.value);});
 $('pCards').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pcard')){e.preventDefault();popen(e.target.dataset.prow);}});
 $('pStats').addEventListener('click',function(e){var b=e.target.closest('.stat');if(!b)return;PFS=b.dataset.s;$('pfSt').value='';prender();});
@@ -1058,6 +1078,7 @@ $('pRoles').addEventListener('click',function(e){var b=e.target.closest('[data-r
 $('paOpen').addEventListener('click',function(){popen(null);});
 $('pdClose').addEventListener('click',function(){$('pd').close();});
 $('pdSave').addEventListener('click',psave);
+$('pdPk').addEventListener('click',function(){if(PROW)ppack(PROW.row,true);});
 $('pdNa').addEventListener('click',function(){/* רואי 8.12: אין מענה גם בשת"פ */var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);$('pdSt').value='אין מענה';$('pdTalk').value=t+' לא ענה'+($('pdTalk').value?'\n'+$('pdTalk').value:'');if(!$('pdDue').value||$('pdDue').value<today()){$('pdDue').value=ymd(new Date(n.getTime()+864e5));}if(!$('pdOwner').value&&DATA&&DATA.me)$('pdOwner').value=DATA.me;psave();});
 $('refresh').addEventListener('click',function(){if(MODE==='part')ploadList();});
 try{if(localStorage.getItem('pc_mode')==='part')setTimeout(function(){if(!$('app').hidden)setMode('part');else{var iv=setInterval(function(){if(!$('app').hidden){clearInterval(iv);setMode('part');}},500);}},300);}catch(e){}
