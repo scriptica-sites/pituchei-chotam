@@ -50,6 +50,8 @@ header.top .me{font-size:13px;color:var(--ink);background:var(--sand);border-rad
 .tabs button[aria-selected="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .tabs{flex-wrap:wrap}.tabs .xt{display:none}.tabs.open .xt,.tabs .xt[aria-selected="true"]{display:inline-block}.tabs .tmore{color:var(--ink2)}
 .filters select{display:none}.filters.open select{display:block}.filters{grid-template-columns:minmax(0,1fr) auto!important}.filters.open{grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr))!important}.filters.open .fbtn{grid-column:1/-1;justify-self:start}
+.stat span.split{white-space:pre-line;line-height:1.3}
+@media (max-width:820px){.filters.open{grid-template-columns:repeat(2,minmax(0,1fr))!important}.filters.open select:last-of-type:nth-of-type(odd){grid-column:1/-1}.filters.open select{min-height:46px;font-size:15px}}
 .why{display:inline-block;margin-inline-start:6px;font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:#FBEBD0;color:#7A4A10;vertical-align:middle}.why.r0,.why.r1{background:#F6DADA;color:#8A2A20}
 .qres{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:4px 0 2px}.qres span{font-weight:600;font-size:14px;margin-inline-end:4px}.qres button{font:inherit;font-size:14px;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;cursor:pointer}.qres button:hover{border-color:var(--gold)}
 details.more{margin-top:14px;border-top:1px solid var(--line);padding-top:8px}details.more summary{cursor:pointer;color:var(--ink2);font-size:14px;padding:6px 0}
@@ -603,8 +605,8 @@ function filtered(){
 function render(){
   var it=DATA.items.filter(function(x){return !x.arch;}),c=function(s){return it.filter(function(x){return x.status===s;}).length;};
   var met=it.filter(function(x){return ['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה','נסגר'].indexOf(x.status)>=0;}).length;
-  var S=[['__todo','לטיפול עכשיו',it.filter(todoWhy).length],['','כל הלידים',it.length],['חדש','חדשים',c('חדש')+c('פולואפ')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['__deal','מפרט',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')]];
-  $('stats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(FILTER_STAT===s[0]&&!$('fStatus').value?'true':'false')+'"><b>'+s[2]+'</b><span>'+esc(s[1])+'</span></button>';}).join('');
+  var S=[['__todo','לטיפול עכשיו',it.filter(todoWhy).length],['','כל הלידים',it.length],['חדש',c('פולואפ')?'חדשים '+c('חדש')+'\nפולואפ '+c('פולואפ'):'חדשים',c('חדש')+c('פולואפ')],['אין מענה','אין מענה',c('אין מענה')],['נקבעה פגישה','נקבעה פגישה',c('נקבעה פגישה')],['__deal','מפרט',it.filter(function(x){return DEAL.indexOf(x.status)>=0;}).length],['מעקב עתידי','מעקב עתידי',c('מעקב עתידי')],['נסגר','נסגרו',c('נסגר')]];
+  $('stats').innerHTML=S.map(function(s){return '<button type="button" class="stat" data-s="'+esc(s[0])+'" aria-pressed="'+(FILTER_STAT===s[0]&&!$('fStatus').value?'true':'false')+'"><b>'+s[2]+'</b><span'+(s[0]==='חדש'&&/פולואפ/.test(s[1])?' class="split"':'')+'>'+esc(s[1])+'</span></button>';}).join('');
   var f=filtered();
   var narch=DATA.items.length-it.length;$('count').textContent=f.length+' מתוך '+it.length+' לידים · פגישות ומעלה: '+met+(narch?' · בארכיון: '+narch:'');
   document.querySelectorAll('th[data-k]').forEach(function(th){var a=th.querySelector('.ar');if(a)a.textContent=th.dataset.k===SORT.k?(SORT.dir>0?'▲':'▼'):'';});
