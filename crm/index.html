@@ -607,6 +607,7 @@ function filtered(){
     var k=SORT.k,va=k==='partner'?a.srcLabel:a[k],vb=k==='partner'?b.srcLabel:b[k];
     if(k==='status'){va=DATA.statuses.indexOf(a.status);vb=DATA.statuses.indexOf(b.status);}
     if(k==='level'){var o={'גבוהה':0,'בינונית':1,'לבדיקה':2,'נמוכה':3,'':4};va=o[a.level];vb=o[b.level];}
+    if(st==='חדש'){/* רואי 14.12: חדשים תמיד מעל פולואפ */var na=a.status==='חדש',nb=b.status==='חדש';if(na!==nb)return na?-1:1;}
     if(st==='__todo'&&!SORT.user){var ta=todoWhy(a)[0],tb=todoWhy(b)[0];if(ta!==tb)return ta-tb;}
     if(SORT.k==='date'){var da=remState(a)==='due',db=remState(b)==='due';if(da!==db)return da?-1:1;}
     return (va>vb?1:va<vb?-1:0)*SORT.dir;
@@ -719,7 +720,7 @@ function tagsHtml(x){return (x.tags||'').split(',').map(function(t){return t.tri
 function syncChips(){var cur=$('eTags').value.split(',').map(function(t){return t.trim();});document.querySelectorAll('#eTagQ button').forEach(function(b){b.classList.toggle('on',cur.indexOf(b.textContent)>=0);});}
 function renderBoard(){if(!DATA)return;var it=DATA.items.filter(function(x){return !x.arch;});var cols=DATA.statuses.filter(function(s){return s!=='לא רלוונטי'&&s!=='פולואפ';});
   $('board').style.gridTemplateColumns='repeat('+cols.length+',minmax(175px,1fr))';
-  $('board').innerHTML=cols.map(function(s){var L=it.filter(function(x){return x.status===s||(s==='חדש'&&x.status==='פולואפ');}).sort(function(a,b){return (remState(b)==='due')-(remState(a)==='due')||(a.date<b.date?1:-1);});
+  $('board').innerHTML=cols.map(function(s){var L=it.filter(function(x){return x.status===s||(s==='חדש'&&x.status==='פולואפ');}).sort(function(a,b){return (b.status==='חדש')-(a.status==='חדש')||(remState(b)==='due')-(remState(a)==='due')||(a.date<b.date?1:-1);});
     return '<div class="bcol" data-st="'+esc(s)+'"><h3>'+esc(s)+'<span>'+L.length+'</span></h3>'+L.map(function(x){return '<div class="bc '+kind(x)+'" draggable="true" data-row="'+x.row+'"><b>'+esc(x.name||'ללא שם')+'</b><div class="m">'+esc([x.city,x.plan].filter(Boolean).join(' · '))+'</div>'+(x.status==='פולואפ'?'<div class="m"><b>פולואפ</b></div>':'')+(x.next?'<div class="m">'+esc(x.next)+'</div>':'')+liveTag(x)+remBadge(x)+meetBadge(x)+'</div>';}).join('')+'</div>';}).join('');}
 function setStatusTo(x,val){var prev=x.status;if(stGate(x,val)){renderBoard();return;}toast('שומר סטטוס: '+val,null,true);call({action:'save',row:x.row,base:x.lastby||'',name:x.name,phone:x.phone,status:val}).then(function(r){if(r.ok){x.status=val;if(r.remind!=null)x.remind=r.remind;if(val==='נסגר'&&!x.close)x.close=today();if(r.owner!=null){x.owner=r.owner;x.lastby=r.lastby;}render();renderBoard();toast('הסטטוס נשמר: '+val);afterSt(x,val);}else{x.status=prev;renderBoard();toast(r.error==='stale'?'הסטטוס לא נשמר: הליד עודכן בינתיים ע"י '+lbUser(r.lastby)+'. הרשימה רועננה.':'הסטטוס לא נשמר','err');if(r.error==='changed'||r.error==='stale')refresh();}}).catch(function(){x.status=prev;renderBoard();toast('אין חיבור לשרת. הסטטוס לא נשמר.','err');});}
 function naBadge(x){var n=Number(x.noans)||0;if(x.arch)return ' <span class="nabg arch">בארכיון</span>';return n?' <span class="nabg">לא ענה '+n+'/'+NA_MAX+'</span>':'';}
