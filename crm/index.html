@@ -268,7 +268,8 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 .pst{display:inline-block;border-radius:999px;padding:2px 10px;background:var(--sand,#EAE7DD);font-size:12.5px;font-weight:600}
 .pst.s0{background:#E8EEF8}.pst.s2{background:#FFF1D6}.pst.s3{background:#E3F1E3}.pst.s4{background:#EEE;color:#777}.pst.s5{background:#FBE3E3;color:#8A2B2B}
 .pdue{color:#A33A3A;font-weight:600}
-.pcard .pqa .ppk{background:#25D366;border-color:#1FAF55;color:#fff}.pcode{margin-top:8px;font-size:13px;color:var(--muted)}.pcode b{color:#A33A3A;font-weight:600}.pcode b.ok{color:#2E7D4F}
+.pcard .pqa .ppk{background:#25D366;border-color:#1FAF55;color:#fff}.pdEarly{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.pdEarly .lnk{background:none;border:0;padding:0;color:var(--ink2);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}#pkTxt{min-height:240px;line-height:1.5}#pkWarn:empty{display:none}
+.pcode{margin-top:8px;font-size:13px;color:var(--muted)}.pcode b{color:#A33A3A;font-weight:600}.pcode b.ok{color:#2E7D4F}
 @media (max-width:700px){.mode .lg{display:none}header.top .me{display:none}#pStats{grid-template-columns:repeat(4,minmax(0,1fr))}
 #tab-part .pfil{grid-template-columns:1fr 1fr}#tab-part .pfil input{grid-column:span 2}.mode button{padding:6px 10px;font-size:13px}}
 .remx{border:0;background:transparent;color:inherit;font:inherit;font-weight:700;font-size:14px;line-height:1;cursor:pointer;padding:0 0 0 2px;margin-inline-start:6px;opacity:.75}.remx:hover{opacity:1}
@@ -509,6 +510,15 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <label for="pdTalk">הערות שיחה / צעד הבא</label><textarea id="pdTalk"></textarea>
 <div class="warn" id="pdWarn" role="alert"></div>
 <div class="saveRow"><button class="btn" type="button" id="pdSave">שמירה</button> <button class="btn ghost" type="button" id="pdNa" hidden>לא ענה</button> <button class="btn ghost" type="button" id="pdPk" hidden>חבילת שת"פ לוואטסאפ</button></div>
+<div class="pdEarly" id="pdEarlyW" hidden><button class="lnk" type="button" id="pdEarly">שליחת הקישורים ללקוחות לפני חתימה</button><span>רק אם החלטתם לא לחכות להסכם</span></div>
+</div></div>
+</dialog>
+<dialog id="pk" aria-labelledby="pkT">
+<div class="dh"><div><h2 id="pkT">הודעה לקבוצה</h2><div class="sub" id="pkSub"></div></div><button class="x" type="button" id="pkClose" aria-label="סגירה">×</button></div>
+<div class="db"><div class="ed">
+<div class="warn" id="pkWarn"></div>
+<label for="pkTxt">ההודעה (אפשר לערוך לפני ההעתקה)</label><textarea id="pkTxt" rows="12"></textarea>
+<div class="saveRow"><button class="btn" type="button" id="pkCopy">העתקה להדבקה בקבוצה</button> <button class="btn ghost" type="button" id="pkWa">שליחה אליו בפרטי</button></div>
 </div></div>
 </dialog>
 <script>
@@ -1053,38 +1063,48 @@ function waAbort(w){try{if(w&&w.location.href==='about:blank')w.close();}catch(e
 function waOpen(ph,t,w){var u=waUrl(ph,t);if(WA_MOB){location.href=u;return;}w=w||window.open('','pc_wa');if(w){w.location.href=u;try{w.focus();}catch(e){}}else location.href=u;}
 window.waOpen=waOpen;window.waUrl=waUrl;
 function pfirst(n){n=String(n||'').trim();var m=n.match(/^[A-Za-z][^(]*\(([^)]*)\)/);var t=m?m[1]:n.replace(/\(.*$/,'');return (t.trim().split(/[\s,]+/)[0]||'').trim();}
-/* רואי 13.12: הפעולה בכרטיס לפי שלב. חדש/אין מענה: הודעת היכרות. שוחחנו/פגישה: חבילת שת"פ. הסכים ולא חתם: תזכורת לחתימה */
+/* רואי 14.12: הכל עובר בקבוצת וואטסאפ עם השותף. חדש/אין מענה: הודעת היכרות בפרטי. אחר כך: הודעת פתיחה לקבוצה (מסמכים + הסכם). הסכים ולא חתם: תזכורת לחתימה. חתם: קישורים ללקוחות (שאלון אישי + טופס הפניה). קישורים לפני חתימה רק כפעולה מכוונת מתוך הכרטיס */
 function pact(i){var st=i.v[1]||'חדש';
  if(st==='חדש'||st==='אין מענה')return {k:'intro',label:'הודעת היכרות',dlg:'הודעת היכרות בוואטסאפ'};
- if(st==='שוחחנו'||st==='נקבעה פגישה עם גואל')return {k:'pack',label:'חבילת שת"פ',dlg:'חבילת שת"פ לוואטסאפ'};
- if(st==='הסכים, קיבל קישור')return i.signed?null:(i.code?{k:'sign',label:'תזכורת לחתימה',dlg:'תזכורת לחתימה בוואטסאפ'}:{k:'pack',label:'חבילת שת"פ',dlg:'חבילת שת"פ לוואטסאפ'});
- return null;}
-function pmsg(v,code){var mash=/משכנת/.test(v[3]||''),fn=pfirst(v[2]);
- return 'היי'+(fn?' '+fn:'')+', מעולה שאנחנו מתחילים לעבוד יחד. מצרף את כל מה שצריך:\n\n'
- +'1. הקישור האישי שלך ללקוחות. כל מי שממלא דרכו נרשם אצלנו על שמך:\n'+SITE+'?src='+code+'\n\n'
- +'2. הסכם שיתוף הפעולה, לקריאה ולחתימה (2 דקות):\n'+SITE+'shutafim/hozeh.html?src='+code+'\n\n'
- +'3. '+(mash?'מידע על השיטה, זמני עבודה ומחירים, להעביר ללקוחות':'השיטה שלנו, להעביר ללקוחות')+':\n'+SITE+(mash?'yoatzim.pdf':'shita.pdf')+'\n\n'
- +'אפשר גם לשלוח לנו כאן שם וטלפון של לקוח, ונחזור אליו בהקדם.\nכל שאלה, אני כאן.';}
+ if(st==='לא רלוונטי')return null;
+ if(i.signed)return {k:'links',label:'קישורים ללקוחות',dlg:'קישורים ללקוחות (לקבוצה)'};
+ if(i.code)return {k:'sign',label:'תזכורת לחתימה',dlg:'תזכורת לחתימה (לקבוצה)'};
+ return {k:'open',label:'פתיחת קבוצה',dlg:'הודעת פתיחה לקבוצה'};}
+function popenMsg(v,code){var mash=/משכנת/.test(v[3]||''),fn=pfirst(v[2]);
+ return 'היי'+(fn?' '+fn:'')+', ברוכים הבאים לקבוצה של פיתוחי חותם. כאן נעבוד יחד, ונעדכן על כל לקוח שיעבור אלינו.\n\n'
+ +(mash?'מידע על השיטה, זמני עבודה ומחירים, להעביר ללקוחות:\n'+SITE+'yoatzim.pdf':'השיטה שלנו, להעביר ללקוחות:\n'+SITE+'shita.pdf')+'\n\n'
+ +'הסכם שיתוף הפעולה, לקריאה ולחתימה (2 דקות):\n'+SITE+'shutafim/hozeh.html?src='+code+'\n\n'
+ +'אחרי החתימה נשלח כאן את הקישור האישי ללקוחות.';}
+function psign(v,code){return 'רק תזכורת קטנה לגבי הסכם שיתוף הפעולה, לוקח 2 דקות:\n'+SITE+'shutafim/hozeh.html?src='+code+'\nאחרי החתימה נשלח כאן את הקישור האישי ללקוחות.';}
+function plinks(v,code,early){return (early?'אפשר כבר להתחיל להעביר לקוחות.':'תודה על החתימה, אפשר להתחיל.')+' יש שתי דרכים להעביר לנו לקוח:\n\n'
+ +'1. לשלוח ללקוח את הקישור הזה. הוא ממלא שאלון קצר, ונרשם אצלנו על שמך:\n'+SITE+'?src='+code+'\n\n'
+ +'2. למלא בעצמך את הפרטים של הלקוח, אחרי שהוא הסכים שנחזור אליו:\n'+SITE+'shutafim/hafnaya.html?src='+code+'\n\n'
+ +'אפשר גם פשוט לכתוב כאן שם וטלפון של לקוח. נציג שלנו יחזור אליו בהקדם, ונעדכן כאן מה קורה איתו.';}
 function pintro(v){var mash=/משכנת/.test(v[3]||''),fn=pfirst(v[2]),me=(DATA&&DATA.me)||'';
  return 'היי'+(fn?' '+fn:'')+', כאן '+(me?me+' ':'')+'מפיתוחי חותם. ראיתי שהתעניינת בשיתוף פעולה איתנו.\n'
  +'אנחנו בונים בתים פרטיים בבנייה מתקדמת ועליות גג מעל בתים קיימים, ועובדים עם אנשי מקצוע שהלקוחות שלהם בונים או מוסיפים קומה.\n\n'
  +'כאן אפשר לראות איך עובדים יחד:\n'+SITE+'shutafim/\n'
  +(mash?'\nומידע על השיטה, זמני עבודה ומחירים:\n'+SITE+'yoatzim.pdf\n':'')
  +'\nמתי נוח לך לדבר כמה דקות?';}
-function psign(v,code){var fn=pfirst(v[2]);return 'היי'+(fn?' '+fn:'')+', רק תזכורת קטנה לגבי הסכם שיתוף הפעולה. לוקח 2 דקות:\n'+SITE+'shutafim/hozeh.html?src='+code+'\nאחרי החתימה כל לקוח שתעביר נרשם על שמך.';}
 function pstamp(){var n=new Date();return ('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);}
-function ppack(row,fromDlg){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,ph=String(v[4]||'').replace(/\D/g,''),a=pact(i);
- if(!a)return;if(ph.length<9){toast('אין טלפון תקין לשותף','err');return;}
- var done=function(st,note){if(fromDlg&&$('pd').open)$('pd').close();pquick(i.row,st,pstamp()+' '+note);};
- if(a.k==='intro'){waOpen(ph,pintro(v));done(v[1]||'חדש','נשלחה הודעת היכרות');return;}
- if(a.k==='sign'){waOpen(ph,psign(v,i.code));done(v[1],'נשלחה תזכורת לחתימה');return;}
- if(i.code){waOpen(ph,pmsg(v,i.code));done('הסכים, קיבל קישור','נשלחה חבילת שת"פ (קוד '+i.code+')');return;}
- var w=waPre();toast('מכין חבילה...','',true);
- call({action:'pcode',row:i.row}).then(function(r){if(!r.ok){waAbort(w);toast('יצירת קוד השותף נכשלה','err');return;}
-  i.code=r.code;i.signed=r.signed||'';waOpen(ph,pmsg(v,r.code),w);done('הסכים, קיבל קישור','נשלחה חבילת שת"פ (קוד '+r.code+')');
- }).catch(function(){waAbort(w);toast('אין חיבור לשרת','err');});}
+var PK=null;
+function pkShow(i,kind,txt,after,warn){PK={i:i,after:after};$('pkT').textContent={open:'הודעת פתיחה לקבוצה',sign:'תזכורת לחתימה',links:'קישורים ללקוחות',early:'קישורים ללקוחות, לפני חתימה'}[kind]||'הודעה';
+ $('pkSub').textContent=String(i.v[2]||'')+(i.code?' · קוד '+i.code:'');$('pkWarn').textContent=warn||'';$('pkTxt').value=txt;if($('pd').open)$('pd').close();$('pk').showModal();}
+function pkDone(how){var a=PK&&PK.after;if(!a)return;PK.after=null;$('pk').close();pquick(PK.i.row,a.st,pstamp()+' '+a.note+(how?' ('+how+')':''));}
+function pcopy(t){if(navigator.clipboard&&window.isSecureContext)return navigator.clipboard.writeText(t);return new Promise(function(res,rej){var ta=$('pkTxt');ta.focus();ta.select();try{document.execCommand('copy')?res():rej();}catch(e){rej(e);}});}
+function pwithCode(i,cb){if(i.code){cb(i.code);return;}toast('יוצר קוד שותף...','',true);
+ call({action:'pcode',row:i.row}).then(function(r){if(!r.ok){toast('יצירת קוד השותף נכשלה','err');return;}i.code=r.code;i.signed=r.signed||'';cb(r.code);}).catch(function(){toast('אין חיבור לשרת','err');});}
+function ppack(row,fromDlg,early){var i=(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0];if(!i)return;var v=i.v,ph=String(v[4]||'').replace(/\D/g,'');
+ var a=early?{k:'early'}:pact(i);if(!a)return;var st=v[1]||'חדש';
+ if(a.k==='intro'){if(ph.length<9){toast('אין טלפון תקין לשותף','err');return;}waOpen(ph,pintro(v));if(fromDlg&&$('pd').open)$('pd').close();pquick(i.row,st,pstamp()+' נשלחה הודעת היכרות');return;}
+ pwithCode(i,function(code){
+  if(a.k==='open')pkShow(i,'open',popenMsg(v,code),{st:st,note:'הודעת פתיחה לקבוצה: מסמכים והסכם (קוד '+code+')'});
+  else if(a.k==='sign')pkShow(i,'sign',psign(v,code),{st:st,note:'נשלחה תזכורת לחתימה'});
+  else if(a.k==='links')pkShow(i,'links',plinks(v,code,false),{st:'הסכים, קיבל קישור',note:'נשלחו קישורים ללקוחות (קוד '+code+')'});
+  else pkShow(i,'early',plinks(v,code,true),{st:'הסכים, קיבל קישור',note:'נשלחו קישורים ללקוחות לפני חתימה (קוד '+code+')'},'השותף עוד לא חתם על ההסכם. שולחים את זה רק אם החלטתם לא לחכות.');
+ });}
 function popen(row){var i=row?(PART.items||[]).filter(function(x){return String(x.row)===String(row);})[0]:null;PROW=i;$('pdWarn').textContent='';
- $('pdNew').hidden=!!i;$('pdNa').hidden=!i;var pa=i?pact(i):null;$('pdPk').hidden=!pa;if(pa)$('pdPk').textContent=pa.dlg;$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
+ $('pdNew').hidden=!!i;$('pdNa').hidden=!i;var pa=i?pact(i):null;$('pdPk').hidden=!pa;if(pa)$('pdPk').textContent=pa.dlg;$('pdEarlyW').hidden=!(i&&!i.signed&&pa&&(pa.k==='open'||pa.k==='sign'));$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
  if(i){var v=i.v,ph=String(v[4]).replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';$('pdSub').textContent=[v[3],v[5]].filter(Boolean).join(' · ');
   $('pdInfo').innerHTML='<p>'+(ph?'<a href="tel:'+esc(ph)+'" dir="ltr">'+esc(v[4])+'</a> · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+(v[6]?' · '+esc(v[6]):'')+'</p><p class="pm">נכנס: '+esc(v[0])+(v[8]?' · מקור: '+esc(v[8]):'')+(i.refs?' · הפנה '+i.refs+' לידים':'')+(v[12]?' · עודכן: '+esc(v[12]):'')+'</p>'+(v[7]?'<p>מהטופס: '+esc(v[7])+'</p>':'');
   $('pdSt').value=v[1]||'חדש';$('pdOwner').value=v[11]||'';$('pdDue').value=/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'';$('pdTalk').value=v[9]||'';}
@@ -1104,6 +1124,10 @@ $('paOpen').addEventListener('click',function(){popen(null);});
 $('pdClose').addEventListener('click',function(){$('pd').close();});
 $('pdSave').addEventListener('click',psave);
 $('pdPk').addEventListener('click',function(){if(PROW)ppack(PROW.row,true);});
+$('pdEarly').addEventListener('click',function(){if(PROW)ppack(PROW.row,true,true);});
+$('pkClose').addEventListener('click',function(){$('pk').close();});
+$('pkCopy').addEventListener('click',function(){pcopy($('pkTxt').value).then(function(){toast('הועתק. מדביקים בקבוצה של השותף','ok');pkDone('הועתק לקבוצה');}).catch(function(){toast('ההעתקה לא הצליחה. סמנו את הטקסט והעתיקו ידנית','err');});});
+$('pkWa').addEventListener('click',function(){if(!PK)return;var ph=String(PK.i.v[4]||'').replace(/\D/g,'');if(ph.length<9){toast('אין טלפון תקין לשותף','err');return;}waOpen(ph,$('pkTxt').value);pkDone('נשלח בפרטי');});
 $('pdNa').addEventListener('click',function(){/* רואי 8.12: אין מענה גם בשת"פ */var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);$('pdSt').value='אין מענה';$('pdTalk').value=t+' לא ענה'+($('pdTalk').value?'\n'+$('pdTalk').value:'');if(!$('pdDue').value||$('pdDue').value<today()){$('pdDue').value=ymd(new Date(n.getTime()+864e5));}if(!$('pdOwner').value&&DATA&&DATA.me)$('pdOwner').value=DATA.me;psave();});
 $('refresh').addEventListener('click',function(){if(MODE==='part')ploadList();});
 try{if(localStorage.getItem('pc_mode')==='part')setTimeout(function(){if(!$('app').hidden)setMode('part');else{var iv=setInterval(function(){if(!$('app').hidden){clearInterval(iv);setMode('part');}},500);}},300);}catch(e){}
