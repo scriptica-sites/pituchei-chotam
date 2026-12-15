@@ -268,7 +268,8 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 .pst{display:inline-block;border-radius:999px;padding:2px 10px;background:var(--sand,#EAE7DD);font-size:12.5px;font-weight:600}
 .pst.s0{background:#E8EEF8}.pst.s2{background:#FFF1D6}.pst.s3{background:#E3F1E3}.pst.s4{background:#EEE;color:#777}.pst.s5{background:#FBE3E3;color:#8A2B2B}
 .pdue{color:#A33A3A;font-weight:600}
-.pcard .pqa .ppk{background:#25D366;border-color:#1FAF55;color:#fff}.pdEarly{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.pdEarly .lnk{background:none;border:0;padding:0;color:var(--ink2);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}#pkTxt{min-height:240px;line-height:1.5}#pkWarn:empty{display:none}
+.pcard .pqa .ppk{background:#25D366;border-color:#1FAF55;color:#fff}.pdMeet{margin-top:14px;padding:12px;border:1px solid var(--line,#e5dccb);border-radius:10px;background:var(--soft,#faf6ee)}.pdMeet .mg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pdMeet .mg label{margin-top:0}.pdMeet p{margin:6px 0 10px;font-size:13px;color:var(--muted)}@media (max-width:520px){.pdMeet .mg{grid-template-columns:1fr 1fr}}
+.pdEarly{margin-top:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:13px;color:var(--muted)}.pdEarly .lnk{background:none;border:0;padding:0;color:var(--ink2);text-decoration:underline;font:inherit;font-size:14px;cursor:pointer}#pkTxt{min-height:240px;line-height:1.5}#pkWarn:empty{display:none}
 .pcode{margin-top:8px;font-size:13px;color:var(--muted)}.pcode b{color:#A33A3A;font-weight:600}.pcode b.ok{color:#2E7D4F}
 @media (max-width:700px){.mode .lg{display:none}header.top .me{display:none}#pStats{grid-template-columns:repeat(4,minmax(0,1fr))}
 #tab-part .pfil{grid-template-columns:1fr 1fr}#tab-part .pfil input{grid-column:span 2}.mode button{padding:6px 10px;font-size:13px}}
@@ -508,6 +509,7 @@ body.pmode .tabs,body.pmode main>section:not(#tab-part){display:none!important}
 <label for="pdOwner">אחראי</label><select id="pdOwner"><option value="">ללא</option></select>
 <label for="pdDue">תזכורת לחזור</label><input id="pdDue" type="date">
 <label for="pdTalk">הערות שיחה / צעד הבא</label><textarea id="pdTalk"></textarea>
+<div class="pdMeet" id="pdMeet" hidden><b>זום עם גואל</b><p>הזימון נשלח ביומן למייל של השותף ולמשרד של גואל (office@p-hotam.co.il).</p><div class="mg"><div><label for="pdMD">תאריך</label><input id="pdMD" type="date"></div><div><label for="pdMT">שעה</label><input id="pdMT" type="time" step="900"></div><div><label for="pdMM">משך</label><select id="pdMM"><option value="30">30 דקות</option><option value="45">45 דקות</option><option value="60">שעה</option></select></div></div><label for="pdME">המייל של השותף</label><input id="pdME" type="email" dir="ltr" autocomplete="off" placeholder="name@example.com"><div class="saveRow"><button class="btn" type="button" id="pdMB">קביעת הזום ושליחת זימון</button></div></div>
 <div class="warn" id="pdWarn" role="alert"></div>
 <div class="saveRow"><button class="btn" type="button" id="pdSave">שמירה</button> <button class="btn ghost" type="button" id="pdNa" hidden>לא ענה</button> <button class="btn ghost" type="button" id="pdPk" hidden>חבילת שת"פ לוואטסאפ</button></div>
 <div class="pdEarly" id="pdEarlyW" hidden><button class="lnk" type="button" id="pdEarly">שליחת הקישורים ללקוחות לפני חתימה</button><span>רק אם החלטתם לא לחכות להסכם</span></div>
@@ -1108,15 +1110,25 @@ function popen(row){var i=row?(PART.items||[]).filter(function(x){return String(
  $('pdNew').hidden=!!i;$('pdNa').hidden=!i;var pa=i?pact(i):null;$('pdPk').hidden=!pa;if(pa)$('pdPk').textContent=pa.dlg;$('pdEarlyW').hidden=!(i&&!i.signed&&pa&&(pa.k==='open'||pa.k==='sign'));$('pdT').textContent=i?(i.v[2]||'ללא שם'):'מתעניין חדש';
  if(i){var v=i.v,ph=String(v[4]).replace(/\D/g,''),wa=ph?'972'+ph.replace(/^0/,''):'';$('pdSub').textContent=[v[3],v[5]].filter(Boolean).join(' · ');
   $('pdInfo').innerHTML='<p>'+(ph?'<a href="tel:'+esc(ph)+'" dir="ltr">'+esc(v[4])+'</a> · <a href="https://wa.me/'+wa+'" target="_blank" rel="noopener">וואטסאפ</a>':'')+(v[6]?' · '+esc(v[6]):'')+'</p><p class="pm">נכנס: '+esc(v[0])+(v[8]?' · מקור: '+esc(v[8]):'')+(i.refs?' · הפנה '+i.refs+' לידים':'')+(v[12]?' · עודכן: '+esc(v[12]):'')+'</p>'+(v[7]?'<p>מהטופס: '+esc(v[7])+'</p>':'');
-  $('pdSt').value=v[1]||'חדש';$('pdOwner').value=v[11]||'';$('pdDue').value=/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'';$('pdTalk').value=v[9]||'';}
+  $('pdSt').value=v[1]||'חדש';$('pdME').value=v[6]||'';$('pdMD').value='';$('pdMT').value='';PMF=false;$('pdOwner').value=v[11]||'';$('pdDue').value=/^\d{4}-\d{2}-\d{2}$/.test(v[10])?v[10]:'';$('pdTalk').value=v[9]||'';}
  else{$('pdSub').textContent='פנייה שהגיעה בטלפון, בוואטסאפ או בפייסבוק';$('pdInfo').innerHTML='';['pdName','pdPhone','pdCity','pdTalk','pdDue'].forEach(function(k){$(k).value='';});$('pdSt').value='חדש';$('pdOwner').value=DATA&&DATA.me&&(PART.owners||[]).indexOf(DATA.me)>=0?DATA.me:'';}
- $('pd').showModal();}
+ pmeetShow();$('pd').showModal();}
+/* רואי 15.12: נקבעה פגישה עם גואל - תאריך ושעה, וזימון זום ביומן לשותף ולמשרד */
+var PMST='נקבעה פגישה עם גואל',PMF=false;
+function pmeetShow(){$('pdMeet').hidden=!(PROW&&$('pdSt').value===PMST);}
+function pmeet(){if(!PROW)return;var d=$('pdMD').value,t=$('pdMT').value,em=$('pdME').value.trim(),w=$('pdWarn');w.textContent='';
+ if(!d||!t){w.textContent='צריך לבחור תאריך ושעה.';return;}var st=new Date(d+'T'+t);if(isNaN(st)||st<new Date()){w.textContent='המועד כבר עבר.';return;}
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){w.textContent='צריך מייל תקין של השותף, לשם נשלח הזימון.';return;}
+ var b=$('pdMB');btnLoad(b,true,'קובע...');call({action:'pmeet',row:PROW.row,name:PROW.v[2],start:st.toISOString(),mins:Number($('pdMM').value),email:em,force:PMF}).then(function(r){btnLoad(b,false);
+  if(r.ok){PMF=false;$('pd').close();toast('נקבע זום ל-'+r.when+'. הזימון נשלח','ok');ploadList();return;}
+  if(r.error==='busy'){PMF=true;w.textContent='ביומן כבר יש באותה שעה: '+(r['with']||'פגישה')+'. לחיצה נוספת תקבע בכל זאת.';return;}
+  w.textContent=r.error==='changed'?'מישהו אחר שינה את השורה. סוגרים ופותחים שוב.':(r.error==='email'?'המייל לא תקין.':(r.error==='time'?'המועד כבר עבר.':'הקביעה נכשלה. אפשר לנסות שוב.'));}).catch(function(){btnLoad(b,false);w.textContent='אין חיבור לשרת.';});}
 function psave(){var b=$('pdSave'),p;if(PROW){p={action:'psave',row:PROW.row,name:PROW.v[2]};}else{var ph=$('pdPhone').value.replace(/\D/g,'');if(!$('pdName').value.trim()||ph.length<9){$('pdWarn').textContent='צריך שם וטלפון תקין.';return;}p={action:'padd',name:$('pdName').value,role:$('pdRole').value,phone:$('pdPhone').value,city:$('pdCity').value,src:$('pdSrc').value};}
  p.status=$('pdSt').value;p.owner=$('pdOwner').value;p.due=$('pdDue').value;p.talk=$('pdTalk').value;
  btnLoad(b,true,'שומר...');call(p).then(function(r){btnLoad(b,false);if(r.ok){$('pd').close();toast('נשמר');ploadList();}else $('pdWarn').textContent=r.error==='changed'?'מישהו אחר שינה את השורה. סוגרים ופותחים שוב.':(r.error==='phone'?'הטלפון לא תקין.':'השמירה נכשלה. אפשר לנסות שוב.');}).catch(function(){btnLoad(b,false);$('pdWarn').textContent='אין חיבור לשרת.';});}
 document.querySelectorAll('.mode button').forEach(function(b){b.addEventListener('click',function(){setMode(b.dataset.mode);});});
 $('pCards').addEventListener('click',function(e){var pk=e.target.closest('[data-ppk]');if(pk){e.preventDefault();ppack(pk.dataset.ppk);return;}var nb=e.target.closest('[data-pna]');if(nb){e.preventDefault();var n=new Date(),t=('0'+n.getDate()).slice(-2)+'.'+('0'+(n.getMonth()+1)).slice(-2)+' '+('0'+n.getHours()).slice(-2)+':'+('0'+n.getMinutes()).slice(-2);pquick(nb.dataset.pna,'אין מענה',t+' לא ענה');return;}if(e.target.closest('select,a,.pqa'))return;var c=e.target.closest('[data-prow]');if(c)popen(c.dataset.prow);});
-$('pCards').addEventListener('change',function(e){var s=e.target.closest('[data-psr]');if(s)pquick(s.dataset.psr,s.value);});
+$('pCards').addEventListener('change',function(e){var s=e.target.closest('[data-psr]');if(!s)return;if(s.value===PMST){var r=s.dataset.psr;prender();popen(r);$('pdSt').value=PMST;pmeetShow();$('pdMD').focus();return;}pquick(s.dataset.psr,s.value);});
 $('pCards').addEventListener('keydown',function(e){if((e.key==='Enter'||e.key===' ')&&e.target.matches('.pcard')){e.preventDefault();popen(e.target.dataset.prow);}});
 $('pStats').addEventListener('click',function(e){var b=e.target.closest('.stat');if(!b)return;PFS=b.dataset.s;$('pfSt').value='';prender();});
 $('pRoles').addEventListener('click',function(e){var b=e.target.closest('[data-r]');if(!b)return;$('pfRole').value=b.dataset.r;prender();});
@@ -1124,6 +1136,8 @@ $('pRoles').addEventListener('click',function(e){var b=e.target.closest('[data-r
 $('paOpen').addEventListener('click',function(){popen(null);});
 $('pdClose').addEventListener('click',function(){$('pd').close();});
 $('pdSave').addEventListener('click',psave);
+$('pdSt').addEventListener('change',function(){pmeetShow();if(!$('pdMeet').hidden)$('pdMD').focus();});
+$('pdMB').addEventListener('click',pmeet);
 $('pdPk').addEventListener('click',function(){if(PROW)ppack(PROW.row,true);});
 $('pdEarly').addEventListener('click',function(){if(PROW)ppack(PROW.row,true,true);});
 $('pkClose').addEventListener('click',function(){$('pk').close();});
