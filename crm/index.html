@@ -202,9 +202,11 @@ td .nabg{display:block;margin:4px auto 0;width:max-content}
 .qa .nab{flex:1;min-height:40px;border-radius:10px;border:1px solid #E2C9A0;background:#FBF3E6;color:#8A5A1E;font:inherit;font-weight:600;font-size:14px;cursor:pointer}
 .qa .nab.loading{opacity:.7}
 /* רואי 24.12: תשובות השאלון כשיחה */
-.qch{margin:4px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--cream);overflow:hidden}.qch summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--gold-dk)}.qch[open] summary{border-bottom:1px solid var(--line)}
+.qch{scroll-margin-top:110px;margin:4px 0 16px;border:1px solid var(--line);border-radius:12px;background:var(--cream);overflow:hidden}.qch summary{cursor:pointer;padding:12px 14px;font-weight:600;color:var(--gold-dk)}.qch[open] summary{border-bottom:1px solid var(--line)}
 .qch ol{list-style:none;margin:0;padding:12px 14px;display:flex;flex-direction:column;gap:5px}.qch li{max-width:88%;padding:8px 13px;border-radius:14px;font-size:15px;line-height:1.5;overflow-wrap:anywhere}.qch .q{align-self:flex-start;background:var(--white);border:1px solid var(--line);color:var(--ink2);border-start-start-radius:4px}.qch .a{align-self:flex-end;background:var(--gold-dk);color:#fff;font-weight:600;border-start-end-radius:4px;margin-bottom:9px}
 details.info summary{font-weight:600;font-size:15px}
+.qbtn{font:inherit;font-size:13px;font-weight:700;color:#fff;background:var(--gold-dk);border:0;border-radius:999px;padding:6px 12px;min-height:32px;cursor:pointer;white-space:nowrap;margin-inline-start:8px}td .qbtn{margin:2px 0 6px;display:block}.lc .qbtn{min-height:40px;margin-top:6px}
+#verBar{position:fixed;inset-inline:0;bottom:0;z-index:50;background:var(--ink);color:#fff;padding:12px 16px;display:flex;gap:14px;align-items:center;justify-content:center;font-size:15px}#verBar[hidden]{display:none}#verBar button{font:inherit;font-weight:700;background:#fff;color:var(--ink);border:0;border-radius:8px;padding:8px 14px;cursor:pointer}
 /* call notes on cards and rows */
 .tk{display:flex;flex-direction:column;gap:3px;font-size:14px;line-height:1.5;color:var(--ink);min-width:180px;max-width:320px}
 .tk .nx{font-weight:600;color:var(--ink)}
@@ -709,15 +711,20 @@ function qaCall(x){var m=(x.reason||'').match(/נוח לדבר ([^·]+)/);return
 function qaList(x){var P=pairs(x.notes).filter(function(p){return p[0]!=='סיפור';}),age=pv(x.notes,'גיל הילדים'),o=P.map(function(p){var q=QQ[p[0]]||p[0];
   if(p[0]==='השגרה')q=age==='קטנים'?'ואיך נראה אצלכם הערב, כשמשכיבים לישון?':age==='צעירים, אחרי תיכון'?'ואיך זה מסתדר, כשהם כבר מבוגרים ועדיין בבית?':'ואיך נראה אצלכם יום לימודים רגיל?';
   if(p[0]==='למה עכשיו')q=age?'אז למה דווקא עכשיו?':'ומה גורם לכם לחשוב על זה כבר עכשיו?';return [q,p[1]];}),g=pv(x.property,'גג קיים');
-  if(g)o.push(['איזה גג יש לכם?',g]);if(x.when)o.push(['מתי הייתם רוצים להתחיל?',x.when]);return o;}
-function qaBrief(x){var r=x.reason||'',R=[['למי הדירה',pv(x.notes,'למי המפתח')],['מי בבית',pv(x.notes,'מי בבית')],['למי חסר מקום',pv(x.notes,'למי חסר מקום')],['סוג הגג',pv(x.property,'גג קיים')],['מתי מתחילים',x.when],['מה מעכב',pv(x.notes,'חשש')],['סימנו שמעניין',pv(r,'מעניין').replace(/^לא סומן$/,'')],['נוח לדבר',qaCall(x)],['חשוב להם',pv(r,'חשוב לו')],['כתובת',pv(r,'כתובת')],['אזור',x.region],['שותף',x.partner],['רלוונטיות',r.split(' · ')[0].replace(/^רלוונטיות /,'')]];
+  if(g)o.push(['איזה גג יש לכם?',g]);if(x.when)o.push(['מתי הייתם רוצים להתחיל?',x.when]);if(qaCall(x))o.push(['מתי נוח לדבר?',qaCall(x)]);var hs=pv(x.reason,'חשוב לו');if(hs)o.push(['מה חשוב לכם שנדע?',hs]);return o;}
+function qaBrief(x){var r=x.reason||'',R=[['למי הדירה',pv(x.notes,'למי המפתח')],['מי בבית',pv(x.notes,'מי בבית')],['למי חסר מקום',pv(x.notes,'למי חסר מקום')],['סוג הגג',pv(x.property,'גג קיים')],['מתי מתחילים',x.when],['מה מעכב',pv(x.notes,'חשש')],['כיוון מתאים',pv(r,'מעניין').replace(/^לא סומן$/,'')],['נוח לדבר',qaCall(x)],['חשוב להם',pv(r,'חשוב לו')],['כתובת',pv(r,'כתובת')],['אזור',x.region],['שותף',x.partner],['רלוונטיות',r.split(' · ')[0].replace(/^רלוונטיות /,'')]];
   return R.filter(function(p){return p[1];}).map(function(p){return '<dt>'+p[0]+'</dt><dd>'+esc(p[1])+'</dd>';}).join('');}
 function qaShort(x){if(!isQa(x))return '';var c=qaCall(x);return [pv(x.notes,'למי המפתח'),pv(x.notes,'חשש')?'מעכב: '+pv(x.notes,'חשש'):'',c?'נוח לדבר '+c:''].filter(Boolean).join(' · ');}
 function qaHtml(x){if(!isQa(x))return '';var L=qaList(x);return '<details class="qch"'+(x.status==='חדש'?' open':'')+'><summary>השיחה המלאה בשאלון ('+L.length+' תשובות)</summary><ol>'+L.map(function(p){return '<li class="q">'+esc(p[0])+'</li><li class="a">'+esc(p[1])+'</li>';}).join('')+'</ol></details>';}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qa]');if(!b)return;e.preventDefault();e.stopPropagation();openLead(b.dataset.qa);setTimeout(function(){var d=document.querySelector('#dQa .qch');if(d){d.open=true;d.scrollIntoView({block:'start'});}},60);},true);
+/* גרסה: כשעולה עדכון, מי שהדף פתוח אצלו מקבל הודעה לרענן */
+var VER='2412-2';
+function verCheck(){if(document.hidden||!/^http/.test(location.protocol))return;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var VER='([\w-]+)'/);if(m&&m[1]!==VER){$('verBar').hidden=false;$('verGo').onclick=function(){location.replace(location.pathname+'?v='+m[1]);};}}).catch(function(){});}
+setInterval(verCheck,600000);document.addEventListener('click',function(e){if(e.target&&e.target.id==='refresh')verCheck();});
 function talkHtml(x){var o='';if(x.next)o+='<span class="nx">צעד הבא: '+esc(x.next)+'</span>';if(x.talk)o+='<span class="tt" title="'+esc(x.talk)+'">'+esc(x.talk)+'</span>';if(!o&&qaShort(x))o='<span class="tt" title="'+esc(qaShort(x))+'">'+esc(qaShort(x))+'</span>';return o||'<span class="none">—</span>';}
 var NA_MAX=10;
 function kind(x){var p=(x.plan||'')+' '+(x.property||'');if(/גג/.test(x.plan||''))return 'gag';if(/מתקדמת|בית|בני|קומה|תוספת|וילה/.test(p))return 'bnia';return '';}
-function kindTag(x){var k=kind(x);return (k==='gag'?'<span class="kt gag">עליית גג</span>':k==='bnia'?'<span class="kt bnia">בנייה</span>':'')+qfTag(x);}
+function kindTag(x){var k=kind(x);return (k==='gag'?'<span class="kt gag">עליית גג</span>':k==='bnia'?'<span class="kt bnia">בנייה</span>':'')+qfTag(x)+(isQa(x)?'<button type="button" class="qbtn" data-qa="'+x.row+'">לקרוא את השיחה</button>':'');}
 // שאלון: מילא הכל או לא (רק ללידים שהגיעו מהשאלון באתר)
 function qfMiss(x){var s=x.src||'';if(!x.id||/^(פייסבוק|אינסטגרם|ידני)/.test(s))return null;var p=x.property||'',need;if(isQa(x))return [];
   if(x.plan==='עליית גג')need=[['גג קיים','סוג גג'],['ייעוד','ייעוד']].concat(/מפלסים/.test(p)?[]:[['תקרה','סוג תקרה']],[['שטח','שטח']]);else if(x.plan==='בנייה מתקדמת')need=[['מיקום','מיקום'],['היתר','היתר'],['שטח','שטח']];else return null;
@@ -1178,5 +1185,6 @@ try{if(localStorage.getItem('pc_mode')==='part')setTimeout(function(){if(!$('app
 })();
 
 </script>
+<div id="verBar" hidden role="status"><span>יש גרסה חדשה של המערכת</span><button type="button" id="verGo">לרענן עכשיו</button></div>
 </body>
 </html>
