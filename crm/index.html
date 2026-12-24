@@ -458,6 +458,61 @@ td a:not([class]),.ev .a a{color:var(--gold-dk)}
   .acts .btn{flex:1 1 40%}
   #toast{bottom:calc(84px + env(safe-area-inset-bottom))}
 }
+/* ===== 24.12 ב: צפוף ונקי יותר, ושיחה בבועות (רואי) ===== */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+.ptop h1{font-size:27px}
+.chat{list-style:none;margin:8px 0 4px;padding:14px 12px;background:#F6EFE2;border-radius:14px;display:flex;flex-direction:column}
+.chat li{max-width:84%;padding:8px 12px;font-size:15px;line-height:1.42;overflow-wrap:anywhere;border-radius:14px}
+.chat .cq{align-self:flex-start;background:#fff;color:#5A4E40;border-start-start-radius:4px;box-shadow:0 1px 1px rgba(74,63,51,.07)}
+.chat .ca{align-self:flex-end;background:#8E6C38;color:#fff;font-weight:600;border-end-end-radius:4px;margin:4px 0 12px}
+.chat .ca:last-child{margin-bottom:0}
+.chat .who{align-self:flex-start;background:none;padding:0 4px 4px;font-size:12.5px;color:var(--ink2);max-width:none}.chat .who.me{align-self:flex-end;padding:0 4px 3px;margin-top:4px}.chat .who.me+.ca{margin-top:0}
+.pkb{border-top:1px solid #F0E8DA;margin-top:14px}
+.pkh h2{font-size:21px}.pkk b{font-size:15.5px}
+.mlog{display:none!important}
+@media (max-width:820px){
+  body{font-size:14.5px;line-height:1.45}
+  .side{padding:calc(5px + env(safe-area-inset-top)) 12px 5px}.side>img{width:62px;height:34px}
+  #logout{display:none}.side .tabs .mlog{display:flex!important}
+  .sfoot .me{font-size:12.5px;font-weight:500;color:var(--ink2)}
+  .sfoot .btn{min-height:34px;height:34px;padding:0 11px;font-size:13px;border-radius:9px;font-weight:500}
+  #app:not([hidden]){padding-bottom:calc(58px + env(safe-area-inset-bottom))}
+  .main{padding:12px 12px 18px}
+  .ptop{margin-bottom:10px}.ptop h1{font-size:19px}.ptop .btn{min-height:36px;padding:0 13px;font-size:13.5px;border-radius:9px}
+  .stats,#pStats{gap:6px;margin:0 -12px 10px;padding:0 12px 1px}
+  .stat{min-height:34px;height:34px;padding:0 11px;gap:5px;border-radius:999px}.stat span,.stat span.split{font-size:13px;line-height:1}.stat b,.stat[data-s] b{font-size:13px;line-height:1}
+  .filters,.filters:not(.open){gap:7px;margin-bottom:10px}.filters input,.filters select,.filters .fbtn,#tab-part .pfil>*{min-height:40px;height:40px;border-radius:10px}.filters .fbtn{font-size:13.5px;font-weight:500;padding:0 12px}.filters input::placeholder{font-size:14px}.filters select{font-size:14px!important;padding:0 8px}
+  #count,#pCount{display:none}
+  .cards{gap:8px}
+  .lc{padding:12px;gap:2px;border-radius:13px}.lc .top b{font-size:16px;line-height:1.35}.lc .m{font-size:13px;line-height:1.45}.lc .know{font-size:14px;line-height:1.42;margin-top:3px;-webkit-line-clamp:2}
+  .lc .bd{gap:5px 7px;margin-top:7px}.lc .bd .own{font-size:13px}.lc .bd .qbtn{font-size:13px;padding:3px 0}
+  .kt,td .kt.ug,.lc .kt.ug,.bc .kt.ug,.why,.due,.nabg{font-size:12px;padding:2px 8px;border-radius:6px}
+  select.st{min-height:30px;height:30px;font-size:12.5px;min-width:0;padding:0 10px 0 26px;border-radius:8px}
+  .qa{gap:6px;margin-top:9px}.qa a,.qa .nab{min-height:38px;font-size:14px;border-radius:9px}
+  .side .tabs,.side .tabs.open{padding:2px 6px calc(3px + env(safe-area-inset-bottom))}
+  .side .tabs>button,.side .tabs .tmore{min-height:50px;font-size:11.5px;gap:1px;font-weight:500}.side .tabs>button svg{width:21px;height:21px}
+  .nb{top:1px;right:calc(50% + 7px);font-size:10px;line-height:15px;padding:0 4px;background:#8E6C38;color:#fff;border-color:#fff}
+  .side .xts button{min-height:44px!important;font-size:14.5px!important}
+  #pk2{height:86vh;height:86dvh;max-height:none;border-radius:18px 18px 0 0}
+  .pkh{padding:13px 14px 9px}.pkh h2{font-size:18px;margin:0}.pkh p{font-size:13px;line-height:1.45}.pkx{width:36px;height:36px;border-radius:50%;border-color:#EBE1D0}.pkx svg{width:14px;height:14px}
+  .pkk{margin:0 14px;padding:9px 12px;border-radius:10px}.pkk span{font-size:12.5px}.pkk b{font-size:14px;line-height:1.4}
+  .pkb{padding:10px 14px;margin-top:10px}.pkb h3{font-size:14.5px}.pkn{font-size:14px;margin-bottom:10px}
+  .pka{padding:9px 12px 0;gap:7px}.pka .btn{min-height:42px;font-size:14.5px;border-radius:10px}
+  .pkf{padding:0 12px calc(4px + env(safe-area-inset-bottom))}.pkf .btn{min-height:40px;font-size:13.5px}
+  .chat{padding:11px 9px;margin:6px 0 2px}.chat li{font-size:14px;padding:7px 11px;line-height:1.4}.chat .ca{margin-bottom:10px}
+  .qal li{padding:7px 0!important}.qal span{font-size:13px}.qal b{font-size:14.5px}
+  .dh{padding:calc(10px + env(safe-area-inset-top)) 14px 6px}.dh h2{font-size:18px}.dh .sub{font-size:13px}
+  .pseg button{min-height:42px;font-size:14px}
+  #dInfo{padding:8px 14px 10px}#dInfo summary{font-size:15px;padding:3px 0}#dInfo .kv{font-size:14px;grid-template-columns:92px 1fr;gap:5px 10px}
+  .qch{padding:12px 12px 10px}.qch h3{font-size:15px}
+  #dlg[data-p="1"] .acts .btn,#dlg[data-p="2"] .acts .btn{min-height:42px;font-size:14px}
+  .btn{min-height:42px;font-size:14.5px}
+  .ed label{font-size:13.5px;margin:9px 0 3px}.ed select,.ed input,.ed textarea{min-height:42px;padding:6px 11px}
+  .qres button{font-size:13.5px;padding:6px 10px}
+  .pcard{padding:12px}.pcard h3{font-size:16px}.pcard .pqa a,.pcard .pqa button{min-height:38px;font-size:13.5px}
+  .calbar{gap:6px}.calbar .btn{flex:1 1 auto;min-height:36px;padding:0 8px;font-size:13px;white-space:nowrap}.calbar .sp{display:none}.calbar .wk{font-size:15px}.day{padding:9px 11px;gap:5px}
+  .ucard{padding:14px}.ucard h2{font-size:16px}.ucard p{font-size:13.5px}.urow b{font-size:14.5px}.urow .btn{min-height:36px;font-size:13px}
+}
 @media print{.side,.ptop .btn,#pk2,#pkbg{display:none!important}#app:not([hidden]){display:block}}
 </style>
 </head>
@@ -493,6 +548,7 @@ td a:not([class]),.ev .a a{color:var(--gold-dk)}
 <button type="button" aria-selected="false" data-tab="month" class="xt">סיכום חודשי</button>
 <button type="button" aria-selected="false" data-tab="log" class="xt">יומן פעולות</button>
 <button type="button" aria-selected="false" data-tab="users" class="xt" id="navU" hidden>משתמשים</button>
+<button type="button" class="xt mlog" id="mLogout">יציאה</button>
 </div>
 </nav>
 <div class="sfoot"><span class="me" id="me"></span><span class="upd" id="upd"></span><div class="sb2"><button class="btn ghost" id="refresh" type="button">רענון</button><button class="btn ghost" id="logout" type="button">יציאה</button></div></div>
@@ -808,7 +864,7 @@ function filtered(){
     if(k==='status'){va=DATA.statuses.indexOf(a.status);vb=DATA.statuses.indexOf(b.status);}
     if(k==='level'){var o={'גבוהה':0,'בינונית':1,'לבדיקה':2,'נמוכה':3,'':4};va=o[a.level];vb=o[b.level];}
     if(st==='חדש'){/* רואי 14.12: חדשים תמיד מעל פולואפ */var na=a.status==='חדש',nb=b.status==='חדש';if(na!==nb)return na?-1:1;}
-    if(st==='__todo'&&!SORT.user){var ta=todoWhy(a)[0],tb=todoWhy(b)[0];if(ta!==tb)return ta-tb;}
+    if(st==='__todo'&&!SORT.user){var ta=todoWhy(a)[0],tb=todoWhy(b)[0];ta=ta===2?-1:ta;tb=tb===2?-1:tb;if(ta!==tb)return ta-tb;}
     if((st==='__todo'||st==='חדש')&&!SORT.user&&a.status==='חדש'&&b.status==='חדש'&&urgRank(a)!==urgRank(b))return urgRank(a)-urgRank(b);
     if(SORT.k==='date'){var da=remState(a)==='due',db=remState(b)==='due';if(da!==db)return da?-1:1;}
     return (va>vb?1:va<vb?-1:0)*SORT.dir;
@@ -824,7 +880,7 @@ function render(){
   document.querySelectorAll('th[data-k]').forEach(function(th){var a=th.querySelector('.ar');if(a)a.textContent=th.dataset.k===SORT.k?(SORT.dir>0?'▲':'▼'):'';});
   if(!f.length){var em=FILTER_STAT==='__todo'&&!$('fStatus').value?'אין כרגע מה לעשות. כל הלידים מטופלים.':'אין לידים שמתאימים לסינון.';$('rows').innerHTML='<tr><td colspan="7" class="empty">'+em+'</td></tr>';$('cards').innerHTML='<div class="empty">'+em+'</div>';return;}
   var opt=function(x){return '<select class="st '+(STCLS[x.status]||'')+'" data-row="'+x.row+'" aria-label="סטטוס של '+esc(x.name)+'">'+stOpts(x.status).map(function(o){return '<option'+(o===x.status?' selected':'')+'>'+esc(o)+'</option>';}).join('')+'</select>';},
-    part=function(x){var m=qfMiss(x);return m&&m.length?qfTag(x):'';},why2=function(x){var w=todoWhy(x);return w&&w[0]<2?'':whyTag(x);},chat=function(x){return isQa(x)?'<button type="button" class="qbtn" data-qa="'+x.row+'">לקרוא את השיחה</button>':'';};
+    part=function(x){var m=qfMiss(x);return m&&m.length?qfTag(x):'';},why2=function(x){var w=todoWhy(x);return w&&(w[0]<2||(w[0]===2&&(x.phone||'').replace(/\D/g,'').length>=9))?'':whyTag(x);},chat=function(x){return isQa(x)?'<button type="button" class="qbtn" data-qa="'+x.row+'">לקרוא את השיחה</button>':'';};
   $('rows').innerHTML=f.map(function(x){var tel=(x.phone||'').replace(/\D/g,'');return '<tr data-row="'+x.row+'"><td><button type="button" class="rowopen" data-pk="'+x.row+'"><b>'+esc(x.name||'ללא שם')+'</b><span>'+esc([x.city,x.plan].filter(Boolean).join(', '))+'</span>'+(x.phone?'<span dir="ltr" style="text-align:right">'+esc(x.phone)+'</span>':'')+'</button></td><td>'+(urgTag(x)||'<span class="sm">לא נשאלו</span>')+'</td><td>'+why2(x)+'<div class="tk">'+talkHtml(x)+'</div>'+part(x)+chat(x)+'</td><td><div>'+esc(fmtRel(x.date))+'</div><div class="sm" title="'+esc(x.srcLabel)+'">'+esc(srcShort(x))+'</div></td><td class="own'+(x.owner?'':' none')+'">'+esc(x.owner||'ללא')+'</td><td>'+opt(x)+naBadge(x)+liveTag(x)+remBadge(x)+meetBadge(x)+'</td><td><div class="ract">'+(tel?'<a class="c" href="tel:'+tel+'" aria-label="חיוג אל '+esc(x.name)+'">'+ICO.tel+'</a><a class="w" target="_blank" rel="noopener" href="'+waLink(x)+'" aria-label="וואטסאפ אל '+esc(x.name)+'">'+ICO.wa+'</a>':'<span class="sm">אין טלפון</span>')+'</div></td></tr>';}).join('');
   $('cards').innerHTML=f.map(function(x){var t=(x.phone||'').replace(/\D/g,''),k=x.next?'צעד הבא: '+x.next:(x.talk||qaShort(x)),bd=chat(x)+why2(x)+part(x)+naBadge(x)+liveTag(x)+remBadge(x)+meetBadge(x);return '<div class="lc" tabindex="0" data-row="'+x.row+'"><div class="top"><b>'+esc(x.name||'ללא שם')+'</b>'+urgTag(x)+'</div><div class="m">'+esc([[x.city,x.plan].filter(Boolean).join(', '),fmtRel(x.date),srcShort(x)].filter(Boolean).join(' · '))+'</div>'+(k?'<div class="know">'+esc(k)+'</div>':'')+'<div class="bd">'+opt(x)+'<span class="own'+(x.owner?'':' none')+'">'+esc(x.owner||'ללא אחראי')+'</span>'+bd+'</div>'+(t?'<div class="qa"><a href="tel:'+t+'">חיוג</a><a class="wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>'+(x.arch?'':'<button type="button" class="nab" data-na="'+x.row+'">לא ענה</button>')+'</div>':'')+'</div>';}).join('');
   var nt=it.filter(todoWhy).length;$('nbL').textContent=nt||'';titleSet();if(PKR&&!$('pk2').hidden)peekFill();
@@ -843,7 +899,7 @@ function openLead(row){
   $('dSub').textContent=[x.date?'נכנס: '+fmtIn(x.date):'',x.srcLabel].filter(Boolean).join(' · ');
   var tel=(x.phone||'').replace(/\D/g,'');
   $('dActs').innerHTML=(tel?'<a class="btn main3" href="tel:'+tel+'">חיוג '+esc(x.phone)+'</a><a class="btn wa main3" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>':'<span class="note" style="margin:0">אין טלפון. לפנות דרך פייסבוק או אינסטגרם.</span>');
-  $('dActs').insertAdjacentHTML('beforeend',waButtons(x)+(futureMeet(x.row)?'<button class="btn ghost" type="button" id="dMove">שינוי מועד הפגישה</button>':'<button class="btn ghost" type="button" id="dBook">קביעת פגישה</button>')+(tel&&!x.arch?'<button class="btn ghost main3" type="button" id="dNa">לא ענה +1 ('+(Number(x.noans)||0)+'/'+NA_MAX+')</button>':'')+'<button class="btn ghost" type="button" id="dArch">'+(x.arch?'החזרה מהארכיון':'העברה לארכיון')+'</button>');
+  $('dActs').insertAdjacentHTML('beforeend',waButtons(x)+(futureMeet(x.row)?'<button class="btn ghost" type="button" id="dMove">שינוי מועד הפגישה</button>':'<button class="btn ghost" type="button" id="dBook">קביעת פגישה</button>')+(tel&&!x.arch?'<button class="btn ghost main3" type="button" id="dNa">לא ענה'+(Number(x.noans)?' ('+Number(x.noans)+')':'')+'</button>':'')+'<button class="btn ghost" type="button" id="dArch">'+(x.arch?'החזרה מהארכיון':'העברה לארכיון')+'</button>');
   var qm=qfMiss(x);
   $('dKv').innerHTML=(qm&&qm.length?'<dt>שאלון</dt><dd style="color:#8A4B08;font-weight:600">לא השלים. לשאול בשיחה: '+esc(qm.join(', '))+'</dd>':'')+'<dt>יישוב</dt><dd>'+esc(x.city||'לא צוין')+'</dd>'+(isQa(x)?qaBrief(x):Object.keys(LABELS).filter(function(k){return x[k]&&k!=='src';}).map(function(k){return '<dt>'+LABELS[k]+'</dt><dd>'+(k==='property'&&pairs(x[k]).length>1?String(x[k]).split(' · ').map(esc).join('<br>'):esc(x[k]))+'</dd>';}).join(''));$('dQa').innerHTML=qaHtml(x);
   fillEst(x.status);$('eOwner').value=x.owner||'';$('eClose').value=x.close||'';$('eReward').value=x.reward||'';$('eFirst').value=x.firstpay||'';$('ePaid1').value=x.paid1||'';$('ePaid2').value=x.paid2||'';$('eDealMsg').textContent='';$('dPartnerLbl').textContent=x.partner?((DATA.canPay?' ותגמול לשותף: ':' דרך שותף: ')+x.partner):'';document.querySelectorAll('#dDeal .pp').forEach(function(e){e.hidden=!x.partner||!DATA.canPay;});$('eLast').textContent=x.lastby?('עודכן לאחרונה: '+x.lastby):'';$('eNext').value=x.next;$('eEmail').value=x.email||'';$('eCity').value=x.city||'';$('eNoans').value=Number(x.noans)||0;$('eRemind').value=(x.remind||'').replace(/^'/,'').slice(0,16);$('eTags').value=x.tags||'';syncChips();$('eNotes').value=x.talk;$('eMsg').textContent='';showRem(!!$('eRemind').value);showNext(!!$('eNext').value);$('dInfo').open=true;$('dDealW').open=!!(x.close||x.status==='נסגר');
@@ -912,13 +968,15 @@ function qaBrief(x){var r=x.reason||'',R=[['למי הדירה',pv(x.notes,'למ�
   return R.filter(function(p){return p[1];}).map(function(p){return '<dt>'+p[0]+'</dt><dd>'+esc(p[1])+'</dd>';}).join('');}
 function qaShort(x){if(!isQa(x))return '';var c=qaCall(x);return [pv(x.notes,'למי המפתח'),pv(x.notes,'חשש')?'מעכב: '+pv(x.notes,'חשש'):'',c?'נוח לדבר '+c:''].filter(Boolean).join(' · ');}
 function qaItems(L){return '<ol class="qal">'+L.map(function(p){return '<li><span>'+esc(p[0])+'</span><b>'+esc(p[1])+'</b></li>';}).join('')+'</ol>';}
-function qaHtml(x){if(!isQa(x))return '';var L0=qaList(x);return '<div class="qch"><h3>השיחה בשאלון</h3>'+qaItems(L0)+'</div>';var L=qaList(x);return '<details class="qch"'+(x.status==='חדש'?' open':'')+'><summary>השיחה המלאה בשאלון ('+L.length+' תשובות)</summary><ol>'+L.map(function(p){return '<li class="q">'+esc(p[0])+'</li><li class="a">'+esc(p[1])+'</li>';}).join('')+'</ol></details>';}
+function qaHtml(x){if(!isQa(x))return '';var L0=qaList(x);return '<div class="qch"><h3>השיחה בשאלון</h3>'+chatHtml(x)+'</div>';var L=qaList(x);return '<details class="qch"'+(x.status==='חדש'?' open':'')+'><summary>השיחה המלאה בשאלון ('+L.length+' תשובות)</summary><ol>'+L.map(function(p){return '<li class="q">'+esc(p[0])+'</li><li class="a">'+esc(p[1])+'</li>';}).join('')+'</ol></details>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qa]');if(!b)return;e.preventDefault();e.stopPropagation();peek(b.dataset.qa);},true);
 /* גרסה: כשעולה עדכון, מי שהדף פתוח אצלו מקבל הודעה לרענן */
-var VER='2412-4';
+var VER='2412-5';
 function verCheck(){if(document.hidden||!/^http/.test(location.protocol))return;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var VER='([\w-]+)'/);if(m&&m[1]!==VER){$('verBar').hidden=false;$('verGo').onclick=function(){location.replace(location.pathname+'?v='+m[1]);};}}).catch(function(){});}
 setInterval(verCheck,600000);document.addEventListener('click',function(e){if(e.target&&e.target.id==='refresh')verCheck();});
 var ICO={tel:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg>',wa:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.900z"/></svg>',x:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>'};
+/* השיחה בבועות: השאלה מימין, התשובה של הלקוח משמאל */
+function chatHtml(x){return '<ol class="chat"><li class="who">השאלון</li>'+qaList(x).map(function(p,i){return '<li class="cq">'+esc(p[0])+'</li>'+(i?'':'<li class="who me">'+esc((x.name||'הלקוח').split(' ')[0])+'</li>')+'<li class="ca">'+esc(p[1])+'</li>';}).join('')+'</ol>';}
 /* רואי 24.12: כרטיס קצר לפני הכרטיס המלא, עם השיחה מהשאלון */
 var PKR=null,PKF=null;
 function leadBy(row){return DATA.items.filter(function(i){return String(i.row)===String(row);})[0];}
@@ -930,10 +988,10 @@ function peekFill(){var x=leadBy(PKR);if(!x){peekHide();return;}var tel=(x.phone
   $('pk2').innerHTML='<div class="pkh"><div><h2 id="pkName">'+esc(x.name||'ללא שם')+urgTag(x)+'</h2><p>'+esc([[x.city,x.plan].filter(Boolean).join(', '),fmtRel(x.date)].filter(Boolean).join(' · '))+'</p><p>'+esc(x.status)+' · '+(x.owner?'אחראי: '+esc(x.owner):'ללא אחראי')+' · '+esc(srcShort(x))+'</p></div><button type="button" class="pkx" id="pkClose2" aria-label="סגירה">'+ICO.x+'</button></div>'
   +'<div class="pka">'+(tel?'<a class="btn" href="tel:'+tel+'">חיוג</a><a class="btn wa" target="_blank" rel="noopener" href="'+waLink(x)+'">וואטסאפ</a>'+(x.arch?'':'<button type="button" class="btn ghost" id="pkNa">לא ענה</button>'):'<span class="sm" style="grid-column:1/-1">אין טלפון. לפנות דרך פייסבוק או אינסטגרם.</span>')+'</div>'
   +(know?'<div class="pkk"><span>מה חשוב לדעת</span><b>'+esc(know)+'</b></div>':'')
-  +'<div class="pkb" tabindex="0">'+(x.next?'<h3>צעד הבא</h3><p class="pkn">'+esc(x.next)+'</p>':'')+(x.talk?'<h3>הערות שיחה</h3><p class="pkn">'+esc(x.talk)+'</p>':'')+(L.length?'<h3>'+(qa?'השיחה בשאלון':'פרטי הליד')+'</h3>'+qaItems(L):'')+'</div>'
+  +'<div class="pkb" tabindex="0">'+(x.next?'<h3>צעד הבא</h3><p class="pkn">'+esc(x.next)+'</p>':'')+(x.talk?'<h3>הערות שיחה</h3><p class="pkn">'+esc(x.talk)+'</p>':'')+(L.length?'<h3>'+(qa?'השיחה בשאלון':'פרטי הליד')+'</h3>'+(qa?chatHtml(x):qaItems(L)):'')+'</div>'
   +'<div class="pkf"><button type="button" class="btn ghost" id="pkFull">לפתוח את הכרטיס המלא</button></div>';
   $('pkClose2').onclick=peekHide;$('pkFull').onclick=function(){var w=PKR;peekHide();openLead(w);};if($('pkNa'))$('pkNa').onclick=function(){noAnswer(x,this);};document.querySelector('#pk2 .pkb').scrollTop=sc;}
-$('pkbg').addEventListener('click',peekHide);
+$('pkbg').addEventListener('click',peekHide);$('mLogout').addEventListener('click',function(){$('logout').click();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!$('pk2').hidden&&!document.querySelector('dialog[open]')){e.preventDefault();peekHide();}});
 /* כותרת לכל מסך */
 var TABT={board:'לוח שלבים',cal:'יומן פגישות',sources:'מקורות ושותפים',pay:'תשלומי שותפים',month:'סיכום חודשי',log:'יומן פעולות',users:'משתמשים'},TAB='leads';
