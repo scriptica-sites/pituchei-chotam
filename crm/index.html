@@ -595,6 +595,13 @@ body.vt .tbl.leads,body.vt #grid{view-transition-name:vlist}body.vt #pane #pk2{v
 @keyframes pkin{from{opacity:0;transform:translateX(-46px)}}@keyframes pkout{to{opacity:0;transform:translateX(-46px)}}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 @media print{#pane,.vbar .vsw,.gcols{display:none!important}}
+/* 28.12: סטטוס "פגישה בוטלה" ותגית תזכורת מסודרת מתחת לסטטוס */
+.pill.s-canc,.st.s-canc,select.st.s-canc{background-color:#F6DDCB;color:#7A3A14}
+.due.rb,#rows td:last-child .due.rb,#rows td .due.rb,.bc .due.rb{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;max-width:150px;margin:7px 0 0;padding:5px 10px;border-radius:9px;line-height:1.35;white-space:nowrap;font-size:13px}
+.due.rb>span{display:block}.due.rb bdi{display:block;font-weight:600;font-size:12.5px;text-align:right}
+.due.rb .remx{flex:none;margin:0}
+.bc .due.rb{max-width:none}
+#rows td .due:not(.rb),#rows td .nabg{display:block!important;width:max-content!important;margin:7px 0 0!important;padding:4px 10px!important;border-radius:9px!important}
 </style>
 </head>
 <body>
@@ -865,7 +872,7 @@ var API='https://script.google.com/macros/s/AKfycbyNUXPd1BSIjdQEL42h5gQDsNkdEEv_
 var DEAL=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה']; // רואי 9.12: אחרי הפגישה ועד הסגירה, במקום אחד (נקבעה פגישה נשאר כפתור נפרד)
 var KEY='', DATA=null, SORT={k:'date',dir:-1}, FILTER_STAT='__todo', CUR=null;
 var COLS=['date','status','name','phone','city','region','plan','property','permit','budget','when','architect','notes','src','partner','reason','next','talk','id','owner','lastby','close','reward','firstpay','paid1','paid2','noans','arch','email','remind','tags'];
-var STCLS={'חדש':'s-new','פולואפ':'s-later','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
+var STCLS={'חדש':'s-new','פולואפ':'s-later','לבדיקה':'s-check','אין מענה':'s-noans','בטיפול':'s-work','מעקב עתידי':'s-later','נקבעה פגישה':'s-meet','פגישה בוטלה':'s-canc','היה בפגישה':'s-met','מפרט בהכנה':'s-met','מפרט נשלח':'s-met','ממתין להחלטה':'s-later','נקבעה פגישת סגירה':'s-meet','נסגר':'s-won','לא רלוונטי':'s-lost'};
 var LABELS={region:'אזור',plan:'מה מתכננים',property:'פרטי הנכס',permit:'היתר',budget:'תקציב',when:'מתי מתחילים',architect:'אדריכל',notes:'הערות הלקוח',src:'קוד מקור',partner:'שותף מפנה',reason:'רמת רלוונטיות'};
 function $(id){return document.getElementById(id);}
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
@@ -886,6 +893,7 @@ function waLink(x){var d=(x.phone||'').replace(/\D/g,'');if(d.indexOf('0')===0)d
   if(st==='אין מענה'&&na>=2)t=hi+'ניסינו כמה פעמים להשיג אותך לגבי הפנייה שלך'+what+'. אם זה עדיין רלוונטי, אפשר לכתוב '+(who==='פיתוחי חותם'?'לנו':'לי')+' כאן שעה נוחה ונחזור אליך. ואם כבר לא, נשמח לעדכון.';
   else if(st==='אין מענה')t=hi+'ניסינו להשיג אותך בטלפון לגבי הפנייה שלך'+what+' ולא הצלחנו לתפוס אותך. מתי יהיה לך נוח שנדבר כמה דקות?';
   else if(['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה'].indexOf(st)>=0)t=''; // רואי 6.12: אחרי פגישה עדן מטפלת, בלי הודעה מוכנה
+  else if(st==='פגישה בוטלה')t='שלום '+first+', כאן '+who+'. הפגישה שקבענו לא יצאה לפועל, ונשמח לקבוע מועד חדש. מתי נוח לך?';
   else if(st==='בטיפול'||st==='מעקב עתידי')t='שלום '+first+', כאן '+who+', בהמשך לשיחה שלנו'+(x.plan?' לגבי '+x.plan:'')+'. מתי יהיה לך נוח שנדבר שוב כמה דקות?';
   else t=hi+'קיבלנו את פנייתך'+what+'. מתי יהיה לך נוח לשוחח כמה דקות?';
   return 'https://wa.me/'+d+(t?'?text='+encodeURIComponent(t):'');}
@@ -935,7 +943,8 @@ function prep(){
 /* רואי 10.12: ברשימת הסטטוס רק הסטטוסים של השלב שהליד נמצא בו */
 function stOpts(cur){var E=['חדש','פולואפ','לבדיקה','אין מענה','בטיפול','מעקב עתידי'],D=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה','נקבעה פגישת סגירה'],a;
   if(!cur||E.indexOf(cur)>=0)a=['חדש','פולואפ','אין מענה','בטיפול','מעקב עתידי','נקבעה פגישה','לא רלוונטי'];
-  else if(cur==='נקבעה פגישה')a=['נקבעה פגישה','היה בפגישה','מפרט בהכנה','מפרט נשלח','פולואפ','לא רלוונטי'];
+  else if(cur==='פגישה בוטלה')a=['פגישה בוטלה','נקבעה פגישה','אין מענה','בטיפול','מעקב עתידי','לא רלוונטי'];
+  else if(cur==='נקבעה פגישה')a=['נקבעה פגישה','פגישה בוטלה','היה בפגישה','מפרט בהכנה','מפרט נשלח','פולואפ','לא רלוונטי'];
   else if(D.indexOf(cur)>=0)a=D.concat(['נסגר','מעקב עתידי','לא רלוונטי']);
   else if(cur==='נסגר')a=['נסגר','ממתין להחלטה','לא רלוונטי'];
   else if(cur==='לא רלוונטי')a=['לא רלוונטי','חדש','פולואפ','מעקב עתידי'];
@@ -1071,7 +1080,7 @@ function qaItems(L){return '<ol class="qal">'+L.map(function(p){return '<li><spa
 function qaHtml(x){if(!isQa(x))return '';var L0=qaList(x);return '<div class="qch"><h3>השיחה בשאלון</h3>'+chatHtml(x)+'</div>';var L=qaList(x);return '<details class="qch"'+(x.status==='חדש'?' open':'')+'><summary>השיחה המלאה בשאלון ('+L.length+' תשובות)</summary><ol>'+L.map(function(p){return '<li class="q">'+esc(p[0])+'</li><li class="a">'+esc(p[1])+'</li>';}).join('')+'</ol></details>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-qa]');if(!b)return;e.preventDefault();e.stopPropagation();peek(b.dataset.qa);},true);
 /* גרסה: כשעולה עדכון, מי שהדף פתוח אצלו מקבל הודעה לרענן */
-var VER='2812-2';
+var VER='2812-3';
 function verCheck(){if(document.hidden||!/^http/.test(location.protocol))return;fetch(location.pathname+'?c='+Date.now(),{cache:'no-store'}).then(function(r){return r.ok?r.text():'';}).then(function(t){var m=t.match(/var VER='([\w-]+)'/);if(m&&m[1]!==VER){$('verBar').hidden=false;$('verGo').onclick=function(){location.replace(location.pathname+'?v='+m[1]);};}}).catch(function(){});}
 setInterval(verCheck,600000);document.addEventListener('click',function(e){if(e.target&&e.target.id==='refresh')verCheck();});
 var ICO={up:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15l7-7 7 7"/></svg>',dn:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"><path d="M5 9l7 7 7-7"/></svg>',tel:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4.5-2 1.5a12 12 0 0 0 5.500 5.500l1.500-2 4.500 1.500v3a2 2 0 0 1-2.200 2A17 17 0 0 1 4.500 5.700a2 2 0 0 1 2-2.200z"/></svg>',wa:'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"><path d="M4 20l1.300-4A8 8 0 1 1 8.300 18.900z"/></svg>',x:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg>'};
@@ -1083,7 +1092,7 @@ function leadBy(row){return DATA.all.filter(function(i){return String(i.row)===S
 var PKD=false,GRP=null;
 /* ממתינים: כל מי שיש לו תאריך לחזור, או שהוא במעקב ועוד לא נבחר לו תאריך */
 function remD(x){return String(x.remind||'').replace(/^'/,'');}
-function waits(x){return !x.arch&&x.status!=='נסגר'&&x.status!=='לא רלוונטי'&&(!!remState(x)||x.status==='מעקב עתידי'||x.status==='פולואפ');}
+function waits(x){return !x.arch&&x.status!=='נסגר'&&x.status!=='לא רלוונטי'&&(!!remState(x)||x.status==='מעקב עתידי'||x.status==='פולואפ'||x.status==='פגישה בוטלה');}
 function waitG(x){var s=remState(x);if(!s)return [5,'בלי תאריך, צריך לבחור מתי לחזור'];if(s==='due')return [0,'הגיע הזמן לחזור'];if(s==='today')return [1,'היום'];var n=new Date(),d=(new Date(remD(x))-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5;return d<8?[2,'בשבוע הקרוב']:d<32?[3,'בחודש הקרוב']:[4,'אחר כך'];}
 var SNZ=[[1,'מחר'],[7,'שבוע'],[14,'שבועיים'],[30,'חודש']];
 function snDate(n){var d=new Date();d.setDate(d.getDate()+n);if(d.getDay()===5)d.setDate(d.getDate()+2);if(d.getDay()===6)d.setDate(d.getDate()+1);return ymd(d)+'T10:00';}
@@ -1206,7 +1215,7 @@ function waButtons(x){if(!(x.phone||'').replace(/\D/g,''))return '';var mi=meetI
   if(x.status==='היה בפגישה'||x.status==='נסגר')o+='<a class="wab" target="_blank" rel="noopener" href="'+waTo(x,waMsg(x,'thx',mi))+'">וואטסאפ: תודה על הפגישה</a>';
   return o;}
 function remState(x){var r=(x.remind||'').replace(/^'/,'');if(!r||x.arch||x.status==='נסגר'||x.status==='לא רלוונטי')return '';var d=new Date(r);if(isNaN(d))return '';return d<=new Date()?'due':(ymd(d)===today()?'today':'later');}
-function remBadge(x){var st=remState(x);if(!st)return '';var r=(x.remind||'').replace(/^'/,''),d=new Date(r),t=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+(d.getFullYear()!==new Date().getFullYear()?'.'+String(d.getFullYear()).slice(2):'')+' '+hm(d);var xb='<button type="button" class="remx" data-remx="'+x.row+'" title="בוצע, להסיר תזכורת" aria-label="בוצע, להסיר תזכורת">×</button>';return st==='due'?' <span class="due">לחזור עכשיו · <bdi dir="ltr">'+t+'</bdi>'+xb+'</span>':' <span class="due later">תזכורת <bdi dir="ltr">'+t+'</bdi>'+xb+'</span>';}
+function remBadge(x){var st=remState(x);if(!st)return '';var r=(x.remind||'').replace(/^'/,''),d=new Date(r),t=('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+(d.getFullYear()!==new Date().getFullYear()?'.'+String(d.getFullYear()).slice(2):'')+' '+hm(d);var xb='<button type="button" class="remx" data-remx="'+x.row+'" title="בוצע, להסיר תזכורת" aria-label="בוצע, להסיר תזכורת">×</button>';return ' <span class="due rb'+(st==='due'?'':' later')+'"><span>'+(st==='due'?'לחזור עכשיו':'תזכורת')+'<bdi dir="ltr">'+t+'</bdi></span>'+xb+'</span>';}
 document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-remx]');if(!b)return;e.preventDefault();e.stopPropagation();var x=DATA&&DATA.all.filter(function(i){return String(i.row)===b.dataset.remx;})[0];if(!x||b.disabled)return;b.disabled=true;call({action:'save',row:x.row,base:x.lastby||'',name:x.name,phone:x.phone,remind:''}).then(function(r){if(r.ok){x.remind='';if(r.owner!=null){x.owner=r.owner;x.lastby=r.lastby;}render();if(!$('tab-board').hidden)renderBoard();if($('dlg').open&&CUR===x)$('eRemind').value='';toast('התזכורת הוסרה');}else{b.disabled=false;toast(r.error==='stale'?'לא נשמר: הליד עודכן בינתיים. הרשימה רועננה.':'לא נשמר','err');if(r.error==='stale'||r.error==='changed')refresh();}}).catch(function(){b.disabled=false;toast('אין חיבור לשרת','err');});},true);
 function tagsHtml(x){return (x.tags||'').split(',').map(function(t){return t.trim();}).filter(Boolean).map(function(t){return '<span class="tg">'+esc(t)+'</span>';}).join('');}
 function syncChips(){var cur=$('eTags').value.split(',').map(function(t){return t.trim();});document.querySelectorAll('#eTagQ button').forEach(function(b){b.classList.toggle('on',cur.indexOf(b.textContent)>=0);});}
@@ -1274,12 +1283,12 @@ function bkList(){
 var MOVE=null;
 function bkMode(mv){MOVE=mv||null;$('bkT').textContent=MOVE?'שינוי מועד פגישה':'קביעת פגישה בבית הלקוח';var sb=$('bk').querySelector('.dh .sub');if(sb)sb.textContent=MOVE?'הפגישה הקיימת תוזז, ואלמוג והמשרד יקבלו עדכון. מועד נוכחי: '+fmtMeet(MOVE.s):'הזימון יישלח לאלמוג ולמשרד פיתוחי חותם';$('bkSave').textContent=MOVE?'עדכון המועד':'קביעה ושליחת זימונים';}
 function fmtMeet(iso){var d=new Date(iso);return DNAMES[d.getDay()]+' '+('0'+d.getDate()).slice(-2)+'.'+('0'+(d.getMonth()+1)).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
-var POSTM=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה'],REQREM=['פולואפ','מעקב עתידי','ממתין להחלטה'],MEETST=['נקבעה פגישה','נקבעה פגישת סגירה'];
+var POSTM=['היה בפגישה','מפרט בהכנה','מפרט נשלח','ממתין להחלטה'],REQREM=['פולואפ','פגישה בוטלה','מעקב עתידי','ממתין להחלטה'],MEETST=['נקבעה פגישה','נקבעה פגישת סגירה'];
 function stGate(x,val){/* רואי 7.12: סטטוס שדורש תזכורת או פגישה ביומן לא נשמר בלי זה */
   if(REQREM.indexOf(val)>=0&&['later','today'].indexOf(remState(x))<0){openLead(x.row);setEst(val);$('eMsg').textContent='בסטטוס "'+val+'" צריך לבחור מתי לחזור ללקוח. בחרו תזכורת ושמרו.';try{showRem(true);$('eRemind').focus();}catch(e){}return true;}
   if(MEETST.indexOf(val)>=0&&!futureMeet(x.row)){if($('dlg').open)$('dlg').close();bkOpen(x.row);toast('קובעים את הפגישה ביומן, והסטטוס מתעדכן לבד');return true;}
   return false;}
-function afterSt(x,val){if(val!=='נסגר'&&val!=='לא רלוונטי')return;var m=futureMeet(x.row);if(!m||!confirm('ל'+(x.name||'הליד')+' יש פגישה ביומן ב'+fmtMeet(m.s)+'. לבטל אותה ביומן?'))return;
+function afterSt(x,val){if(val!=='נסגר'&&val!=='לא רלוונטי'&&val!=='פגישה בוטלה')return;var m=futureMeet(x.row);if(!m||!confirm('ל'+(x.name||'הליד')+' יש פגישה ביומן ב'+fmtMeet(m.s)+'. לבטל אותה ביומן?'))return;
   call({action:'unbook',id:m.id,keep:true}).then(function(r){if(r.ok){if(DATA.meets)delete DATA.meets[x.row];render();toast('הפגישה בוטלה ביומן');}else toast('ביטול הפגישה נכשל. לבטל ידנית ביומן.','err');}).catch(function(){toast('אין חיבור לשרת. הפגישה לא בוטלה.','err');});}
 function meetBadge(x){if(MEETST.indexOf(x.status)<0||x.arch||!DATA.meets)return '';var m=DATA.meets[x.row];if(!m)return ' <span class="due later">אין פגישה ביומן</span>';return new Date(m.e||m.s)<new Date()?' <span class="due">הפגישה עברה · מה קרה?</span>':'';}
 function futureMeet(row){var m=DATA.meets&&DATA.meets[row];if(!m||!m.id)return null;return new Date(m.e||m.s)>new Date()?m:null;}
@@ -1331,6 +1340,7 @@ function qmSave(btn,force){var ev=EVENTS.filter(function(z){return z.id===btn.da
 function todoWhy(x){if(x.arch||x.status==='נסגר'||x.status==='לא רלוונטי')return null;var m=DATA.meets&&DATA.meets[x.row],rs=remState(x),hasP=(x.phone||'').replace(/\D/g,'').length>=9;
   if(MEETST.indexOf(x.status)>=0&&m&&new Date(m.e||m.s)<new Date())return [0,'הפגישה עברה: לעדכן מה קרה'];
   if(rs==='due')return [1,'הגיע הזמן לחזור'];
+  if(x.status==='פגישה בוטלה'&&!rs)return [1,'הפגישה בוטלה: לקבוע מועד חדש'];
   if(x.status==='חדש')return [2,hasP?'ליד חדש: להתקשר':'ליד חדש: לבקש טלפון'];
   if(m&&ymd(new Date(m.s))===today()&&new Date(m.e||m.s)>new Date())return [3,'פגישה היום '+hm(new Date(m.s))];
   if(rs==='today')return [4,'לחזור היום'];
